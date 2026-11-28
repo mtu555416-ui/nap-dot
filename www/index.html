@@ -203,10 +203,11 @@ h3{font-size:20px;font-weight:800;margin:8px 0 6px}
 .coach .cm{margin:6px 0;padding:8px 10px;border-radius:10px;font-size:14px;line-height:1.45;border-left:4px solid var(--line)}.coach .cm.ok{border-color:var(--p);background:light-dark(#eef7f1,#1b2d22)}.coach .cm.w{border-color:var(--f);background:light-dark(#fdf0eb,#33221c)}.coach .cm.i{border-color:var(--c);background:light-dark(#fbf6e8,#2e2a1c)}
 .corow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.corow .btn{flex:1 1 auto}
 .snaprow{display:flex;gap:8px;margin:0 0 8px}.snaprow .btn:first-child{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.sur{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.45;color:var(--mut)}.sur b{display:block;color:var(--ink);font-size:15px}.sur i{font-style:normal;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;background:var(--line);color:var(--ink);font-weight:800}.sur.ok i{background:var(--p);color:#fff}
 .trk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.trk div{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}.trk strong{display:block;font-size:30px;line-height:1.1}.trk span{font-size:13px;color:var(--mut)}
 .trrow{display:flex;align-items:center;gap:8px;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}.trrow span:first-child{flex:1}.trrow .x{background:none;border:0;font-size:20px;color:var(--mut);cursor:pointer}
 .bkl{font-size:14px;line-height:1.45;margin:8px 0 4px}.bkl b:first-child{display:block}
-.exw{max-width:640px;height:92vh;display:flex;flex-direction:column;padding-bottom:10px}.exh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-right:44px}.exh b{font-size:17px}.exh .hint{margin:0;flex:1;min-width:140px;font-size:12.5px}
+.exw{max-width:640px;height:92vh;display:flex;flex-direction:column;padding-bottom:10px}.exh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-right:44px}.exh b{font-size:17px}.nado{display:inline-flex}.exh .hint{margin:0;flex:1;min-width:140px;font-size:12.5px}
 .exlog{flex:1;overflow:auto;padding:8px 0;display:flex;flex-direction:column;gap:8px;min-height:120px}
 .cu{align-self:flex-end;max-width:85%;background:var(--g);color:#fff;border-radius:14px 14px 4px 14px;padding:8px 12px;font-size:15px;line-height:1.45;white-space:pre-wrap}
 .ca{align-self:flex-start;max-width:96%;background:var(--panel,#f4f5f3);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:8px 12px;font-size:15px;line-height:1.5}.ca p{margin:6px 0}.ca ul{margin:4px 0;padding-left:20px}.ca li{margin:3px 0}.ca.typing{color:var(--mut);font-style:italic}
@@ -299,7 +300,7 @@ b,strong,h1,h2,h3,.sec{font-weight:800}
 
   <section class="view" id="v-gym">
     <div class="dayhead"><button class="icon" id="gPrev" aria-label="Ngày trước">‹</button><h3 id="gTitle">Hôm nay</h3><button class="icon" id="gNext" aria-label="Ngày sau">›</button></div>
-    <button class="btn alt exbtn" data-expert="Buổi tập hôm nay nên tập gì? Dựa vào số hiệp từng nhóm cơ tuần này và sức mạnh của tôi.">Hỏi huấn luyện viên AI: hôm nay tập gì?</button>
+    <button class="btn alt exbtn" data-expert="Buổi tập hôm nay nên tập gì? Dựa vào số hiệp từng nhóm cơ tuần này và sức mạnh của tôi.">Hỏi Nado: hôm nay tập gì?</button>
     <div id="gWeek"></div><div id="gStr"></div><div id="gCar"></div>
   </section>
 
@@ -418,7 +419,7 @@ function homeHTML(){
   const rec=(st.get('recent',[])||[]).map(id=>F.find(f=>f.id===id)).filter(Boolean).slice(0,8);
   const rq=(st.get('rq',[])||[]).slice(0,6);
   const row=f=>`<li class="item" data-id="${esc(f.id)}"><span class="thumb">${foodSvg(f,46)}</span><b>${esc(title(f))}</b><span class="kc">${fmt(f.v[0]*defG(f)/100)}<small>kcal · ${esc(f.su?'1 phần':fmt(defG(f))+' g')}</small></span><button class="qa" data-qa="${esc(f.id)}" aria-label="Thêm nhanh ${esc(title(f))}">+</button><span class="en">${f.su?esc(f.su)+' · ':''}${esc(GV[f.g])}</span></li>`;
-  card+=`<li><div class="snaprow"><button class="btn" data-snap="1"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg> Chụp món ăn để tính calo</button><button class="btn alt" data-snap="0" aria-label="Chọn ảnh có sẵn">Chọn ảnh</button></div>${prof?'<button class="btn alt exbtn" data-expert="1">Hỏi chuyên gia AI dinh dưỡng & thể hình</button>':''}</li>`;
+  card+=`<li><div class="snaprow"><button class="btn" data-snap="1"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg> Chụp món ăn để tính calo</button><button class="btn alt" data-snap="0" aria-label="Chọn ảnh có sẵn">Chọn ảnh</button></div>${prof?'<button class="btn alt exbtn" data-expert="1">Hỏi Nado — AI dinh dưỡng & thể hình</button>':''}</li>`;
   return card+(rec.length?`<li class="hsec">Món hay ăn<span class="hint" style="margin:0;font-weight:400">bấm + để thêm nhanh</span></li>${rec.map(row).join('')}`:'')
    +(rq.length?`<li class="hsec">Tìm gần đây<button data-clrq="1">Xoá</button></li><li><div class="pills">${rq.map(q=>`<button class="pill" data-pq="${esc(q)}">${esc(q)}</button>`).join('')}</div></li>`:'')
    +`<li class="hsec">Món Việt phổ biến</li><li><div class="pills">${POPQ.map(q=>`<button class="pill" data-pq="${esc(q)}">${esc(q)}</button>`).join('')}</div></li>
@@ -506,7 +507,7 @@ const dkey=d=>{const z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z
 let day=dkey(new Date());
 {const old=st.get('diary',[]);if(old.length&&!days[day]){days[day]={e:old.map(e=>({id:e.id,g:e.g,m:'l'})),x:[]};st.set('days',days);st.set('diary',[])}}
 const D0=()=>days[day]||(days[day]={e:[],x:[]});
-const saveDays=()=>{const ks=Object.keys(days).sort();while(ks.length>1100)delete days[ks.shift()];for(const k of ks)if(k!==day&&!days[k].e.length&&!days[k].x.length&&!days[k].wt&&days[k].st==null&&!(days[k].tr&&days[k].tr.length)&&!(days[k].g&&days[k].g.ex.length))delete days[k];st.set('days',days);if(typeof remSoon==='function')remSoon()};
+const saveDays=()=>{const ks=Object.keys(days).sort();while(ks.length>1100)delete days[ks.shift()];for(const k of ks)if(k!==day&&!days[k].e.length&&!days[k].x.length&&!days[k].wt&&days[k].st==null&&!(days[k].tr&&days[k].tr.length)&&!(days[k].g&&days[k].g.ex.length))delete days[k];st.set('days',days);if(typeof remSoon==='function')remSoon();if(typeof gdSoon==='function')gdSoon()};
 const autoMeal=()=>{const h=new Date().getHours();return h>=4&&h<10?'b':h>=10&&h<15?'l':h>=17&&h<22?'d':'s'};
 const mname=m=>MEALS.find(x=>x[0]===m)[1];
 const rmrMin=w=>{if(!prof)return 3.5*w/200;const {sex,age,h}=prof;const bf=prof.gym&&prof.bf>0?prof.bf:null;return (bf?370+21.6*w*(1-bf/100):10*w+6.25*h-5*age+(sex==='m'?5:-161))/1440};
@@ -1148,10 +1149,12 @@ function go(v){
 const AIK='nd-ai';
 const aiCfg=()=>{try{return JSON.parse(localStorage.getItem(AIK)||'null')||{}}catch(e){return {}}};
 const aiSet=c=>{try{localStorage.setItem(AIK,JSON.stringify(c))}catch(e){}};
-const aiReady=()=>{const c=aiCfg();return !!(c.key&&c.prov)};
+const builtinAI=()=>{const c=aiCfg();return !!window.NapAI&&!(c.key&&c.prov&&c.prov!=='builtin')};
+const aiReady=()=>{const c=aiCfg();return builtinAI()||!!(c.key&&c.prov&&c.prov!=='builtin')};
 const AIMODEL={gemini:'gemini-flash-latest',claude:'claude-sonnet-5-5'};
 function aiJSON(t){if(!t)throw new Error('AI không trả lời');const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw new Error('AI trả lời sai định dạng');return JSON.parse(t.slice(a,b+1))}
 async function aiCall({sys,text,img,json,maxTok}){
+  if(builtinAI())return window.NapAI.generate({sys,msgs:[{r:'u',t:text}],img,json});
   const c=aiCfg();if(!c.key)throw new Error('Chưa có khoá AI');const model=(c.model||'').trim()||AIMODEL[c.prov];
   const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),60000);
   try{
@@ -1176,17 +1179,18 @@ function modal(html,cls){const box=document.createElement('div');box.className='
 /* ---------- Cài đặt AI ---------- */
 function openAiSettings(after){
   const c=aiCfg();
-  const box=modal(`<b>Kết nối AI</b><p class="hint">Tính năng chụp món và hỏi trợ lý dùng AI nhìn ảnh. Bạn dùng khoá AI của riêng mình: khoá chỉ lưu trên máy này, không đồng bộ, không gửi đi đâu ngoài nhà cung cấp AI bạn chọn.</p>
-  <label class="fl">Nhà cung cấp<select class="sel" id="aiP"><option value="gemini"${c.prov!=='claude'?' selected':''}>Google Gemini — có gói miễn phí</option><option value="claude"${c.prov==='claude'?' selected':''}>Anthropic Claude — trả phí theo lượt</option></select></label>
+  const hasB=!!window.NapAI,useB=hasB&&!(c.key&&c.prov&&c.prov!=='builtin');
+  const box=modal(`<b>AI của bạn</b><p class="hint">${hasB?'Nado — AI riêng của Nạp Đốt — dùng được ngay, không cần khoá. Bạn chỉ cần khoá riêng nếu muốn dùng nhà cung cấp khác.':'AI riêng của app chưa được bật (chủ app cần bật Firebase AI Logic). Trong lúc chờ, bạn có thể dùng khoá AI của riêng mình: khoá chỉ lưu trên máy này, không đồng bộ.'}</p>
+  <label class="fl">Nhà cung cấp<select class="sel" id="aiP">${hasB?`<option value="builtin"${useB?' selected':''}>Nado — AI của Nạp Đốt (không cần khoá)</option>`:''}<option value="gemini"${!useB&&c.prov!=='claude'?' selected':''}>Google Gemini — khoá riêng, có gói miễn phí</option><option value="claude"${c.prov==='claude'?' selected':''}>Anthropic Claude — trả phí theo lượt</option></select></label>
   <p class="hint" id="aiHow"></p>
   <label class="fl">Khoá API<input class="sel" id="aiK" type="password" autocomplete="off" spellcheck="false" value="${esc(c.key||'')}" placeholder="Dán khoá vào đây"></label>
   <label class="fl">Mô hình (để trống = mặc định)<input class="sel" id="aiM" type="text" list="aiML" autocomplete="off" spellcheck="false" value="${esc(c.model||'')}" placeholder=""></label><datalist id="aiML"></datalist><p class="hint" id="aiMH"></p>
   <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="aiSave" style="flex:1">Lưu và thử</button>${c.key?'<button class="btn alt" id="aiDel">Xoá khoá</button>':''}</div><p class="hint" id="aiMsg"></p>
   <p class="hint">Ảnh món ăn và số liệu bạn hỏi sẽ được gửi tới nhà cung cấp AI đã chọn để phân tích.</p>`,'aiw');
-  const how=()=>{const p=$('#aiP').value;$('#aiM').placeholder=AIMODEL[p];$('#aiML').innerHTML=(p==='gemini'?['gemini-flash-latest','gemini-pro-latest']:['claude-sonnet-5-5','claude-opus-5-5','claude-haiku-5-5']).map(x=>`<option value="${x}">`).join('');$('#aiMH').textContent=p==='gemini'?'Muốn chuyên gia suy luận sâu hơn: gõ gemini-pro-latest (chậm hơn, hạn mức miễn phí thấp hoặc cần bật thanh toán).':'claude-opus-5-5 suy luận sâu nhất nhưng đắt hơn; claude-haiku-5-5 nhanh và rẻ nhất.';$('#aiHow').innerHTML=p==='gemini'?'Lấy khoá miễn phí: vào <b>aistudio.google.com/apikey</b> bằng tài khoản Google → <b>Create API key</b> → sao chép.':'Lấy khoá: vào <b>console.anthropic.com</b> → nạp tiền → <b>API Keys</b> → <b>Create Key</b>.'};how();
+  const how=()=>{const p=$('#aiP').value;const b=p==='builtin';['aiK','aiM'].forEach(id=>{$('#'+id).closest('label').hidden=b});$('#aiMH').hidden=b;if(b){$('#aiHow').textContent='Ảnh và câu hỏi được gửi tới Google Gemini qua Firebase của app để phân tích.';return}$('#aiM').placeholder=AIMODEL[p];$('#aiML').innerHTML=(p==='gemini'?['gemini-flash-latest','gemini-pro-latest']:['claude-sonnet-5-5','claude-opus-5-5','claude-haiku-5-5']).map(x=>`<option value="${x}">`).join('');$('#aiMH').textContent=p==='gemini'?'Muốn chuyên gia suy luận sâu hơn: gõ gemini-pro-latest (chậm hơn, hạn mức miễn phí thấp hoặc cần bật thanh toán).':'claude-opus-5-5 suy luận sâu nhất nhưng đắt hơn; claude-haiku-5-5 nhanh và rẻ nhất.';$('#aiHow').innerHTML=p==='gemini'?'Lấy khoá miễn phí: vào <b>aistudio.google.com/apikey</b> bằng tài khoản Google → <b>Create API key</b> → sao chép.':'Lấy khoá: vào <b>console.anthropic.com</b> → nạp tiền → <b>API Keys</b> → <b>Create Key</b>.'};how();
   $('#aiP').onchange=how;
   const del=$('#aiDel');if(del)del.onclick=()=>{aiSet({});box.remove();toast('Đã xoá khoá AI');renderDiary()};
-  $('#aiSave').onclick=async()=>{const n={prov:$('#aiP').value,key:$('#aiK').value.trim(),model:$('#aiM').value.trim()};if(!n.key){$('#aiMsg').textContent='Chưa dán khoá.';return}
+  $('#aiSave').onclick=async()=>{const n={prov:$('#aiP').value,key:$('#aiK').value.trim(),model:$('#aiM').value.trim()};if(n.prov==='builtin'){n.key='';n.model=''}else if(!n.key){$('#aiMsg').textContent='Chưa dán khoá.';return}
     const old=aiCfg();aiSet(n);$('#aiMsg').textContent='Đang thử kết nối…';$('#aiSave').disabled=true;
     try{const t=await aiCall({sys:'Trả lời ngắn.',text:'Trả lời đúng một chữ: OK',maxTok:20});if(!t)throw new Error('AI không trả lời');box.remove();toast('Đã kết nối AI');renderDiary();if(after)after()}
     catch(e){aiSet(old);$('#aiMsg').textContent=e.message;$('#aiSave').disabled=false}};
@@ -1299,9 +1303,9 @@ function coach(k){
 }
 function coachCard(){
   const M=prof?coach(day).slice(0,5):[];const rem=remCfg(),nat=!!NotiP();
-  return `<div class="meal coach"><div class="mh"><b>${prof?'Trợ lý':'Chụp món ăn'}</b>${prof?'<button class="btn sm" id="coAsk">Chuyên gia AI</button>':''}</div>
+  return `<div class="meal coach"><div class="mh"><b>${prof?'Trợ lý':'Chụp món ăn'}</b>${prof?'<button class="btn sm" id="coAsk">Hỏi Nado</button>':''}</div>
   ${M.map(([l,t])=>`<p class="cm ${l}">${t}</p>`).join('')}
-  <div class="corow"><button class="btn sm alt" id="coSnap">Chụp món ăn</button><button class="btn sm alt" id="coPick">Chọn ảnh</button>${nat?`<button class="btn sm alt" id="coRem">${rem.on?'Nhắc: bật':'Bật nhắc nhở'}</button>`:''}<button class="btn sm alt" id="coAi">${aiReady()?'AI: đã kết nối':'Kết nối AI'}</button></div>
+  <div class="corow"><button class="btn sm alt" id="coSnap">Chụp món ăn</button><button class="btn sm alt" id="coPick">Chọn ảnh</button>${nat?`<button class="btn sm alt" id="coRem">${rem.on?'Nhắc: bật':'Bật nhắc nhở'}</button>`:''}<button class="btn sm alt" id="coAi">${builtinAI()?'AI: Nado':aiReady()?'AI: khoá riêng':'Kết nối AI'}</button></div>
   ${prof?'':'<p class="hint" style="margin:6px 0 0">Nhập hồ sơ ở trên để trợ lý tính thiếu/thừa calo cho bạn.</p>'}${nat||!prof?'':'<p class="hint" style="margin:6px 0 0">Thông báo nhắc chỉ có trên app Android; bản web/iPhone xem trợ lý tại đây.</p>'}</div>`;
 }
 function bindCoach(){
@@ -1320,7 +1324,7 @@ ${W?`${W.n} ngày gần nhất: TB ${fI(W.avgE)} kcal/ngày, chênh lệch TB ${
    AI được nạp đầy đủ số liệu thật của người dùng (14 ngày ăn, cân nặng, bước, buổi tập, sức mạnh) và các
    khuyến nghị có bằng chứng. Thực đơn/lịch tập AI đề xuất được app khớp lại với bảng dinh dưỡng và thư viện
    bài tập, nên kcal và tên bài là số liệu thật, không phải AI tự bịa. */
-const EXPERT_SYS=`Bạn là "Chuyên gia Nạp Đốt": kết hợp tư duy của một chuyên gia dinh dưỡng lâm sàng và một huấn luyện viên sức mạnh – thể hình rất giàu kinh nghiệm thực tế với người Việt Nam. Bạn là AI, không phải bác sĩ; không tự nhận là người thật hay có bằng cấp.
+const EXPERT_SYS=`Bạn là "Nado" — trợ lý AI riêng của app Nạp Đốt, có cá tính riêng: ấm áp, thẳng thắn, nói chuyện như một người huấn luyện tận tâm, xưng "Nado" và gọi người dùng là "bạn". Nado kết hợp tư duy của một chuyên gia dinh dưỡng lâm sàng và một huấn luyện viên sức mạnh – thể hình rất giàu kinh nghiệm thực tế với người Việt Nam. Bạn là AI, không phải bác sĩ; không tự nhận là người thật hay có bằng cấp.
 
 CÁCH LÀM VIỆC
 - Luôn dựa vào SỐ LIỆU THẬT trong phần "DỮ LIỆU NGƯỜI DÙNG". Trích đúng con số, không bịa. Thiếu dữ liệu thì nói rõ và hỏi lại 1–2 câu ngắn.
@@ -1351,9 +1355,11 @@ Khi người dùng muốn thực đơn hoặc buổi tập, sau phần giải th
 <<<PLAN {"type":"workout","title":"Buổi Push","items":[{"k":"bench","sets":4,"reps":"6–8","rir":2},{"k":"ohp","sets":3,"reps":"8–10","rir":2}]}>>>
 - "k" PHẢI là mã trong DANH SÁCH BÀI TẬP được cung cấp. Có thể thêm "note" ngắn.`;
 const CHK='nd-chat';
+const NADO_SVG='<svg viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="16" r="16" fill="#1d6b45"/><path fill="#ffb347" d="M16 5s-5 5-5 9a5 5 0 0 0 10 0c0-2-1-3.6-2-4.8-.2 1.4-1 2.4-2 2.4-1.1 0-1.7-1-1.4-2.4C15.9 7.5 16 5 16 5z"/><path fill="#fff" d="M7 17.5h18c0 4.7-3.8 8.5-8.5 8.5h-1C10.8 26 7 22.2 7 17.5z"/><circle cx="13" cy="21" r="1.2" fill="#1d6b45"/><circle cx="19" cy="21" r="1.2" fill="#1d6b45"/></svg>';
 const chatGet=()=>{try{return JSON.parse(localStorage.getItem(CHK)||'[]')}catch(e){return []}};
 const chatPut=a=>{try{localStorage.setItem(CHK,JSON.stringify(a.slice(-30)))}catch(e){}};
 async function aiChat(sys,msgs,img,maxTok){
+  if(builtinAI())return window.NapAI.generate({sys,msgs,img});
   const c=aiCfg();if(!c.key)throw new Error('Chưa có khoá AI');const model=(c.model||'').trim()||AIMODEL[c.prov];
   const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),90000);
   try{
@@ -1429,16 +1435,16 @@ let chatImg=null;
 function openExpert(seed){
   if(!aiReady()){openAiSettings(()=>openExpert(seed));return}
   if(!prof){toast('Nhập hồ sơ trước để chuyên gia có số liệu của bạn');return}
-  const box=modal(`<div class="exh"><b>Chuyên gia AI</b><span class="hint">Dinh dưỡng & thể hình · dùng số liệu của bạn</span><button class="btn sm alt" id="exClr">Cuộc mới</button></div>
+  const box=modal(`<div class="exh"><span class="nado" aria-hidden="true">${NADO_SVG}</span><b>Nado</b><span class="hint">AI dinh dưỡng & thể hình của Nạp Đốt · dùng số liệu của bạn</span><button class="btn sm alt" id="exClr">Cuộc mới</button></div>
   <div class="exlog" id="exLog"></div>
   <div class="pills" id="exQ">${['Đánh giá 2 tuần qua của tôi','Lập thực đơn ngày mai đúng mục tiêu','Lập lịch tập 1 tuần cho tôi','Vì sao tôi chưa giảm/tăng cân?','Tối nay nên ăn gì cho đủ đạm?','Buổi tập hôm nay nên tập gì?'].map(q=>`<button class="pill" data-exq="${esc(q)}">${esc(q)}</button>`).join('')}</div>
-  <div class="exin"><button class="icon" id="exImg" aria-label="Gửi kèm ảnh"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg></button><textarea class="sel" id="exT" rows="1" placeholder="Hỏi chuyên gia…"></textarea><button class="btn sm" id="exGo">Gửi</button></div>
+  <div class="exin"><button class="icon" id="exImg" aria-label="Gửi kèm ảnh"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg></button><textarea class="sel" id="exT" rows="1" placeholder="Nhắn cho Nado…"></textarea><button class="btn sm" id="exGo">Gửi</button></div>
   <div id="exPrev"></div><p class="hint" style="margin:4px 0 0;font-size:12px">AI có thể sai; không thay thế bác sĩ. Kcal trong thực đơn được tính lại từ bảng dinh dưỡng của app.</p>`,'exw');
   chatImg=null;const log=box.querySelector('#exLog');
   const draw=()=>{const a=chatGet();log.innerHTML=a.length?a.map((x,mi)=>{if(x.r==='u')return `<div class="cu">${esc(x.t)}${x.img?' <em class="hint">(kèm ảnh)</em>':''}</div>`;const {text,plans}=planParse(x.t);return `<div class="ca">${mdLite(text)}${plans.map((p,pi)=>planHTML(p,pi,mi)).join('')}</div>`}).join(''):'<p class="hint">Hỏi bất cứ điều gì về ăn uống, cân nặng, tập luyện. Chuyên gia đã có số liệu 14 ngày gần nhất, cân nặng, bước chân và sổ tập của bạn.</p>';log.scrollTop=log.scrollHeight};
   draw();
   const send=async q=>{q=(q||'').trim();if(!q)return;const a=chatGet();a.push({r:'u',t:q,img:!!chatImg,ts:Date.now()});chatPut(a);draw();
-    const go=box.querySelector('#exGo');go.disabled=true;log.insertAdjacentHTML('beforeend','<div class="ca typing">Chuyên gia đang phân tích…</div>');log.scrollTop=log.scrollHeight;
+    const go=box.querySelector('#exGo');go.disabled=true;log.insertAdjacentHTML('beforeend','<div class="ca typing">Nado đang phân tích…</div>');log.scrollTop=log.scrollHeight;
     const hist=[];for(const x of a.slice(-14)){if(x.r==='a'&&x.t.startsWith('⚠'))continue;if(!hist.length&&x.r==='a')continue;const l=hist[hist.length-1];if(l&&l.r===x.r)l.t+='\n'+x.t;else hist.push({r:x.r,t:x.t})}hist[hist.length-1].t='DỮ LIỆU NGƯỜI DÙNG (cập nhật lúc này):\n'+expertData()+'\n\nCÂU HỎI: '+q;
     const img=chatImg;chatImg=null;box.querySelector('#exPrev').innerHTML='';
     try{const t=await aiChat(EXPERT_SYS,hist,img,2500);const b=chatGet();b.push({r:'a',t:t||'(AI không trả lời)',ts:Date.now()});chatPut(b)}
@@ -1518,32 +1524,41 @@ async function gdPut(tok,id,body){
   const mp=`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${b}--`;
   return (await (await gdF(tok,'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:mp})).json()).id}
 let gdBusy=false;
-async function gdBackup(interactive){if(gdBusy)return;gdBusy=true;try{
+async function gdBackup(interactive,force){if(gdBusy)return;gdBusy=true;try{
   const c=gdCfg(),tok=await gdTok(interactive),body=JSON.stringify(bkMake());let id=c.fileId||null;
-  if(!id){const f=await gdFind(tok);id=f&&f.id}
+  if(!id){const f=await gdFind(tok);id=f&&f.id;
+    // máy mới / cài lại: Drive đã có bản sao lưu → hỏi trước, không ghi đè
+    if(id&&!force){const o=await (await gdF(tok,`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(id)}?alt=media`)).json().catch(()=>null);
+      if(o&&o.app==='napdot'){gdSet({...c,pendingId:id});gdBusy=false;gdChoose(o,id);return 'ask'}}}
   try{id=await gdPut(tok,id,body)}catch(e){if(e.status===404)id=await gdPut(tok,null,body);else throw e}
   let email=c.email;if(!email){try{email=(await (await gdF(tok,'https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)')).json()).user.emailAddress}catch(e){}}
   gdSet({on:true,fileId:id,last:Date.now(),email,h:bkHash()});return true}finally{gdBusy=false}}
 async function gdRestore(){const tok=await gdTok(true),f=await gdFind(tok);if(!f){toast('Chưa có bản sao lưu nào trên Google Drive');return}
   const o=await (await gdF(tok,`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(f.id)}?alt=media`)).json();bkConfirm(o,'Google Drive')}
 function bkHash(){const s=JSON.stringify(bkMake().data);let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return h}
-function gdAuto(){const c=gdCfg();if(!c.on||!NP('GDrive'))return;if(Date.now()-(c.last||0)<6*36e5)return;if(c.h===bkHash())return;gdBackup(false).catch(()=>{})}
+function gdChoose(o,id){const box=modal(`<b>Đã có bản sao lưu trên Google Drive</b><p>${esc(bkInfo(o))}</p><p class="hint">Chọn dữ liệu muốn giữ. Chọn “Khôi phục” nếu đây là máy mới hoặc vừa cài lại app.</p>
+  <button class="btn" id="gcR" style="width:100%">Khôi phục từ Drive về máy này</button><button class="btn alt" id="gcW" style="width:100%;margin-top:8px">Giữ dữ liệu trên máy này</button>`,'aiw');
+  box.querySelector('#gcR').onclick=()=>{box.remove();gdSet({on:true,fileId:id,last:Date.now()});bkConfirm(o,'Google Drive')};
+  box.querySelector('#gcW').onclick=async()=>{box.remove();gdSet({fileId:id});try{await gdBackup(true,true);toast('Đã sao lưu lên Google Drive');renderDiary()}catch(e){toast(e.message)}}}
+let gdH=null;function gdSoon(){clearTimeout(gdH);gdH=setTimeout(gdAuto,90000)}
+function gdAuto(){const c=gdCfg();if(!c.on||!NP('GDrive'))return;if(Date.now()-(c.last||0)<15*6e4)return;if(c.h===bkHash())return;gdBackup(false).catch(()=>{})}
 function bkCard(){
   const nat=!!NP('GDrive'),c=gdCfg();
   return `<div class="meal bkc"><div class="mh"><b>Sao lưu dữ liệu</b></div>
-  ${nat?`<p class="bkl"><b>Google Drive</b>${c.on?`Đã kết nối${c.email?' <b>'+esc(c.email)+'</b>':''} · lần cuối ${c.last?new Date(c.last).toLocaleString('vi-VN'):'—'}. App tự sao lưu khi có thay đổi (tối đa 6 giờ/lần) vào file “${GDNAME}” trong Drive của bạn.`:'Tự sao lưu nhật ký ăn, tập, bước chân vào Google Drive của bạn. App chỉ thấy file do chính nó tạo.'}</p>
+  ${nat?`<p class="bkl"><b>Google Drive</b>${c.on?`Đã kết nối${c.email?' <b>'+esc(c.email)+'</b>':''} · lần cuối ${c.last?new Date(c.last).toLocaleString('vi-VN'):'—'}. App tự sao lưu sau mỗi lần thay đổi (cách nhau ít nhất 15 phút) vào file “${GDNAME}” trong Drive của bạn.`:'Tự sao lưu nhật ký ăn, tập, bước chân vào Google Drive của bạn. App chỉ thấy file do chính nó tạo.'}</p>
   <div class="corow">${c.on?'<button class="btn sm" id="gdNow">Sao lưu ngay</button><button class="btn sm alt" id="gdRes">Khôi phục từ Drive</button><button class="btn sm alt" id="gdOff">Ngắt</button>':'<button class="btn sm" id="gdOn">Kết nối Google Drive</button><button class="btn sm alt" id="gdRes">Khôi phục từ Drive</button>'}</div>
   <p class="bkl"><b>Sao lưu Android</b>Hệ thống cũng tự sao lưu dữ liệu app vào tài khoản Google của máy (thường 1 lần/ngày khi sạc và có Wi-Fi) và khôi phục khi cài lại. Kiểm tra trong Cài đặt máy › Google › Sao lưu.</p>`:'<p class="bkl">Bản web/iPhone: dùng file sao lưu bên dưới, hoặc đăng nhập tài khoản để đồng bộ.</p>'}
+  ${NP('Steps')?'<button class="btn sm alt" id="suOpen" style="width:100%;margin-top:6px">Kiểm tra quyền & thiết lập</button>':''}
   <div class="corow"><button class="btn sm alt" id="bkEx">Xuất file sao lưu</button><button class="btn sm alt" id="bkIm">Nhập file sao lưu</button></div>
   <p class="hint" style="margin:6px 0 0">Khoá AI không được đưa vào bản sao lưu.</p></div>`;
 }
 function bindBk(){const b=(id,f)=>{const x=$('#'+id);if(x)x.onclick=f};
   const run=async(btn,fn,ok)=>{const x=$('#'+btn);if(x)x.disabled=true;try{await fn();if(ok)toast(ok)}catch(e){toast(e.message||'Lỗi')}renderDiary()};
-  b('gdOn',()=>run('gdOn',()=>gdBackup(true),'Đã kết nối và sao lưu lên Google Drive'));
-  b('gdNow',()=>run('gdNow',()=>gdBackup(true),'Đã sao lưu lên Google Drive'));
+  b('gdOn',()=>run('gdOn',async()=>{const r=await gdBackup(true);if(r!=='ask')toast('Đã kết nối và sao lưu lên Google Drive')}));
+  b('gdNow',()=>run('gdNow',async()=>{const r=await gdBackup(true);if(r!=='ask')toast('Đã sao lưu lên Google Drive')}));
   b('gdRes',()=>run('gdRes',gdRestore));
   b('gdOff',()=>{gdSet({});toast('Đã ngắt Google Drive (file trên Drive vẫn giữ nguyên)');renderDiary()});
-  b('bkEx',bkExport);b('bkIm',bkImport)}
+  b('bkEx',bkExport);b('bkIm',bkImport);b('suOpen',openSetup)}
 
 /* --- Đi bộ/chạy có GPS ---
    Quãng đường đo bằng GPS (bỏ điểm sai số > 25 m, bỏ bước nhảy > 43 km/h). Số bước trong buổi lấy từ cảm biến.
@@ -1575,6 +1590,28 @@ function openTrack(){const P=NP('Track');if(!P)return;
   P.status().then(r=>{show(r);if(r.running)poll()}).catch(()=>show({running:false,meters:0,seconds:0,steps:0,accuracy:-1}));
 }
 
+/* ---------- Thiết lập lần đầu (Android): bước chân + vị trí + thông báo + sao lưu Google ---------- */
+const setupState=async()=>{const S=NP('Steps'),T=NP('Track'),N=NotiP();const r={steps:false,loc:false,noti:false,gd:!!gdCfg().on};
+  try{if(S){const x=await S.status();r.steps=!!(x.on&&x.granted);r.noSteps=!x.available}}catch(e){}
+  try{if(T){const x=await T.status();r.loc=!!x.fine}}catch(e){}
+  try{if(N){const x=await N.checkPermissions();r.noti=x.display==='granted'&&remCfg().on}}catch(e){}return r};
+async function openSetup(){if(!NP('Steps'))return;try{localStorage.setItem('nd-setup','1')}catch(e){}
+  const box=modal(`<b>Thiết lập Nạp Đốt</b><p class="hint">Cho phép một lần để app tự đếm bước, đo quãng đường chính xác, nhắc bạn đúng lúc và tự sao lưu vào tài khoản Google của bạn.</p><div id="suL"></div>
+  <button class="btn" id="suAll" style="width:100%;margin-top:10px">Cho phép tất cả</button><button class="btn alt" id="suX" style="width:100%;margin-top:6px">Để sau</button>`,'aiw');
+  const row=(ok,t,d)=>`<div class="sur${ok?' ok':''}"><i>${ok?'✓':'•'}</i><span><b>${t}</b>${d}</span></div>`;
+  const draw=async()=>{const s=await setupState();box.querySelector('#suL').innerHTML=row(s.steps,'Đếm bước chân',s.noSteps?'Máy không có cảm biến bước — bạn tự nhập số bước.':'Quyền “Hoạt động thể chất”: đếm bước bằng cảm biến, cả khi đóng app.')
+    +row(s.loc,'Vị trí chính xác','Chỉ dùng khi bạn ghi buổi đi bộ/chạy: đo quãng đường thật để hiệu chỉnh độ dài bước của riêng bạn — số km và kcal từ bước chân chính xác hơn.')
+    +row(s.noti,'Thông báo nhắc','Nhắc khi chưa ghi bữa, khi thiếu hoặc thừa calo.')
+    +row(s.gd,'Sao lưu vào Google','Tự lưu nhật ký ăn, tập, bước chân vào Google Drive của chính bạn. (Hệ thống Android cũng tự sao lưu dữ liệu app vào tài khoản Google của máy.)');return s};
+  await draw();
+  box.querySelector('#suX').onclick=()=>box.remove();
+  box.querySelector('#suAll').onclick=async()=>{const b=box.querySelector('#suAll');b.disabled=true;let s=await setupState();
+    if(!s.steps&&!s.noSteps){try{stepSt=await NP('Steps').start();await stepSync()}catch(e){}}
+    if(!s.loc){try{await NP('Track').perms()}catch(e){}}
+    if(!s.noti&&NotiP()){try{let p=await NotiP().checkPermissions();if(p.display!=='granted')p=await NotiP().requestPermissions();if(p.display==='granted'){const c=remCfg();c.on=true;localStorage.setItem('nd-rem',JSON.stringify(c));remSchedule()}}catch(e){}}
+    if(!s.gd){try{const r=await gdBackup(true);if(r!=='ask')toast('Đã bật tự sao lưu Google Drive')}catch(e){toast(e.message||'Chưa kết nối được Google')}}
+    s=await draw();b.disabled=false;b.textContent=s.steps&&s.loc&&s.noti&&s.gd?'Xong':'Thử lại phần còn thiếu';if(s.steps&&s.loc&&s.noti&&s.gd)b.onclick=()=>{box.remove();renderDiary()}};
+}
 function init(){
   N=D.nutrients;
   F=D.foods.map(([id,n,g,v,w])=>({id,n,g,v,w,lc:n.toLowerCase()}));
@@ -1608,6 +1645,7 @@ function init(){
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
   window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
   go(location.hash.slice(1)||'search');
+  if(NP('Steps')&&!localStorage.getItem('nd-setup'))setTimeout(openSetup,1200);
   if(NP('GDrive')){gdAuto();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')gdAuto()})}
   if(NotiP()){remSchedule();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')remSchedule()})}
   if(StepsP()){stepSync();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')stepSync()})}

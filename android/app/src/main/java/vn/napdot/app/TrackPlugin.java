@@ -66,6 +66,17 @@ public class TrackPlugin extends Plugin {
         call.resolve(state());
     }
 
+    /** Chỉ xin quyền (vị trí chính xác + thông báo + hoạt động thể chất), không bắt đầu ghi buổi. */
+    @PluginMethod
+    public void perms(PluginCall call) {
+        if (fine() && (Build.VERSION.SDK_INT < 33 || getPermissionState("notify") == PermissionState.GRANTED)) { call.resolve(state()); return; }
+        String[] al = Build.VERSION.SDK_INT >= 33 ? new String[] { "location", "notify", "activity" } : Build.VERSION.SDK_INT >= 29 ? new String[] { "location", "activity" } : new String[] { "location" };
+        requestPermissionForAliases(al, call, "permOnlyCb");
+    }
+
+    @PermissionCallback
+    private void permOnlyCb(PluginCall call) { call.resolve(state()); }
+
     @PluginMethod
     public void stop(PluginCall call) {
         Intent i = new Intent(getContext(), TrackService.class).setAction("stop");
