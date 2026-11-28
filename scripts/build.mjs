@@ -3,7 +3,8 @@ import { build } from 'esbuild';
 import { writeFileSync, readFileSync, existsSync } from 'node:fs';
 await build({ entryPoints: ['src/sync.js'], bundle: true, minify: true, format: 'iife', target: ['es2020', 'chrome89', 'safari15'], outfile: 'www/sync.js', legalComments: 'none' });
 const cfgEnv = process.env.FIREBASE_CONFIG && process.env.FIREBASE_CONFIG.trim();
-const local = existsSync('firebase.config.json') ? readFileSync('firebase.config.json', 'utf8') : null;
+// firebase.public.json: cấu hình web của Firebase (không phải mật khẩu — bảo mật nằm ở Firestore rules), được phép đưa vào kho mã
+const local = existsSync('firebase.config.json') ? readFileSync('firebase.config.json', 'utf8') : existsSync('firebase.public.json') ? readFileSync('firebase.public.json', 'utf8') : null;
 let cfg = null;
 try { cfg = cfgEnv ? JSON.parse(cfgEnv) : local ? JSON.parse(local) : null } catch (e) { console.error('FIREBASE_CONFIG is not valid JSON'); process.exit(1) }
 const pages = process.env.PAGES_URL || '';
