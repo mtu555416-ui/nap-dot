@@ -1,0 +1,785 @@
+{
+"us:Butter": {
+"name": "Butter",
+"ids": [
+"01001",
+"01002",
+"01145",
+"04601",
+"04602"
+],
+"file": "File:Švédský koláč naruby 904 (cropped).JPG",
+"artist": "Matěj Baťha",
+"lic": "CC BY-SA 3.0",
+"how": "enwiki:Butter",
+"key": "63616965e18a",
+"override": false
+},
+"us:Butter oil": {
+"name": "Butter oil",
+"ids": [
+"01003"
+],
+"file": "File:Butterschmalz-2.jpg",
+"artist": "Rainer Z ...",
+"lic": "CC BY-SA 3.0",
+"how": "enwiki:Clarified butter",
+"key": "a0313a136de7",
+"override": false
+},
+"us:Cheese, blue": {
+"name": "Cheese, blue",
+"ids": [
+"01004"
+],
+"file": "File:Bleu au lait de chèvre.jpg",
+"artist": "Véronique PAGNIER",
+"lic": "CC BY-SA 3.0",
+"how": "enwiki:Blue cheese",
+"key": "d12559255a49",
+"override": false
+},
+"us:Cheese, brick": {
+"name": "Cheese, brick",
+"ids": [
+"01005"
+],
+"file": "File:Brickcheese.jpg",
+"artist": "Wonder al",
+"lic": "CC0",
+"how": "enwiki:Brick cheese",
+"key": "89cfb21ca48a",
+"override": false
+},
+"us:Cheese, brie": {
+"name": "Cheese, brie",
+"ids": [
+"01006"
+],
+"file": "File:Brie 01.jpg",
+"artist": "Coyau",
+"lic": "CC BY-SA 3.0",
+"how": "enwiki:Brie",
+"key": "81ed63cefa28",
+"override": false
+},
+"us:Cheese, camembert": {
+"name": "Cheese, camembert",
+"ids": [
+"01007"
+],
+"file": "File:Camembert de Normandie (AOP) 11.jpg",
+"artist": "Coyau",
+"lic": "CC BY-SA 3.0",
+"how": "enwiki:Camembert",
+"key": "bb9e21647bb6",
+"override": false
+},
+"us:Cheese, caraway": {
+"name": "Cheese, caraway",
+"ids": [
+"01008"
+],
+"file": "File:Carum carvi - Köhler–s Medizinal-Pflanzen-172.jpg",
+"artist": "Franz Eugen Köhler, Köhler's Medizinal-Pflanzen",
+"lic": "Public domain",
+"how": "enwiki-search:Caraway",
+"key": "423f6dbe6da6",
+"override": false
+},
+"us:Cheese, cheddar": {
+"name": "Cheese, cheddar",
+"ids": [
+"01009",
+"01260",
+"01265",
+"01270"
+],
+"file": "File:Somerset-Cheddar.jpg",
+"artist": "J.P.Lon",
+"lic": "CC BY-SA 3.0",
+"how": "enwiki:Cheddar",
+"key": "fd66d434c697",
+"override": false
+},
+"us:Cheese, cheshire": {
+"name": "Cheese, cheshire",
+"ids": [
+"01010"
+],
+"file": "File:Cheshire Cheese.jpg",
+"artist": "The original uploader was Y6y6y6 at English Wikipedia. Later versions were uploaded by Iai",
+"lic": "Public domain",
+"how": "enwiki:Cheshire cheese",
+"key": "7f33209c67d0",
+"override": false
+},
+"us:Cheese, colby": {
+"name": "Cheese, colby",
+"ids": [
+"01011"
+],
+"file": "File:Colby Cheese.jpg",
+"artist": "Jeff the quiet",
+"lic": "CC BY-SA 3.0",
+"how": "enwiki:Colby cheese",
+"key": "63732a5eb63c",
+"override": false
+},
+"us:Cheese, cottage": {
+"name": "Cheese, cottage",
+"ids": [
+"01012",
+"01013",
+"01014",
+"01015",
+"01016",
+"42235",
+"43273",
+"43352",
+"43396"
+],
+"file": "File:Cottagecheese200px.jpg",
+"artist": "FASTILY (TALK)",
+"lic": "CC BY-SA 3.0",
+"how": "enwiki:Cottage cheese",
+"key": "7e9830a66608",
+"override": false
+},
+"us:Cheese, cream": {
+"name": "Cheese, cream",
+"ids": [
+"01017",
+"01186",
+"43274"
+],
+"file": "File:Philly cream cheese.jpg",
+"artist": "Renee Comet (photographer)",
+"lic": "Public domain",
+"how": "enwiki:Cream cheese",
+"key": "1a413fa938d5",
+"override": false
+},
+"us:Cheese, edam": {
+"name": "Cheese, edam",
+"ids": [
+"01018"
+],
+"file": "File:SmallEdamCheese.jpg",
+"artist": "Yvwv",
+"lic": "CC BY-SA 3.0",
+"how": "enwiki:Edam cheese",
+"key": "f66952d13959",
+"override": false
+},
+"us:Cheese, feta": {
+"name": "Cheese, feta",
+"ids": [
+"01019"
+],
+"file": "File:Feta Cheese.jpg",
+"artist": "JJ Harrison (https://www.jjharrison.com.au/)",
+"lic": "CC BY-SA 2.5",
+"how": "enwiki:Feta",
+"key": "037a6134de39",
+"override": false
+},
+"us:Cheese, fontina": {
+"name": "Cheese, fontina",
+"ids": [
+"01020"
+],
+"file": "File:Fontina DOP.jpg",
+"artist": "Luigi Chiesa",
+"lic": "CC BY 3.0",
+"how": "enwiki:Fontina",
+"key": "dca2117d2493",
+"override": false
+},
+"us:Cheese, gjetost": {
+"name": "Cheese, gjetost",
+"ids": [
+"01021"
+],
+"file": "File:Brunost.jpg",
+"artist": "Không rõ tác giả",
+"lic": "CC BY-SA 3.0",
+"how": "enwiki:Brunost",
+"key": "a71b7701c9b3",
+"override": false
+},
+"us:Cheese, gouda": {
+"name": "Cheese, gouda",
+"ids": [
+"01022"
+],
+"file": "File:Chesses gouda affinage.JPG",
+"artist": "No machine-readable author provided. Alpha.prim~commonswiki assumed (based on copyright cl",
+"lic": "Public domain",
+"how": "enwiki:Gouda cheese",
+"key": "a6b3a4648545",
+"override": false
+},
+"us:Cheese, gruyere": {
+"name": "Cheese, gruyere",
+"ids": [
+"01023"
+],
+"file": "File:Gruyere alpage th wa.jpg",
+"artist": "Gruyere alpage",
+"lic": "CC BY-SA 4.0",
+"how": "enwiki:Gruyère",
+"key": "701b1702b12c",
+"override": false
+},
+"us:Cheese, limburger": {
+"name": "Cheese, limburger",
+"ids": [
+"01024"
+],
+"file": "File:Cheese limburger edit.jpg",
+"artist": "Original photo by John Sullivan. Edit own work.",
+"lic": "Public domain",
+"how": "enwiki:Limburger",
+"key": "bc2d80d224ae",
+"override": false
+},
+"us:Cheese, monterey": {
+"name": "Cheese, monterey",
+"ids": [
+"01025",
+"42155"
+],
+"file": "File:Homemade pulled pork & Monterey Jack cheese panini and fries - Hilltop Cafe 2025-05-08.jpg",
+"artist": "Andy Li",
+"lic": "CC0",
+"how": "commons-search",
+"key": "8f0569744145",
+"override": false
+},
+"us:Cheese, mozzarella": {
+"name": "Cheese, mozzarella",
+"ids": [
+"01026",
+"01027",
+"01028",
+"01029",
+"01271",
+"42304",
+"43597"
+],
+"file": "File:Mozzarella di bufala3.jpg",
+"artist": "Popo le Chien",
+"lic": "CC BY-SA 3.0",
+"how": "enwiki:Mozzarella",
+"key": "3bc4f079bdb2",
+"override": false
+},
+"us:Cheese, muenster": {
+"name": "Cheese, muenster",
+"ids": [
+"01030",
+"42303"
+],
+"file": "File:Block of Muenster cheese.jpg",
+"artist": "No machine-readable author provided. Brion VIBBER assumed (based on copyright claims).",
+"lic": "CC BY-SA 3.0",
+"how": "enwiki:Muenster cheese",
+"key": "926d9ba37d89",
+"override": false
+},
+"us:Cheese, neufchatel": {
+"name": "Cheese, neufchatel",
+"ids": [
+"01031"
+],
+"file": "File:Cœurs de Neufchâtel 02.jpg",
+"artist": "Coyau",
+"lic": "CC BY-SA 3.0",
+"how": "enwiki:Neufchâtel cheese",
+"key": "8be40c45ef07",
+"override": false
+},
+"us:Cheese, parmesan": {
+"name": "Cheese, parmesan",
+"ids": [
+"01032",
+"01033",
+"01146",
+"01204",
+"43340"
+],
+"file": "File:Parmigiano Reggiano, Italien, Europäische Union.jpg",
+"artist": "Naturpuur",
+"lic": "CC BY-SA 4.0",
+"how": "enwiki:Parmesan",
+"key": "ecab48b264eb",
+"override": false
+},
+"us:Cheese, port de salut": {
+"name": "Cheese, port de salut",
+"ids": [
+"01034"
+],
+"file": "File:Port Salut cheese.jpg",
+"artist": "Jon Sullivan",
+"lic": "Public domain",
+"how": "enwiki-search:Port Salut",
+"key": "9c48cd6b8892",
+"override": false
+},
+"us:Cheese, provolone": {
+"name": "Cheese, provolone",
+"ids": [
+"01035",
+"01208"
+],
+"file": "File:Provolone watermelon shape.jpg",
+"artist": "like the grand canyon",
+"lic": "CC BY 2.0",
+"how": "enwiki:Provolone",
+"key": "8804b3110a35",
+"override": false
+},
+"us:Cheese, ricotta": {
+"name": "Cheese, ricotta",
+"ids": [
+"01036",
+"01037"
+],
+"file": "File:Ricotte fresche.jpg",
+"artist": "8w9d",
+"lic": "CC0",
+"how": "enwiki:Ricotta",
+"key": "9791361e565e",
+"override": false
+},
+"us:Cheese, romano": {
+"name": "Cheese, romano",
+"ids": [
+"01038"
+],
+"file": "File:Romano, 3 Months (7005123366).jpg",
+"artist": "Brian Boucheron from Rochester, New York, United States of America",
+"lic": "CC BY 2.0",
+"how": "enwiki:Romano cheese",
+"key": "1d92bb8e2846",
+"override": false
+},
+"us:Cheese, roquefort": {
+"name": "Cheese, roquefort",
+"ids": [
+"01039"
+],
+"file": "File:Wikicheese - Roquefort - 20150417 - 003.jpg",
+"artist": "Thesupermat",
+"lic": "CC BY-SA 4.0",
+"how": "enwiki:Roquefort",
+"key": "1f538f887f59",
+"override": false
+},
+"us:Cheese, swiss": {
+"name": "Cheese, swiss",
+"ids": [
+"01040",
+"43405",
+"43589"
+],
+"file": "File:NCI swiss cheese.jpg",
+"artist": "Renee Comet (photographer)",
+"lic": "Public domain",
+"how": "enwiki-search:Swiss cheese (North America)",
+"key": "06c6527a09f6",
+"override": false
+},
+"us:Cheese, tilsit": {
+"name": "Cheese, tilsit",
+"ids": [
+"01041"
+],
+"file": "File:Tilsit cheese.jpg",
+"artist": "Jon Sullivan",
+"lic": "Public domain",
+"how": "enwiki:Tilsit cheese",
+"key": "2f60537f5199",
+"override": false
+},
+"us:Cheese, pasteurized process": {
+"name": "Cheese, pasteurized process",
+"ids": [
+"01042",
+"01043",
+"01044",
+"01253",
+"42205",
+"43275",
+"43379",
+"43398"
+],
+"file": null,
+"how": "not-found"
+},
+"us:Cheese food": {
+"name": "Cheese food",
+"ids": [
+"01045",
+"01046",
+"01047",
+"01254",
+"44048"
+],
+"file": "File:Eru goudkuipje sambal.jpg",
+"artist": "Takeaway",
+"lic": "CC BY-SA 3.0",
+"how": "enwiki:Processed cheese",
+"key": "81d6adfc43c2",
+"override": false
+},
+"us:Cheese spread": {
+"name": "Cheese spread",
+"ids": [
+"01048",
+"01259",
+"43276"
+],
+"file": "File:Eru goudkuipje sambal (cropped).jpg",
+"artist": "Takeaway",
+"lic": "CC BY 3.0",
+"how": "enwiki:Cheese spread",
+"key": "fef8bf03626e",
+"override": false
+},
+"us:Cream, fluid": {
+"name": "Cream, fluid",
+"ids": [
+"01049",
+"01050",
+"01052",
+"01053"
+],
+"file": null,
+"how": "not-found"
+},
+"us:Cream, whipped": {
+"name": "Cream, whipped",
+"ids": [
+"01054"
+],
+"file": "File:Hot chocolate (2).jpg",
+"artist": "masatoshi_ from Kyoto, Japan",
+"lic": "CC BY 2.0",
+"how": "enwiki:Whipped cream",
+"key": "22c445cce6d2",
+"override": false
+},
+"us:Cream, sour": {
+"name": "Cream, sour",
+"ids": [
+"01055",
+"01056"
+],
+"file": "File:Bowl of chili with sour cream and cheese.jpg",
+"artist": "Andy Melton from Lancing, TN, USA",
+"lic": "CC BY-SA 2.0",
+"how": "enwiki:Sour cream",
+"key": "814de0cdbb83",
+"override": false
+},
+"us:Eggnog": {
+"name": "Eggnog",
+"ids": [
+"01057"
+],
+"file": "File:Eggnog2.jpg",
+"artist": "Dinner Series",
+"lic": "CC BY 2.0",
+"how": "enwiki:Eggnog",
+"key": "199b2c3727c3",
+"override": false
+},
+"us:Sour dressing": {
+"name": "Sour dressing",
+"ids": [
+"01058"
+],
+"file": null,
+"how": "not-found"
+},
+"us:Milk, filled": {
+"name": "Milk, filled",
+"ids": [
+"01059",
+"01060"
+],
+"file": "File:Glass of Milk (33657535532).jpg",
+"artist": "NIAID",
+"lic": "CC BY 2.0",
+"how": "enwiki-search:Milk",
+"key": "50fdd238b41d",
+"override": false
+},
+"us:Cheese, American": {
+"name": "Cheese, American",
+"ids": [
+"01061"
+],
+"file": "File:Single wrapped slice of processed cheese.jpg",
+"artist": "Amin",
+"lic": "CC BY-SA 4.0",
+"how": "enwiki:American cheese",
+"key": "7af017d90869",
+"override": false
+},
+"us:Cream substitute": {
+"name": "Cream substitute",
+"ids": [
+"01067",
+"01068",
+"01069",
+"01205",
+"01206",
+"42136",
+"42141"
+],
+"file": null,
+"how": "not-found"
+},
+"us:Dessert topping": {
+"name": "Dessert topping",
+"ids": [
+"01070",
+"01071",
+"01072",
+"01073"
+],
+"file": "File:Desserts.jpg",
+"artist": "Peggy Greb, USDA ARS",
+"lic": "Public domain",
+"how": "enwiki-search:Dessert",
+"key": "6a82480a49af",
+"override": false
+},
+"us:Sour cream": {
+"name": "Sour cream",
+"ids": [
+"01074",
+"01178",
+"01179",
+"01180"
+],
+"file": "File:Bowl of chili with sour cream and cheese.jpg",
+"artist": "Andy Melton from Lancing, TN, USA",
+"lic": "CC BY-SA 2.0",
+"how": "enwiki:Sour cream",
+"key": "814de0cdbb83",
+"override": false
+},
+"us:Milk substitutes": {
+"name": "Milk substitutes",
+"ids": [
+"01076"
+],
+"file": "File:Non-Dairy Milk (5082987978).jpg",
+"artist": "Veganbaking.net from USA",
+"lic": "CC BY-SA 2.0",
+"how": "enwiki:Milk substitute",
+"key": "96f4ee760490",
+"override": false
+},
+"us:Milk, whole": {
+"name": "Milk, whole",
+"ids": [
+"01077",
+"01211"
+],
+"file": "File:Foods.jpg",
+"artist": "Keith Weller, USDA ARS",
+"lic": "Public domain",
+"how": "enwiki-search:Whole food",
+"key": "2a1d3ccf0e45",
+"override": false
+},
+"us:Milk, producer": {
+"name": "Milk, producer",
+"ids": [
+"01078"
+],
+"file": "File:Glass of Milk (33657535532).jpg",
+"artist": "NIAID",
+"lic": "CC BY 2.0",
+"how": "enwiki-search:Milk",
+"key": "50fdd238b41d",
+"override": false
+},
+"us:Milk, reduced fat": {
+"name": "Milk, reduced fat",
+"ids": [
+"01079",
+"01080",
+"01081",
+"01152",
+"01174"
+],
+"file": "File:Glass of Milk (33657535532).jpg",
+"artist": "NIAID",
+"lic": "CC BY 2.0",
+"how": "enwiki:Milk",
+"key": "50fdd238b41d",
+"override": false
+},
+"us:Milk, lowfat": {
+"name": "Milk, lowfat",
+"ids": [
+"01082",
+"01083",
+"01084"
+],
+"file": "File:Glass of Milk (33657535532).jpg",
+"artist": "NIAID",
+"lic": "CC BY 2.0",
+"how": "enwiki:Milk",
+"key": "50fdd238b41d",
+"override": false
+},
+"us:Milk, nonfat": {
+"name": "Milk, nonfat",
+"ids": [
+"01085",
+"01086",
+"01087",
+"01151"
+],
+"file": null,
+"how": "not-found"
+},
+"us:Milk, buttermilk": {
+"name": "Milk, buttermilk",
+"ids": [
+"01088",
+"01094",
+"01230",
+"42189"
+],
+"file": "File:Buttermilk-(right)-and-Milk-(left).jpg",
+"artist": "Ukko-wc",
+"lic": "CC BY-SA 3.0",
+"how": "enwiki-search:Buttermilk",
+"key": "8f0d57c81e10",
+"override": false
+},
+"us:Milk, low sodium": {
+"name": "Milk, low sodium",
+"ids": [
+"01089"
+],
+"file": null,
+"how": "not-found"
+},
+"us:Milk, dry": {
+"name": "Milk, dry",
+"ids": [
+"01090",
+"01091",
+"01092",
+"01093",
+"01154",
+"01155",
+"01212"
+],
+"file": "File:Milk powder cropped.jpg",
+"artist": "ProjectManhattan",
+"lic": "CC BY-SA 3.0",
+"how": "enwiki:Powdered milk",
+"key": "6bd8a48a226c",
+"override": false
+},
+"us:Milk, canned": {
+"name": "Milk, canned",
+"ids": [
+"01095",
+"01096",
+"01097",
+"01153",
+"01214"
+],
+"file": "File:HK food 壽星公牌 Longevity Brand canned 煉奶 sweetened milk 佳寶食品超市 Kai Bo Food Supermarket December 2021 SS2 02.jpg",
+"artist": "Tauoming Ka Seeai",
+"lic": "CC BY-SA 4.0",
+"how": "commons-search",
+"key": "9ee45e23f658",
+"override": false
+},
+"us:Milk, chocolate": {
+"name": "Milk, chocolate",
+"ids": [
+"01102",
+"01103",
+"01104",
+"01202",
+"01292",
+"01305"
+],
+"file": "File:Chocolate milk.JPG",
+"artist": "stevepb",
+"lic": "CC0",
+"how": "enwiki:Chocolate milk",
+"key": "b0be4f03b46d",
+"override": false
+},
+"us:Milk, chocolate beverage": {
+"name": "Milk, chocolate beverage",
+"ids": [
+"01105"
+],
+"file": "File:Chocolate milk.JPG",
+"artist": "stevepb",
+"lic": "CC0",
+"how": "enwiki-search:Chocolate milk",
+"key": "b0be4f03b46d",
+"override": false
+},
+"us:Milk, goat": {
+"name": "Milk, goat",
+"ids": [
+"01106"
+],
+"file": "File:Liqueur from goat milk, Fuerteventura.JPG",
+"artist": "MOs810",
+"lic": "CC BY-SA 4.0",
+"how": "enwiki:Goat milk",
+"key": "f24f3804a403",
+"override": false
+},
+"us:Milk, human": {
+"name": "Milk, human",
+"ids": [
+"01107"
+],
+"file": "File:Human Breastmilk - Foremilk and Hindmilk.png",
+"artist": "Azoreg",
+"lic": "CC BY-SA 3.0",
+"how": "enwiki:Breast milk",
+"key": "0f789546023f",
+"override": false
+},
+"us:Milk, indian buffalo": {
+"name": "Milk, indian buffalo",
+"ids": [
+"01108"
+],
+"file": null,
+"how": "not-found"
+},
+"us:Milk, sheep": {
+"name": "Milk, sheep",
+"ids": [
+"01109"
+],
+"file": "File:Sheepparlour.jpg",
+"artist": "Schaeferhof",
+"lic": "CC BY-SA 3.0",
+"how": "enwiki:Sheep milk",
+"key": "fbc21813d242",
+"override": false
+}
+}
