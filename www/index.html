@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nạp Đốt</title>
+<meta name="theme-color" content="#1d6b45">
+<meta name="description" content="Nạp Đốt — Calo món Việt & Gym: dinh dưỡng 9.700 thực phẩm và món Việt, calo hôm nay, sổ tập gym.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nạp Đốt">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+/* VOICE: clinical, exact, calm — a reference tool you trust
+   IDEA: the printed Nutrition Facts label, heavy black rules and all
+   PICTURE: the working tool itself; each food opens as a full label
+   COLOUR and TYPE: white + leaf green field, tomato/yellow macro accents; Be Vietnam Pro
+   LAYOUT: phone-first single column, green search band, bottom tab bar */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1512);--ink:light-dark(#141414,#eef2ef);--mut:light-dark(#5b625e,#9aa69f);
+--line:light-dark(#e4e8e5,#26322b);--panel:light-dark(#f3f6f4,#18211c);
+--g:light-dark(#1d6b45,#1f5c3e);--g2:light-dark(#e3f1e9,#1c3328);--gi:#ffffff;
+--p:light-dark(#1d8a57,#4cc488);--c:light-dark(#d99a00,#f4c430);--f:light-dark(#e4572e,#ff7a55);--rule:var(--ink)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.top{background:var(--g);color:var(--gi);padding:calc(14px + env(safe-area-inset-top)) max(5vw,16px) 16px;position:sticky;top:0;z-index:5}
+.wrap{max-width:760px;margin:0 auto}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand h1{font-size:24px;line-height:1.1;font-weight:800;margin:0}
+.brand{position:relative}.acct{position:absolute;right:0;top:-4px;width:44px;height:44px;border-radius:22px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;display:flex;align-items:center;justify-content:center}#acctDot{position:absolute;right:6px;top:6px;width:10px;height:10px;border-radius:5px;background:transparent}#acctDot.on{background:#4cc488}#acctDot.err{background:#f2b632}
+.brand h1{padding-right:52px}
+.brand h1 .tag{font-size:13px;font-weight:600;opacity:.8;margin-left:6px;letter-spacing:0}
+.brand small{font-size:13px;opacity:.85}
+.sb{margin-top:12px;position:relative}
+.sb input{width:100%;height:48px;border:0;border-radius:12px;padding:0 44px 0 14px;font-size:16px;background:#fff;color:#141414}
+.sb input::-webkit-search-cancel-button{display:none}
+.sb button{position:absolute;right:4px;top:4px;width:40px;height:40px;border:0;background:none;color:#5b625e;font-size:20px;border-radius:10px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:36px;padding:0 14px;border-radius:18px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;font-size:14px;white-space:nowrap}
+.chip.on{background:#fff;color:#1d6b45;border-color:#fff;font-weight:600}
+main{padding:12px max(5vw,16px) 24px}
+.view{display:none}.view.on{display:block}
+.hint{color:var(--mut);font-size:14px;margin:6px 0 10px}
+.pickbar{background:var(--c);color:#141414;border-radius:12px;padding:10px 14px;margin:4px 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.pickbar button{border:0;background:#141414;color:#fff;border-radius:8px;height:36px;padding:0 12px}
+.list{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:50px minmax(0,1fr) auto;gap:4px 12px;padding:12px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.item:active{background:var(--panel)}
+.item b{font-weight:600;font-size:16px;line-height:1.3}
+.item .en{grid-column:2;color:var(--mut);font-size:13px;line-height:1.35}
+.vnb{font-style:normal;font-weight:800;font-size:11px;color:#fff;background:var(--f);border-radius:4px;padding:1px 5px;margin-right:6px;vertical-align:1px}
+.thumb{grid-row:1/4;grid-column:1;align-self:center;display:flex;background:var(--panel);border-radius:12px;padding:2px}
+.item b{grid-column:2}
+.item .kc{grid-row:1/3;grid-column:3;text-align:right;font-weight:800;font-size:18px;white-space:nowrap;align-self:center}
+.item .kc small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+.mini{grid-column:2/-1;display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--line);margin-top:4px}
+.mini i{display:block;height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.legend .nl::before{display:none}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:var(--k);vertical-align:-1px}
+.empty{padding:32px 8px;text-align:center;color:var(--mut)}
+.sheet{position:fixed;inset:0;background:var(--bg);z-index:20;overflow-y:auto;transform:translateY(100%);transition:transform .28s ease;padding:calc(10px + env(safe-area-inset-top)) max(5vw,16px) calc(110px + env(safe-area-inset-bottom))}
+.sheet.on{transform:none}
+@media (prefers-reduced-motion:reduce){.sheet{transition:none}}
+.shead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.icon{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-size:20px;line-height:1}
+.label{border:2px solid var(--rule);padding:10px 12px 12px;max-width:760px;margin:0 auto}
+.hero{display:flex;align-items:center;gap:12px}.hero .fic{flex:none;background:var(--panel);border-radius:16px;padding:4px}
+.label h2{font-size:28px;line-height:1.08;font-weight:800;margin:0;text-wrap:balance}
+.label .en{color:var(--mut);font-size:13px;margin:4px 0 8px}
+.r8{border-top:9px solid var(--rule);margin:8px 0 0}.r4{border-top:4px solid var(--rule);margin:6px 0 0}.r1{border-top:1px solid var(--rule)}
+.portion{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:8px;margin:8px 0 10px}
+.portion select,.portion input,.sel{height:46px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:0 10px;font-size:16px;width:100%}
+.cal{display:flex;justify-content:space-between;align-items:flex-end;padding:4px 0}
+.cal b{font-size:24px;font-weight:800}.cal strong{font-size:clamp(40px,12vw,52px);font-weight:800;line-height:1}
+.macro{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:10px 0 6px;background:var(--line)}
+.macro i{height:100%}
+.dvh{display:flex;justify-content:space-between;font-size:13px;font-weight:600;padding:4px 0}
+.sec{font-weight:800;font-size:15px;padding:8px 0 2px;border-top:4px solid var(--rule);margin-top:6px}
+.nr{display:grid;grid-template-columns:minmax(0,1fr) auto 46px;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.nr .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nr .d{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.nr .bar{grid-column:1/-1;height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:-2px}
+.nr .bar i{display:block;height:100%;background:var(--p)}
+.nr.na .v,.nr.na .d{color:var(--mut);font-weight:400}
+.foot{font-size:13px;color:var(--mut);margin-top:10px;line-height:1.45}
+.actions{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--bg);border-top:1px solid var(--line);padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:10px;transform:translateY(110%);transition:transform .28s}
+.actions.on{transform:none}
+.btn{height:48px;border-radius:12px;border:0;background:var(--g);color:#fff;font-weight:600;font-size:16px;padding:0 14px}
+.btn.alt{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.btn.sm{height:40px;font-size:14px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 6px;color:var(--mut);text-decoration:none;font-size:12px;min-height:60px;justify-content:center}
+.tabs a.on{color:var(--g);font-weight:600}
+:root[data-theme=dark] .tabs a.on{color:var(--p)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tabs a.on{color:var(--p)}}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+h3{font-size:20px;font-weight:800;margin:8px 0 6px}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.slot{border:2px solid var(--rule);border-radius:4px;padding:10px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.slot .t{font-size:13px;font-weight:800}
+.slot b{font-weight:600;font-size:15px;line-height:1.3}
+.cmp{width:100%;border-collapse:collapse;font-size:14px}
+.cmp th,.cmp td{padding:7px 4px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cmp th:first-child,.cmp td:first-child{text-align:left;white-space:normal}
+.cmp tr.s td{font-weight:800;border-top:3px solid var(--rule);text-align:left;padding-top:10px}
+.cmp td.w{color:var(--g);font-weight:800}
+:root[data-theme=dark] .cmp td.w{color:var(--p)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:8px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:10px}
+.seg button{flex:1;height:42px;border:0;background:var(--panel);font-size:14px}
+.seg button.on{background:var(--g);color:#fff;font-weight:600}
+.rk{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer;align-items:center}
+.rk .n{font-weight:800;color:var(--mut);font-size:14px}
+.rk .v{font-weight:800;white-space:nowrap;text-align:right}
+.rk .bar{grid-column:2/-1;height:5px;background:var(--line);border-radius:3px;overflow:hidden}
+.rk .bar i{display:block;height:100%;background:var(--f)}
+.dsum{border:2px solid var(--rule);padding:12px;margin-bottom:14px}
+.de{display:grid;grid-template-columns:minmax(0,1fr) 86px 40px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.de b{font-weight:600;font-size:15px;line-height:1.3}.de small{display:block;color:var(--mut);font-size:13px}
+.de input{height:40px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:0 8px;width:100%;text-align:right;font-size:16px}
+.x{width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:none;font-size:18px}
+.dayhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 10px}.dayhead h3{margin:0;text-align:center}
+.nr.wd{grid-template-columns:minmax(0,1fr) auto auto}.nr.wd .d{font-weight:600;color:var(--mut);white-space:nowrap}.nr.wd .d.ov{color:var(--f)}
+.icon:disabled{opacity:.35}
+.prof{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;background:var(--panel)}
+.prof summary{cursor:pointer;display:flex;flex-direction:column;gap:2px;list-style:none}.prof summary::-webkit-details-marker{display:none}
+.prof summary span{font-size:14px;color:var(--mut)}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.pgrid label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}.pgrid .full{grid-column:1/-1}
+.pgrid .sel{background:var(--bg)}
+.big{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}.big span{font-weight:800;font-size:18px;color:var(--g)}
+.big strong{font-size:clamp(40px,12vw,54px);line-height:1;font-weight:800;color:var(--g)}.big small{font-size:18px;font-weight:600}
+:root[data-theme=dark] .big span,:root[data-theme=dark] .big strong{color:var(--p)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .big span,:root:not([data-theme=light]) .big strong{color:var(--p)}}
+.big.over span,.big.over strong{color:var(--f)!important}
+.track{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:12px 0 6px}.track i{display:block;height:100%;background:var(--p)}
+.big.over+.track i{background:var(--f)}
+.er{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:15px;font-variant-numeric:tabular-nums}.er span:last-child{white-space:nowrap}
+.er.b{font-weight:800;border-top:2px solid var(--rule)}
+.warn{background:var(--c);color:#141414;border-radius:8px;padding:8px 10px;font-size:14px;margin:8px 0 0}
+.d.ov{color:var(--f)}
+.meal{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.mh{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}.mh b{font-size:16px}.mh span{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}.mh small{font-weight:400;color:var(--mut)}
+.exrow{display:grid;grid-template-columns:minmax(0,1fr) 72px auto;gap:8px;margin:10px 0 4px}
+.pm{border-top:1px solid var(--line);padding:8px 0}.pi{display:flex;justify-content:space-between;gap:10px;font-size:15px;padding:3px 0}.pi small{color:var(--mut)}.pi span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.chk{display:flex!important;flex-direction:row!important;align-items:center;gap:10px;font-weight:600;min-height:44px}.chk input{width:22px;height:22px;accent-color:var(--g)}
+.wtrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;font-weight:600}.wtrow input{width:110px;text-align:right}
+.mcard{background:var(--panel);border-radius:10px;padding:10px 12px;margin-top:10px}
+.okp{color:var(--p)!important;font-weight:600}.lowp{color:var(--f)!important}
+.exrow2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:10px 0 4px}
+.exc{border-top:1px solid var(--line);padding:10px 0}
+.srow{display:grid;grid-template-columns:36px minmax(0,1fr) minmax(0,1fr) 40px;gap:8px;align-items:center;margin:4px 0}.srow input{height:42px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:0 8px;text-align:right;font-size:16px;width:100%}
+.srow.hd{font-size:12px;color:var(--mut);margin:0}.srow span:first-child{text-align:center;font-weight:600;color:var(--mut)}
+.prb{font-style:normal;background:var(--c);color:#141414;font-size:12px;font-weight:800;border-radius:6px;padding:2px 6px}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}.mgc{border:1px solid var(--line);border-radius:8px;padding:6px 8px;display:flex;flex-direction:column}.mgc b{font-size:20px;line-height:1.1}.mgc span{font-size:13px;color:var(--mut)}
+.mgc.mid{border-color:var(--c)}.mgc.ok{border-color:var(--p);background:var(--g2)}
+.tips summary{cursor:pointer;font-weight:600;font-size:14px;margin-top:8px}
+.goal{margin:10px 0}.warnt{color:var(--f)}
+.tabs a{font-size:11px}
+.fullday{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:4px;font-size:14px}
+.dn{display:flex;align-items:center;gap:8px;min-width:0}.dn>span{min-width:0}.dn .fic{flex:none;background:var(--panel);border-radius:9px}
+.exhead .mh{flex-wrap:nowrap;align-items:flex-start}.exhead .mh b{flex:1}
+.exhead{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:start}
+.exfig{width:100%;height:auto;display:block;background:var(--panel);border-radius:12px}.exfig.sm{width:64px;flex:none}.exfig.md{width:140px;flex:none}
+.xprev{display:flex;align-items:center;gap:10px;margin:6px 0}
+.cue{font-size:13.5px;line-height:1.45;margin:4px 0 0;color:var(--ink)}
+.lib{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}.lib summary{cursor:pointer;font-weight:700;min-height:28px}
+.lib h4{margin:12px 0 6px;font-size:15px}.libg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.libc{border:1px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:4px}.libc b{font-size:14px;line-height:1.3}.libc .hint{font-size:12.5px;margin:0}.libc .cue{font-size:12.5px;flex:1}
+@media(max-width:420px){.exhead{grid-template-columns:96px minmax(0,1fr)}}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 8px;cursor:zoom-in}.pics figure{margin:0;position:relative}.pics img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;background:var(--panel);display:block}.pics figcaption{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;padding:1px 6px;border-radius:4px}
+.limg{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;cursor:zoom-in;display:block}
+.cthumb{width:56px;height:40px;object-fit:cover;border-radius:6px;flex:none;cursor:zoom-in}.cprev{width:120px;height:80px;object-fit:cover;border-radius:8px;cursor:zoom-in}
+.lbx{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:40;display:flex;align-items:center;justify-content:center;padding:16px}.lbin{background:var(--bg);border-radius:14px;padding:14px;max-width:560px;width:100%;max-height:90vh;overflow:auto;position:relative}
+.lbin figure{margin:0 0 8px}.lbin img{width:100%;border-radius:8px;display:block}.lbin figcaption{font-size:13px;color:var(--mut)}.lbc{position:absolute;right:10px;top:10px}
+.fph{width:calc(100% + 24px);margin:-10px -12px 10px;aspect-ratio:16/10;object-fit:cover;display:block}
+.fimg{object-fit:cover;border-radius:10px}
+.phrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 8px}.phrow .btn{display:inline-flex;align-items:center}
+.exhead.nofig{display:block!important}
+.toast{position:fixed;left:50%;bottom:calc(140px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:30;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.src{font-size:13px;color:var(--mut);line-height:1.5;margin-top:18px}
+.src a{color:inherit}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><h1>Nạp Đốt <span class="tag">nạp vào · đốt ra</span></h1><button id="acctBtn" class="acct" type="button" aria-label="Tài khoản và đồng bộ"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span id="acctDot"></span></button><small id="count">Đang tải dữ liệu USDA…</small></div>
+  <div class="sb"><input id="q" type="search" placeholder="Tìm: phở bò, bánh chưng, rau muống, rice…" autocomplete="off" aria-label="Tìm thực phẩm"><button id="qx" aria-label="Xoá">×</button></div>
+  <div class="chips" id="chips"></div>
+</div></header>
+
+<main class="wrap">
+  <section class="view on" id="v-search">
+    <div id="pickbar"></div>
+    <div class="legend" style="margin:4px 0 2px"><span style="--k:var(--p)">Đạm</span><span style="--k:var(--c)">Carb</span><span style="--k:var(--f)">Béo</span><span style="margin-left:auto">kcal / 100 g</span></div>
+    <ul class="list" id="results"></ul>
+  </section>
+
+  <section class="view" id="v-compare">
+    <h3>So sánh 2 thực phẩm</h3>
+    <p class="hint">Mỗi 100 g. Ô đậm xanh là giá trị cao hơn.</p>
+    <div class="slots" id="slots"></div>
+    <div id="cmp"></div>
+  </section>
+
+  <section class="view" id="v-rank">
+    <h3>Xếp hạng thực phẩm giàu dưỡng chất</h3>
+    <div class="row2"><select class="sel" id="rkN" aria-label="Chất dinh dưỡng"></select><select class="sel" id="rkG" aria-label="Nhóm thực phẩm"></select></div>
+    <div class="seg" id="rkMode"><button data-m="g" class="on">Mỗi 100 g</button><button data-m="k">Mỗi 100 kcal</button></div>
+    <p class="hint" id="rkHint"></p>
+    <div id="rkList"></div>
+  </section>
+
+  <section class="view" id="v-diary">
+    <div class="dayhead"><button class="icon" id="dPrev" aria-label="Ngày trước">‹</button><h3 id="dTitle">Hôm nay</h3><button class="icon" id="dNext" aria-label="Ngày sau">›</button></div>
+    <div id="prof"></div>
+    <div class="dsum" id="dsum"></div>
+    <div id="meals"></div>
+    <div id="ex"></div>
+    <div id="plan"></div>
+  </section>
+
+  <section class="view" id="v-gym">
+    <div class="dayhead"><button class="icon" id="gPrev" aria-label="Ngày trước">‹</button><h3 id="gTitle">Hôm nay</h3><button class="icon" id="gNext" aria-label="Ngày sau">›</button></div>
+    <div id="gWeek"></div><div id="gStr"></div><div id="gCar"></div>
+  </section>
+
+  <p class="src"><b>Lưu ý sức khoẻ:</b> Nạp Đốt cung cấp thông tin dinh dưỡng và ước tính năng lượng để tham khảo, không phải thiết bị y tế và không thay thế tư vấn của bác sĩ hoặc chuyên gia dinh dưỡng. Người đang mang thai, cho con bú, dưới 18 tuổi hoặc có bệnh lý nên hỏi ý kiến chuyên gia trước khi thay đổi chế độ ăn, tập. <a href="https://REPLACE_PAGES_URL/privacy.html">Chính sách quyền riêng tư</a><br><br>Ảnh bài tập là ảnh chụp thật từ Free Exercise DB (github.com/yuhonas/free-exercise-db), phát hành phạm vi công cộng (Unlicense); bài chưa có ảnh dùng hình động tự vẽ. Ảnh món ăn: bạn tự chụp hoặc tải lên, chỉ lưu trên máy này; món chưa có ảnh dùng hình vẽ minh hoạ.<br><br>Nguồn số liệu Việt Nam (nhãn VN): Viện Dinh dưỡng Quốc gia — Bảng thành phần thực phẩm Việt Nam 2007 (526 thực phẩm, bản PDF lưu tại FAO/INFOODS) và 73 món ăn truyền thống (tính trên 100 g); 308 món ăn thông dụng tính theo khẩu phần (1 tô, 1 đĩa…) từ bảng năng lượng món ăn miền Nam, bản số hoá cộng đồng. Ở thực phẩm VN, “chất xơ” là celluloza (xơ thô) và folate là folate tổng, nên không so trực tiếp được với cột tương ứng của USDA.<br><br>Nguồn số liệu quốc tế: USDA National Nutrient Database for Standard Reference, Release 28 (Bộ Nông nghiệp Hoa Kỳ) — bộ dữ liệu gốc của FoodData Central “SR Legacy”. %NC tính theo Nhu cầu hằng ngày (Daily Value) của FDA cho người lớn, khẩu phần 2.000 kcal. Tên tiếng Việt là bản dịch tham khảo; tên tiếng Anh là tên gốc của USDA. Ô “—” nghĩa là USDA chưa phân tích chất đó, không phải bằng 0.</p>
+</main>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Thông tin dinh dưỡng"></div>
+<div class="actions" id="actions"><button class="btn alt" id="aCmp">So sánh</button><button class="btn" id="aAdd">+ Thêm vào ngày</button></div>
+<div class="toast" id="toast"></div>
+
+<nav class="tabs" aria-label="Điều hướng">
+  <a href="#search" data-v="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Tra cứu</a>
+  <a href="#compare" data-v="compare"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l-3 6h6zM19 8l-3 6h6zM5 8h14"/></svg>So sánh</a>
+  <a href="#rank" data-v="rank"><svg viewBox="0 0 24 24"><path d="M6 20V10M12 20V4M18 20v-7"/></svg>Xếp hạng</a>
+  <a href="#diary" data-v="diary"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Hôm nay</a>
+  <a href="#gym" data-v="gym"><svg viewBox="0 0 24 24"><path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"/></svg>Tập luyện</a>
+</nav>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const strip=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
+
+/* nutrient order matches data.json */
+const NV=["Năng lượng","Chất đạm (protein)","Chất béo tổng","Carbohydrate","Chất xơ","Đường tổng","Béo bão hoà","Béo không bão hoà đơn","Béo không bão hoà đa","Béo chuyển hoá (trans)","Cholesterol","Nước","Canxi","Sắt","Magie","Phốt pho","Kali","Natri","Kẽm","Đồng","Mangan","Selen","Vitamin A (RAE)","Vitamin C","Vitamin B1 (thiamin)","Vitamin B2 (riboflavin)","Vitamin B3 (niacin)","Vitamin B6","Folate (DFE)","Vitamin B12","Vitamin D","Vitamin E","Vitamin K","Cholin","Caffeine","Cồn (ethanol)"];
+function pDV(){
+  if(!prof)return DV;const m=prof.sex==='m',a=prof.age,e=energy(),T=e?e.target:2000,w=prof.w;
+  const d=DV.slice();d[0]=T;d[1]=e&&e.gym?(e.prot[0]+e.prot[1])/2:0.8*w;d[2]=T*0.25/9;d[3]=T*0.6/4;d[4]=14*T/1000;d[6]=T*0.10/9;
+  d[12]=(m?a>70:a>50)?1200:1000;d[13]=m||a>50?8:18;d[14]=m?(a<=30?400:420):(a<=30?310:320);d[15]=700;d[16]=m?3400:2600;d[17]=2000;
+  d[18]=m?11:8;d[19]=0.9;d[20]=m?2.3:1.8;d[21]=55;d[22]=m?900:700;d[23]=m?90:75;d[24]=m?1.2:1.1;d[25]=m?1.3:1.1;d[26]=m?16:14;
+  d[27]=a<=50?1.3:(m?1.7:1.5);d[28]=400;d[29]=2.4;d[30]=a>70?20:15;d[31]=15;d[32]=m?120:90;d[33]=m?550:425;return d}
+const DV=[2000,50,78,275,28,null,20,null,null,null,300,null,1300,18,420,1250,4700,2300,11,0.9,2.3,55,900,90,1.2,1.3,16,1.7,400,2.4,20,15,120,550,null,null];
+const SECS=[["Đa lượng",[1,2,3,4,5,11]],["Chất béo chi tiết",[6,7,8,9,10]],["Khoáng chất",[12,13,14,15,16,17,18,19,20,21]],["Vitamin",[22,23,24,25,26,27,28,29,30,31,32,33]],["Khác",[34,35]]];
+const GV=["Sữa & trứng","Gia vị & thảo mộc","Thức ăn trẻ em","Dầu & chất béo","Gia cầm","Súp & nước sốt","Xúc xích & thịt nguội","Ngũ cốc ăn sáng","Trái cây & nước ép","Thịt heo","Rau củ","Hạt & quả hạch","Thịt bò","Đồ uống","Cá & hải sản","Các loại đậu","Cừu, bê & thịt rừng","Bánh nướng","Đồ ngọt","Ngũ cốc, gạo & mì","Đồ ăn nhanh","Món chế biến sẵn","Đồ ăn vặt","Món bản địa Bắc Mỹ","Món nhà hàng"];
+
+/* Vietnamese ↔ USDA English terms. Used to search in Vietnamese and to show a Vietnamese gloss. */
+const DICT=[["thịt bò","beef"],["bò","beef"],["thịt heo","pork"],["thịt lợn","pork"],["heo","pork"],["lợn","pork"],["thịt gà","chicken"],["gà","chicken"],["vịt","duck"],["ngỗng","goose"],["chim cút","quail"],["gà tây","turkey"],["thịt cừu","lamb"],["cừu","lamb"],["thịt bê","veal"],["ếch","frog"],["trứng gà","egg whole chicken|egg whole"],["trứng vịt","egg duck"],["trứng cút","egg quail"],["trứng","egg"],["lòng trắng","egg white"],["lòng đỏ","egg yolk"],["gan","liver"],["tim","heart"],["xúc xích","sausage"],["thịt xông khói","bacon"],["giăm bông","ham"],["cá hồi","salmon"],["cá ngừ","tuna"],["cá thu","mackerel"],["cá rô phi","tilapia"],["cá trê","catfish"],["cá basa","catfish"],["cá tuyết","cod"],["cá chép","carp"],["cá mòi","sardine"],["cá cơm","anchovy"],["cá trích","herring"],["cá","fish"],["tôm hùm","lobster"],["tôm","shrimp"],["cua","crab"],["mực","squid"],["bạch tuộc","octopus"],["nghêu","clam"],["ngao","clam"],["sò điệp","scallop"],["hàu","oyster"],["hến","mussel"],["vẹm","mussel"],["ốc","snail"],["rong biển","seaweed"],["sữa chua","yogurt"],["sữa đậu nành","soymilk"],["sữa tươi","milk"],["sữa","milk"],["phô mai","cheese"],["phomai","cheese"],["bơ thực vật","margarine"],["bơ lạt","butter"],["kem","ice cream"],["gạo lứt","rice brown"],["gạo nếp","rice glutinous"],["xôi","rice glutinous cooked"],["cơm","rice white cooked|rice brown cooked|rice glutinous cooked"],["gạo","rice"],["bún","rice noodles"],["bánh phở","rice noodles"],["mì ý","spaghetti"],["mì","noodles"],["miến","noodles"],["bánh mì","bread"],["yến mạch","oats"],["ngô","corn"],["bắp","corn"],["lúa mì","wheat"],["bột mì","wheat flour"],["khoai lang","sweet potato"],["khoai tây","potatoes"],["khoai môn","taro"],["khoai sọ","taro"],["sắn","cassava"],["khoai mì","cassava"],["đậu phụ","tofu"],["đậu hũ","tofu"],["đậu nành","soybeans"],["đậu xanh","mung"],["đậu đen","beans black"],["đậu đỏ","beans adzuki"],["đậu gà","chickpeas"],["đậu lăng","lentils"],["đậu phộng","peanuts"],["lạc","peanuts"],["đậu Hà Lan","peas"],["đậu que","beans snap"],["đậu","beans"],["hạt điều","cashew"],["hạnh nhân","almonds"],["óc chó","walnuts"],["hạt dẻ","chestnuts"],["mè","sesame"],["vừng","sesame"],["hạt chia","chia"],["hạt lanh","flaxseed"],["hướng dương","sunflower"],["hạt bí","pumpkin seeds"],["dừa","coconut"],["rau muống","swamp cabbage"],["cải thìa","pak-choi"],["cải bẹ","mustard greens"],["cải thảo","pe-tsai"],["bắp cải","cabbage"],["súp lơ xanh","broccoli"],["bông cải xanh","broccoli"],["súp lơ","cauliflower"],["bông cải","cauliflower"],["cải xoăn","kale"],["rau bina","spinach"],["cải bó xôi","spinach"],["xà lách","lettuce"],["cà rốt","carrots"],["cà chua","tomatoes"],["cà tím","eggplant"],["dưa leo","cucumber"],["dưa chuột","cucumber"],["bí đỏ","pumpkin"],["bí ngòi","squash zucchini"],["bí đao","gourd"],["mướp đắng","balsam-pear"],["khổ qua","balsam-pear"],["mướp","gourd"],["hành tây","onions"],["hành lá","scallions"],["hành","onions"],["tỏi","garlic"],["gừng","ginger"],["ớt chuông","peppers sweet"],["ớt","peppers hot"],["nấm","mushrooms"],["giá đỗ","mung sprouted"],["măng","bamboo shoots"],["củ sen","lotus root"],["ngó sen","lotus root"],["củ cải","radishes"],["củ dền","beets"],["cần tây","celery"],["măng tây","asparagus"],["đậu bắp","okra"],["rau mùi","coriander"],["ngò","coriander"],["húng quế","basil"],["bạc hà","peppermint"],["chuối","bananas"],["táo","apples"],["cam","oranges"],["quýt","tangerines"],["chanh vàng","lemons"],["chanh","limes"],["bưởi","grapefruit"],["xoài","mangos"],["đu đủ","papayas"],["dứa","pineapple"],["thơm","pineapple"],["ổi","guavas"],["sầu riêng","durian"],["mít","jackfruit"],["vải","litchis"],["nhãn","longans"],["chôm chôm","rambutan"],["măng cụt","mangosteen"],["khế","carambola"],["dưa hấu","watermelon"],["dưa lưới","melons"],["nho khô","raisins"],["nho","grapes"],["dâu tây","strawberries"],["việt quất","blueberries"],["lê","pears"],["đào","peaches"],["mận","plums"],["kiwi","kiwifruit"],["lựu","pomegranates"],["hồng xiêm","sapote"],["na","sugar-apples"],["mãng cầu","soursop"],["trái bơ","avocados"],["quả bơ","avocados"],["chà là","dates"],["sung","figs"],["bơ","avocados|butter"],["dầu ô liu","oil olive"],["dầu","oil"],["mỡ","lard"],["đường","sugars"],["mật ong","honey"],["sô cô la","chocolate"],["socola","chocolate"],["nước tương","soy sauce"],["xì dầu","soy sauce"],["muối","salt table"],["giấm","vinegar"],["trà","tea"],["chè","tea"],["cà phê","coffee"],["bia","beer"],["rượu vang","wine"],["nước ép","juice"],["sống","raw"],["luộc","boiled"],["hấp","steamed"],["chiên","fried"],["rán","fried"],["nướng","roasted"],["quay","roasted"],["khô","dried"],["sấy","dried"],["đóng hộp","canned"],["đông lạnh","frozen"],["ức","breast"],["đùi","thigh"],["cánh","wing"],["nạc","lean"],["da","skin"],["xay","ground"]];
+const MOD={"raw":"sống","cooked":"nấu chín","boiled":"luộc","steamed":"hấp","fried":"chiên","roasted":"nướng/quay","dry roasted":"rang khô","dried":"khô","canned":"đóng hộp","frozen":"đông lạnh","smoked":"hun khói","baked":"nướng lò","grilled":"nướng vỉ","broiled":"nướng","braised":"om","stewed":"hầm","stir-fried":"xào","breast":"ức","thigh":"đùi","wing":"cánh","leg":"chân/đùi","liver":"gan","whole":"nguyên","breaded":"tẩm bột","sliced":"thái lát","fat-free":"không béo","nonfat":"không béo","non-fat":"không béo","lowfat":"ít béo","low fat":"ít béo","greek":"Hy Lạp","plain":"vị nguyên bản","firm":"cứng","soft":"mềm","dehydrated":"sấy khô","instant":"ăn liền","sweetened":"có đường","unsweetened":"không đường","skinless":"bỏ da","boneless":"rút xương","drained":"để ráo","fresh":"tươi","lean only":"chỉ nạc","ground":"xay","juice":"nước ép","white":"trắng","brown":"lứt","without salt":"không muối","with salt":"có muối","meat only":"chỉ thịt","meat and skin":"thịt và da","enriched":"bổ sung vi chất"};
+const EN2VN={};
+for(const[vn,en]of DICT){for(const e of en.split('|')){const k=e.trim();if(!EN2VN[k]&&!MOD[k])EN2VN[k]=vn}}
+Object.assign(EN2VN,{"egg":"trứng gà","rice":"gạo","fish":"cá","beans":"đậu","oil":"dầu","milk":"sữa","nuts":"hạt","seeds":"hạt","spices":"gia vị","beverages":"đồ uống","cereals":"ngũ cốc","crustaceans":"giáp xác","mollusks":"thân mềm","snacks":"đồ ăn vặt","candies":"kẹo","soup":"súp","sauce":"nước sốt","babyfood":"thức ăn trẻ em","bread":"bánh mì","cheese":"phô mai","sausage":"xúc xích","butter":"bơ (sữa)","avocados":"quả bơ","wild rice":"gạo hoang (wild rice)","tofu yogurt":"sữa chua đậu phụ"});
+const DICTN=DICT.map(([vn,en])=>[vn.toLowerCase(),strip(vn),en.split('|').map(x=>x.split(' '))]).sort((a,b)=>b[0].length-a[0].length);
+
+let D,VN=null,F=[],N=[],gsel=-1,pick=null,cur=null,grams=100;
+const st={get(k,d){try{const v=localStorage.getItem('dd-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('dd-'+k,JSON.stringify(v))}catch(e){}try{window.MamSync&&window.MamSync.local(k,v)}catch(e){}}};
+let slots=st.get('slots',[null,null]);
+let DISHG=-9,SERVG=-9;
+const qty=(f,g)=>f.su?fmt(g/100)+' phần ('+f.su+')':fmt(g)+' g';
+let rk={n:st.get('rkn',1),g:-1,m:'g'};
+
+const fmt=v=>v==null?'—':v>=100?Math.round(v).toLocaleString('vi-VN'):v>=10?(+v.toFixed(1)).toLocaleString('vi-VN'):(+v.toFixed(2)).toLocaleString('vi-VN');
+const unit=i=>N[i].unit==='kcal'?' kcal':' '+N[i].unit;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1600)};
+
+function gloss(name){
+  const segs=name.toLowerCase().split(',').map(s=>s.replace(/\(.*?\)/g,'').trim());
+  const look=s=>EN2VN[s]||EN2VN[s.replace(/es$/,'')]||EN2VN[s.replace(/s$/,'')];
+  const GEN=['fish','nuts','seeds','spices','crustaceans','mollusks','beverages','cereals','babyfood','snacks','candies','cheese','oil','sauce','soup'];
+  let main=null,from=1;
+  if(GEN.includes(segs[0])&&segs[1]){const sub=look(segs[1])||segs[1].split(' ').map(look).find(Boolean);if(sub){main=sub;from=2}else return null}
+  if(!main){main=look(segs[0]);if(!main){const w=segs[0].split(' ').map(look).filter(Boolean);main=w.length?w[w.length-1]:null}}
+  if(!main)return null;
+  if(GEN.includes(segs[0])&&from===2&&!main.startsWith(EN2VN[segs[0]]||'@')&&['fish','oil','cheese','sauce','soup'].includes(segs[0]))main=EN2VN[segs[0]]+' '+main.replace(/^(cá|dầu|phô mai) /,'');
+  if(segs[0]==='egg'){const sp={duck:'vịt',goose:'ngỗng',quail:'cút',turkey:'gà tây'}[segs[1]];main='Trứng '+(sp||'gà');if(segs.includes('white'))main='Lòng trắng trứng '+(sp||'gà');if(segs.includes('yolk'))main='Lòng đỏ trứng '+(sp||'gà')}
+  if(segs[0]==='babyfood')main='đồ ăn dặm – '+main;
+  main=main.charAt(0).toUpperCase()+main.slice(1);
+  const rest=' '+segs.join(' , ').replace(/,/g,' ')+' ';const mods=[];
+  for(const k of Object.keys(MOD).sort((a,b)=>b.length-a.length)){if(rest.includes(' '+k+' ')&&!mods.includes(MOD[k])){mods.push(MOD[k]);if(mods.length>=3)break}}
+  return main+(mods.length?' · '+mods.join(', '):'');
+}
+function parse(q){
+  let s=' '+q.toLowerCase().trim().replace(/\s+/g,' ')+' ';const alts=[];
+  for(const pass of [0,1]){
+    for(const[vn,vs,en]of DICTN){
+      const key=pass?vs:vn;const src=pass?strip(s):s;
+      const i=src.indexOf(' '+key+' ');
+      if(i>=0&&(pass===0||key.length>2)){alts.push(en);s=s.slice(0,i)+' '+s.slice(i+key.length+1)}
+    }
+  }
+  const rest=s.trim().split(' ').filter(Boolean).map(w=>[['~'+strip(w)]]);
+  return alts.concat(rest);
+}
+const wre={};const W=t=>wre[t]||(wre[t]=t[0]==='~'?new RegExp('(^|[^a-z])'+t.slice(1).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')):new RegExp('(^|[^a-z])'+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(e?s)?([^a-z]|$)'));
+function search(q,g){
+  const groups=q?parse(q):[];const out=[];
+  const raw=strip(q).replace(/[(),]/g,' ').split(' ').filter(Boolean);
+  for(const f of F){
+    if(g>=0&&f.g!==g)continue;
+    if(g===-2&&f.src!=='vn')continue;
+    if(f.src==='vn'){
+      if(raw.length&&raw.every((t,i)=>i<raw.length-1?(f.vlc+' ').includes(' '+t+' '):f.vlc.includes(' '+t))){out.push([-60+f.vlc.indexOf(' '+raw[0])*2+f.vn.length*0.5+(f.dish?-5:0),f]);continue}
+      if(!q){out.push([f.vn.length*0.5,f]);continue}
+    }
+    let score=0,ok=true;
+    for(const alt of groups){
+      let best=-1;
+      for(const toks of alt){if(toks.every(t=>W(t).test(f.lc))){const p=f.lc.indexOf(toks[0].replace('~',''));best=best<0?p:Math.min(best,p)}}
+      if(best<0){ok=false;break}score+=best
+    }
+    if(!ok)continue;
+    score+=f.n.length*0.5+(/\braw\b/.test(f.lc)?-25:0)+(/^[A-Z' ]{4,}/.test(f.n)?60:0)+([2,5,6,20,21,22,23,24].includes(f.g)?40:0)+(/breaded|battered/.test(f.lc)?20:0);
+    out.push([score,f]);
+  }
+  out.sort((a,b)=>a[0]-b[0]);return out.slice(0,80).map(x=>x[1]);
+}
+
+function miniBar(v){const p=(v[1]||0)*4,c=(v[3]||0)*4,f=(v[2]||0)*9,t=p+c+f||1;return `<i style="width:${p/t*100}%;background:var(--p)"></i><i style="width:${c/t*100}%;background:var(--c)"></i><i style="width:${f/t*100}%;background:var(--f)"></i>`}
+function title(f){return f.vn||f.n}
+function renderResults(){
+  const q=$('#q').value;const r=search(q,gsel);
+  $('#pickbar').innerHTML=addMeal&&pick==null?`<div class="pickbar"><span>Chọn món cho ${mname(addMeal).toLowerCase()} — mở món rồi bấm “+ Nhật ký”</span><button id="pc">Huỷ</button></div>`:pick!=null?`<div class="pickbar"><span>Chọn thực phẩm cho cột ${pick?'B':'A'}</span><button id="pc">Huỷ</button></div>`:'';
+  if(pick!=null)$('#pc').onclick=()=>{pick=null;go('compare')};else if(addMeal)$('#pc').onclick=()=>{addMeal=null;go('diary')};
+  if(!q&&gsel===-1){$('#results').innerHTML=`<li class="empty">Gõ tên thực phẩm bằng tiếng Việt hoặc tiếng Anh, hoặc chọn một nhóm ở trên.<br><br>Ví dụ: <b>cơm tấm</b>, <b>bún bò huế</b>, <b>phở bò</b>, <b>bánh chưng</b>, <b>rau muống</b>, <b>ức gà</b>, <b>cá hồi</b>, <b>oats</b></li>`;return}
+  $('#results').innerHTML=r.length?r.map(f=>`<li class="item" data-id="${esc(f.id)}"><span class="thumb">${foodSvg(f,46)}</span><b>${esc(title(f))}</b><span class="kc">${fmt(f.v[0])}<small>${f.su?'kcal/phần':'kcal'}</small></span><span class="en">${f.src==='vn'?'<em class="vnb">VN</em>':''}${f.su?esc(f.su)+' · ':f.vn&&f.n?esc(f.n)+' · ':''}${esc(GV[f.g])}</span><span class="mini">${miniBar(f.v)}</span></li>`).join('')+(r.length===80?'<li class="empty">Hiển thị 80 kết quả đầu — gõ cụ thể hơn để thu hẹp.</li>':''):`<li class="empty">Không tìm thấy. Thử từ khác hoặc tên tiếng Anh.</li>`;
+}
+
+function openFood(id){
+  cur=F.find(f=>f.id===id);if(!cur)return;grams=100;
+  if(pick!=null){slots[pick]=id;st.set('slots',slots);pick=null;go('compare');return}
+  drawLabel();$('#sheet').classList.add('on');$('#actions').classList.add('on');$('#sheet').scrollTop=0;
+}
+function closeSheet(){$('#sheet').classList.remove('on');$('#actions').classList.remove('on')}
+function drawLabel(){
+  const f=cur,k=grams/100,v=f.v.map(x=>x==null?null:x*k);
+  const p=(v[1]||0)*4,c=(v[3]||0)*4,fa=(v[2]||0)*9,t=p+c+fa||1;
+  const opts=f.su?[50,100,150,200,300].map(x=>`<option value="${x}">${fmt(x/100)} phần (${esc(f.su)})</option>`):[`<option value="100">100 g</option>`].concat(f.w.map(w=>`<option value="${w[2]}">${esc(w[0]+' '+w[1])} (${fmt(w[2])} g)</option>`));
+  const vn=f.src==='vn';const lab=i=>vn&&i===4&&!f.su?'Chất xơ (celluloza)':vn&&i===28?'Folate (tổng)':vn&&i===22?'Vitamin A (RAE)':NV[i];
+  const PD=pDV();const row=i=>{const d=PD[i]&&v[i]!=null?v[i]/PD[i]*100:null;return `<div class="nr${v[i]==null?' na':''}"><span>${lab(i)}</span><span class="v">${fmt(v[i])}${v[i]==null?'':unit(i)}</span><span class="d">${d==null?'':Math.round(d)+'%'}</span>${d!=null?`<span class="bar"><i style="width:${Math.min(d,100)}%"></i></span>`:''}</div>`};
+  $('#sheet').innerHTML=`<div class="shead wrap" style="max-width:760px"><button class="icon" id="sx" aria-label="Đóng">←</button><span class="hint" style="margin:0">${f.src==='vn'?'<em class="vnb">VN</em>':''}${esc(GV[f.g])}</span></div>
+  <div class="label">${PH.get(f.id)?`<img class="fph" src="${PH.get(f.id)}" alt="Ảnh ${esc(title(f))}">`:''}<div class="hero">${PH.get(f.id)?'':foodSvg(f,92)}<h2>${esc(title(f))}</h2></div>
+  <div class="phrow"><label class="btn sm alt" for="phIn">${PH.get(f.id)?'Đổi ảnh':'+ Thêm ảnh thật của món'}</label><input id="phIn" type="file" accept="image/*" hidden>${PH.get(f.id)?'<button class="btn sm alt" id="phRm">Xoá ảnh</button>':''}<span class="hint" style="margin:0">${PH.get(f.id)?'Ảnh của bạn, lưu trên máy này':'Chưa có ảnh thật — đang dùng hình vẽ minh hoạ'}</span></div><div class="en">${f.su?'1 phần = '+esc(f.su)+' · mã '+esc(f.id):vn?(f.n?esc(f.n)+' · ':'')+'mã '+esc(f.id.slice(2)):esc(f.n)+' · mã USDA '+esc(f.id)}</div>${vn&&f.rf>0?`<div class="en">Thải bỏ ${fmt(f.rf)}% khi sơ chế — số liệu tính trên phần ăn được</div>`:''}
+  <div class="r1"></div><div class="portion"><select id="ps" aria-label="Khẩu phần">${opts.join('')}</select><input id="pg" type="number" inputmode="decimal" min="${f.su?0.1:1}" step="${f.su?0.5:1}" value="${f.su?+(grams/100).toFixed(2):+grams.toFixed(1)}" aria-label="${f.su?'Số phần':'Số gam'}"></div>
+  <div class="r8"></div><div class="cal"><b>Năng lượng</b><strong>${fmt(v[0])}<span style="font-size:18px;font-weight:600"> kcal</span></strong></div>
+  <div class="macro" aria-hidden="true">${miniBar(v)}</div>
+  <div class="legend"><span style="--k:var(--p)">Đạm ${Math.round(p/t*100)}%</span><span style="--k:var(--c)">Carb ${Math.round(c/t*100)}%</span><span style="--k:var(--f)">Béo ${Math.round(fa/t*100)}%</span><span class="nl">theo năng lượng</span></div>
+  <div class="r4"></div><div class="dvh"><span>Cho ${esc(qty(f,grams))}</span><span>% Nhu cầu ngày*</span></div>
+  ${SECS.map(([h,ids])=>`<div class="sec">${h}</div>`+ids.map(row).join('')).join('')}
+  <div class="r4"></div><p class="foot">${prof?`* % nhu cầu riêng của bạn (${prof.sex==='m'?'nam':'nữ'} ${prof.age} tuổi, mục tiêu ${fmt(PD[0])} kcal): vi chất theo DRI của Viện Hàn lâm Quốc gia Hoa Kỳ; natri < 2.000 mg (WHO); béo bão hoà < 10% năng lượng; chất xơ 14 g/1.000 kcal.`:'* % Nhu cầu ngày (Daily Value, FDA) cho người lớn, chế độ 2.000 kcal — nhập hồ sơ ở tab Hôm nay để tính theo nhu cầu riêng.'} “—” = nguồn chưa phân tích chất này (không phải bằng 0). ${f.su?'Số liệu gốc tính cho 1 phần ăn như mô tả (không phải 100 g); khẩu phần thực tế ở mỗi quán có thể khác.':'Số liệu gốc tính trên 100 g phần ăn được.'}<br>Nguồn: ${vn?(f.su?'Bảng năng lượng món ăn thông dụng theo khẩu phần (miền Nam), bản số hoá cộng đồng — chỉ có năng lượng, đạm, béo, bột đường, xơ.':f.dish?'Viện Dinh dưỡng Quốc gia — nhóm Thức ăn truyền thống (chỉ có năng lượng, đa lượng, canxi, phốt pho, sắt, kẽm).':'Viện Dinh dưỡng Quốc gia — Bảng thành phần thực phẩm Việt Nam 2007 (NXB Y học). Vitamin A = retinol + β-caroten/12.'):'USDA SR28.'}</p></div>`;
+  const ps=$('#ps');const m=[...ps.options].find(o=>Math.abs(+o.value-grams)<.01);if(m)ps.value=m.value;
+  $('#sx').onclick=closeSheet;
+  $('#phIn').onchange=async ev=>{const fl=ev.target.files[0];if(!fl)return;try{phSave(f.id,await phFromFile(fl));drawLabel();toast('Đã lưu ảnh')}catch(e){toast('Không đọc được ảnh')}};
+  {const r=$('#phRm');if(r)r.onclick=()=>{phDel(f.id);drawLabel()}}
+  ps.onchange=()=>{grams=+ps.value;drawLabel()};
+  $('#pg').onchange=e=>{const g=parseFloat(e.target.value);if(g>0){grams=f.su?g*100:g;drawLabel()}};
+}
+
+function renderCompare(){
+  $('#slots').innerHTML=[0,1].map(i=>{const f=slots[i]&&F.find(x=>x.id===slots[i]);return `<div class="slot"><span class="t">Cột ${i?'B':'A'}</span>${f?`<span class="dn">${foodSvg(f,40)}<b>${esc(title(f))}</b></span>`:'<span class="hint" style="margin:0">Chưa chọn</span>'}<button class="btn sm ${f?'alt':''}" data-pick="${i}">${f?'Đổi':'Chọn thực phẩm'}</button></div>`}).join('');
+  const a=slots[0]&&F.find(x=>x.id===slots[0]),b=slots[1]&&F.find(x=>x.id===slots[1]);
+  if(!a||!b){$('#cmp').innerHTML='<p class="empty">Chọn đủ 2 thực phẩm để xem bảng so sánh.</p>';return}
+  const r=i=>{const x=a.v[i],y=b.v[i];const wa=x!=null&&y!=null&&x>y,wb=x!=null&&y!=null&&y>x;return `<tr><td>${NV[i]} <span class="hint">(${N[i].unit})</span></td><td class="${wa?'w':''}">${fmt(x)}</td><td class="${wb?'w':''}">${fmt(y)}</td></tr>`};
+  const cn=(a.su||b.su)?`<p class="hint">Lưu ý: ${[a,b].map((f,i)=>`cột ${i?'B':'A'} tính cho ${f.su?'1 phần ('+esc(f.su)+')':'100 g'}`).join(', ')} — hai cột không cùng đơn vị.</p>`:'';
+  $('#cmp').innerHTML=cn+`<table class="cmp"><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody>${r(0)}${SECS.map(([h,ids])=>`<tr class="s"><td colspan="3">${h}</td></tr>`+ids.map(r).join('')).join('')}</tbody></table>`;
+}
+
+function renderRank(){
+  const n=rk.n,byK=rk.m==='k';
+  let arr=F.filter(f=>!f.su&&f.v[n]!=null&&f.v[n]>0&&(rk.g===-1||(rk.g===-2?f.src==='vn':f.g===rk.g))&&(!byK||f.v[0]>0));
+  arr=arr.map(f=>[byK?f.v[n]/f.v[0]*100:f.v[n],f]).sort((a,b)=>b[0]-a[0]).slice(0,50);
+  const mx=arr.length?arr[0][0]:1;
+  $('#rkHint').textContent=byK?'Mỗi 100 kcal = mật độ dinh dưỡng: cao nghĩa là nhiều dưỡng chất mà ít năng lượng.':'Top 50 thực phẩm có hàm lượng cao nhất trong 100 g.';
+  $('#rkList').innerHTML=arr.length?arr.map(([x,f],i)=>`<div class="rk" data-id="${esc(f.id)}"><span class="n">${i+1}</span><span class="dn">${foodSvg(f,34)}<span><b style="font-weight:600">${esc(title(f))}</b><br><span class="hint" style="font-size:13px">${f.src==='vn'?'<em class="vnb">VN</em>'+esc(GV[f.g]):f.vn?esc(f.n):esc(GV[f.g])}</span></span></span><span class="v">${fmt(x)} ${esc(N[n].unit)}</span><span class="bar"><i style="width:${x/mx*100}%"></i></span></div>`).join(''):'<p class="empty">Không có dữ liệu cho lựa chọn này.</p>';
+}
+
+/* ---------- Hôm nay: hồ sơ, tiêu hao, bữa ăn, tập luyện, gợi ý thực đơn ---------- */
+const ACTS=[["Đi bộ vừa (4,5–5,5 km/h)",3.8],["Đi bộ nhanh (5,6–6,3 km/h)",4.8],["Leo cầu thang",6.8],["Leo núi, đi bộ đường đồi",6.0],["Chạy bộ 8 km/h",8.5],["Chạy bộ 10 km/h",9.3],["Đạp xe thong thả (<16 km/h)",4.0],["Đạp xe vừa (19–22 km/h)",8.0],["Đạp xe tại chỗ, nhẹ–vừa",5.0],["Bơi thong thả",6.0],["Bơi sải chậm",5.8],["Yoga (Hatha)",2.3],["Tập tạ, nhiều bài 8–15 lần",3.5],["Aerobic nhẹ",4.8],["Nhảy dây vừa",11.8],["Cầu lông (giải trí)",5.5],["Bóng đá (giải trí)",7.0],["Bóng rổ",7.5],["Tennis",6.8],["Bóng bàn",4.0],["Dọn nhà",3.3],["Gym · Tập tạ thông thường (8–15 lần/hiệp, có nghỉ)",3.5],["Gym · Squat / Deadlift",5.0],["Gym · Tập tạ nặng (powerlifting, bodybuilding)",6.0],["Gym · Circuit vừa",5.0],["Gym · Circuit mạnh (kettlebell, nghỉ ít)",7.5],["Gym · HIIT vừa",7.0],["Gym · HIIT mạnh (burpee, Tabata)",11.0],["Gym · Kettlebell swing",9.8],["Gym · Bodyweight cường độ cao",6.5],["Gym · Máy chèo vừa (<100 W)",5.0],["Gym · Máy chèo mạnh",7.3],["Gym · Máy elliptical vừa",5.0],["Gym · Máy leo cầu thang",9.3],["Gym · Đạp xe spin class",9.0],["Gym · Pilates",2.8],["Gym · Giãn cơ nhẹ",2.3]];
+const RATES=[[-1,"Siết mỡ nhanh: −1% cân nặng/tuần"],[-0.75,"Siết mỡ: −0,75%/tuần"],[-0.5,"Siết mỡ chậm: −0,5%/tuần (giữ cơ tốt nhất)"],[0,"Giữ cân / recomp"],[0.25,"Tăng cơ sạch: +0,25%/tuần"],[0.5,"Tăng cơ: +0,5%/tuần"]];
+const PALS=[[1.2,"Ít vận động — ngồi văn phòng, ít đi lại"],[1.375,"Nhẹ — đứng, đi lại một phần trong ngày"],[1.55,"Vừa — công việc đi lại, mang vác nhẹ"],[1.725,"Nặng — lao động chân tay nhiều"]];
+const GOALS=[[-550,"Giảm ~0,5 kg/tuần"],[-275,"Giảm ~0,25 kg/tuần"],[0,"Giữ cân"],[275,"Tăng ~0,25 kg/tuần"],[550,"Tăng ~0,5 kg/tuần"]];
+const MEALS=[["b","Bữa sáng"],["l","Bữa trưa"],["d","Bữa tối"],["s","Bữa phụ"]];
+const MSHARE={b:.25,l:.35,d:.30,s:.10};
+let prof=st.get('prof',null),days=st.get('days',{}),addMeal=null,plan=null;
+const dkey=d=>{const z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())};
+let day=dkey(new Date());
+{const old=st.get('diary',[]);if(old.length&&!days[day]){days[day]={e:old.map(e=>({id:e.id,g:e.g,m:'l'})),x:[]};st.set('days',days);st.set('diary',[])}}
+const D0=()=>days[day]||(days[day]={e:[],x:[]});
+const saveDays=()=>{const ks=Object.keys(days).sort();while(ks.length>90)delete days[ks.shift()];for(const k of ks)if(k!==day&&!days[k].e.length&&!days[k].x.length&&!days[k].wt&&!(days[k].g&&days[k].g.ex.length))delete days[k];st.set('days',days)};
+const autoMeal=()=>{const h=new Date().getHours();return h>=4&&h<10?'b':h>=10&&h<15?'l':h>=17&&h<22?'d':'s'};
+const mname=m=>MEALS.find(x=>x[0]===m)[1];
+const rmrMin=w=>{if(!prof)return 3.5*w/200;const {sex,age,h}=prof;const bf=prof.gym&&prof.bf>0?prof.bf:null;return (bf?370+21.6*w*(1-bf/100):10*w+6.25*h-5*age+(sex==='m'?5:-161))/1440};
+const netK=(met,w,min)=>Math.max(0,met*3.5*w/200-rmrMin(w))*min;
+const exK=(x,w)=>netK(ACTS[x.a][1],w,x.min);
+
+function measured(){
+  const keys=Object.keys(days).filter(k=>k<=day).sort().slice(-28);if(keys.length<2)return {ok:false,n:0,nw:0,span:0};
+  const t0=new Date(keys[0]+'T00:00').getTime(),pts=[],ins=[];
+  for(const k of keys){const d=days[k],x=(new Date(k+'T00:00').getTime()-t0)/864e5;if(d.wt)pts.push([x,d.wt]);const kc0=d.e.reduce((s,e)=>s+kc(e.id,e.g),0);if(d.full&&kc0>0)ins.push(kc0)}
+  const span=pts.length?pts[pts.length-1][0]-pts[0][0]:0;
+  if(pts.length<4||ins.length<10||span<13)return {ok:false,n:ins.length,nw:pts.length,span};
+  const mx=pts.reduce((s,p)=>s+p[0],0)/pts.length,my=pts.reduce((s,p)=>s+p[1],0)/pts.length;
+  const slope=pts.reduce((s,p)=>s+(p[0]-mx)*(p[1]-my),0)/pts.reduce((s,p)=>s+(p[0]-mx)**2,0);
+  const avg=ins.reduce((a,b)=>a+b,0)/ins.length;
+  return {ok:true,tdee:avg-slope*7700,avg,slope,n:ins.length,nw:pts.length,span};
+}
+function energy(){
+  if(!prof)return null;const {sex,age,h,w,pal}=prof;const gym=!!prof.gym,bf=gym&&prof.bf>0?prof.bf:null;
+  const lbm=bf?w*(1-bf/100):null;
+  const bmr=bf?370+21.6*lbm:10*w+6.25*h-5*age+(sex==='m'?5:-161);
+  const goal=gym?Math.round((prof.rate||0)/100*w*7700/7):prof.goal;
+  const life=bmr*pal-bmr,ex=D0().x.reduce((s,x)=>s+exK(x,w),0)+gymK(D0(),w);
+  const M=measured(),useM=!!(prof.useM&&M.ok);
+  const tdee=useM?M.tdee:bmr*pal+ex;
+  const floor=Math.max(bmr,sex==='m'?1500:1200);let target=tdee+goal,clamped=false;
+  if(goal<0&&target<floor){target=floor;clamped=true}
+  const cut=goal<0;
+  const prot=gym?(cut?(lbm?[2.3*lbm,3.1*lbm]:[2.3*w,3.1*w]):[1.4*w,2.0*w]):null;
+  return {bmr,life,ex,tdee,goal,target,clamped,bmi:w/((h/100)**2),gym,bf,lbm,cut,prot,M,useM,w};
+}
+function totals(list){const t=new Array(N.length).fill(0),miss=new Array(N.length).fill(0);for(const e of list){const f=F.find(x=>x.id===e.id);if(!f)continue;f.v.forEach((x,i)=>{if(x!=null)t[i]+=x*e.g/100;else miss[i]++})}return [t,miss]}
+
+function profForm(){
+  const p=prof||{sex:'f',age:30,h:158,w:55,pal:1.375,goal:0};
+  const sel=(id,opts,val)=>`<select class="sel" id="${id}">${opts.map(([v,l])=>`<option value="${v}"${String(v)===String(val)?' selected':''}>${l}</option>`).join('')}</select>`;
+  const e=energy();
+  const bmiTxt=e?(e.bmi<18.5?'thiếu cân':e.bmi<23?'bình thường':e.bmi<25?'thừa cân':'béo phì')+' theo ngưỡng châu Á':'';
+  return `<details class="prof" ${prof?'':'open'}><summary><b>Hồ sơ của bạn</b><span>${prof?`${p.sex==='m'?'Nam':'Nữ'} · ${p.age} tuổi · ${p.h} cm · ${p.w} kg${p.gym?' · Gym'+(p.bf?' · mỡ '+fmt(p.bf)+'%':''):''} · BMI ${fmt(e.bmi)} (${bmiTxt}${p.gym?'; BMI kém chính xác với người nhiều cơ':''})`:'Nhập để tính năng lượng tiêu hao'}</span></summary>
+  <div class="pgrid"><label>Giới tính${sel('pSex',[['f','Nữ'],['m','Nam']],p.sex)}</label><label>Tuổi<input class="sel" id="pAge" type="number" inputmode="numeric" min="18" max="90" value="${p.age}"></label>
+  <label>Chiều cao (cm)<input class="sel" id="pH" type="number" inputmode="decimal" min="120" max="220" value="${p.h}"></label><label>Cân nặng (kg)<input class="sel" id="pW" type="number" inputmode="decimal" min="30" max="250" value="${p.w}"></label>
+  <label class="full">Cân nặng mục tiêu (kg, để trống nếu không đặt)<input class="sel" id="pTw" type="number" inputmode="decimal" step="0.1" min="30" max="250" value="${p.tw||''}" placeholder="VD 60"></label>
+  <label class="full">Mức hoạt động hằng ngày (chưa tính buổi tập)${sel('pPal',PALS,p.pal)}</label><label class="full chk"><input type="checkbox" id="pGym" ${p.gym?'checked':''}> Tôi tập gym / tập tạ đều đặn</label>
+  <div class="full gymf" ${p.gym?'':'hidden'}><div class="pgrid" style="margin:0"><label>% mỡ cơ thể (nếu biết)<input class="sel" id="pBf" type="number" inputmode="decimal" min="3" max="60" step="0.5" value="${p.bf||''}" placeholder="VD 18"></label><label>Tỉ lệ chất béo<select class="sel" id="pFat">${[15,20,25,30].map(x=>`<option value="${x}"${(p.fat||25)==x?' selected':''}>${x}% năng lượng</option>`).join('')}</select></label>
+  <label class="full">Mục tiêu gym${sel('pRate',RATES,p.rate??-0.5)}</label></div><p class="hint" style="margin:6px 0 0">Có % mỡ (đo InBody/DEXA) thì app dùng công thức Katch-McArdle theo khối nạc — chính xác hơn cho người nhiều cơ.</p></div>
+  <label class="full gymh" ${p.gym?'hidden':''}>Mục tiêu${sel('pGoal',GOALS,p.goal)}</label></div>
+  <button class="btn" id="pSave" style="width:100%;margin-top:10px">${prof?'Cập nhật hồ sơ':'Lưu hồ sơ'}</button><p class="hint" id="pErr"></p></details>`;
+}
+
+function renderDiary(){
+  const D=D0(),today=dkey(new Date());
+  {const t=day===today?'Hôm nay':new Date(day+'T00:00').toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'numeric'});$('#dTitle').textContent=t.charAt(0).toUpperCase()+t.slice(1)}
+  $('#dNext').disabled=day>=today;
+  $('#prof').innerHTML=profForm();
+  const e=energy(),[t,miss]=totals(D.e);
+  if(!e){$('#dsum').innerHTML='<p class="empty" style="padding:12px">Nhập hồ sơ ở trên để biết bạn tiêu hao bao nhiêu kcal và còn được ăn bao nhiêu.</p>'}
+  else{
+    const left=e.target-t[0],over=left<0,pct=Math.min(t[0]/e.target*100,100);
+    const bal=t[0]-e.tdee;
+    const row=(l,v,b)=>`<div class="er${b?' b':''}"><span>${l}</span><span>${v}</span></div>`;
+    const mac=(i,lo,hi,name)=>{const g=t[i],a=Math.round(e.target*lo/(i===2?9:4)),z=Math.round(e.target*hi/(i===2?9:4)),ov=g>z&&i!==1;return `<div class="nr wd"><span>${name}</span><span class="v">${fmt(g)} g</span><span class="d ${ov?'ov':''}">KN ${a}–${z} g</span><span class="bar"><i style="width:${Math.min(g/z*100,100)}%;${ov?'background:var(--f)':''}"></i></span></div>`};
+    $('#dsum').innerHTML=`<div class="wtrow"><label for="dWt">Cân nặng ${day===today?'sáng nay':'ngày này'}</label><input class="sel" id="dWt" type="number" inputmode="decimal" step="0.1" min="30" max="250" value="${D.wt||''}" placeholder="kg"></div>
+    <div class="big ${over?'over':''}"><span>${over?'Đã vượt':'Còn được ăn'}</span><strong>${Math.round(Math.abs(left)).toLocaleString('vi-VN')}<small> kcal</small></strong></div>
+    <div class="track"><i style="width:${pct}%"></i>${over?'':''}</div><div class="dvh"><span>Đã ăn ${fmt(t[0])} kcal</span><span>Mục tiêu ${fmt(e.target)} kcal</span></div>
+    ${goalCard(e)}<div class="r4"></div>
+    ${e.useM?row('Tiêu hao đo từ cân nặng ('+e.M.n+' ngày)',fmt(e.tdee)+' kcal',1)+'<p class="hint" style="margin:4px 0">Số đo thực tế đã gồm cả tập luyện trung bình, nên không cộng thêm buổi tập hôm nay.</p>':row(e.bf?'Chuyển hoá cơ bản (Katch-McArdle, nạc '+fmt(e.lbm)+' kg)':'Chuyển hoá cơ bản (Mifflin-St Jeor)',fmt(e.bmr)+' kcal')+row('Sinh hoạt hằng ngày','+ '+fmt(e.life)+' kcal')+row('Tập luyện hôm nay','+ '+fmt(e.ex)+' kcal')+row('Tổng tiêu hao',fmt(e.tdee)+' kcal',1)}
+    ${row(e.gym?RATES.find(r=>r[0]===(prof.rate??0))[1].split(':')[0]+(e.goal?' ('+(e.goal<0?'−':'+')+fmt(Math.abs(prof.rate/100*e.w))+' kg/tuần)':''):GOALS.find(g=>g[0]===e.goal)[1],(e.goal<0?'− ':'+ ')+fmt(Math.abs(e.goal))+' kcal')}${row('Mục tiêu nạp vào',fmt(e.target)+' kcal',1)}
+    ${e.clamped?'<p class="warn">Mục tiêu đã được giữ ở mức tối thiểu an toàn ('+fmt(e.target)+' kcal, không thấp hơn BMR). Ăn thấp hơn mức này dễ mất cơ và thiếu vi chất.</p>':''}
+    <p class="hint" style="margin:8px 0 0">${day===dkey(new Date())?'Nếu dừng ăn ở đây':'Cả ngày'}: ăn ${fmt(t[0])} − tiêu hao ${fmt(e.tdee)} = <b>${bal>=0?'+':'−'}${fmt(Math.abs(bal))} kcal</b> (≈ ${fmt(Math.abs(bal)/7.7)} g mỡ ${bal>=0?'dư ra':'thiếu hụt'}; 1 kg mỡ ≈ 7.700 kcal).</p>
+    <div class="sec">Đa lượng so với khuyến nghị (KN)</div><p class="hint" style="margin:2px 0 4px">${e.gym?(e.cut?(e.lbm?'Siết mỡ: đạm 2,3–3,1 g/kg khối nạc (Helms 2014)':'Siết mỡ: đạm 2,3–3,1 g/kg (ISSN 2017)'):'Đạm 1,4–2,0 g/kg (ISSN 2017)')+`; béo ${prof.fat||25}% năng lượng; bột đường = phần còn lại`:'Đạm 13–20%, béo 20–25%, bột đường 55–65% năng lượng mục tiêu'}; natri dưới 2.000 mg (WHO).</p>
+    ${e.gym?gymMac(e,t):mac(1,.13,.20,'Chất đạm')+mac(2,.20,.25,'Chất béo')+mac(3,.55,.65,'Bột đường')}
+    <div class="nr wd"><span>Natri</span><span class="v">${t[17]===0&&miss[17]?'chưa rõ':fmt(t[17])+' mg'}</span><span class="d ${t[17]>2000?'ov':''}">KN &lt; 2.000 mg</span><span class="bar"><i style="width:${Math.min(t[17]/2000*100,100)}%;${t[17]>2000?'background:var(--f)':''}"></i></span></div>
+    ${mCard(e)}
+    ${miss[17]?`<p class="hint">Natri: ${miss[17]} món chưa có số liệu nên tổng natri thực tế cao hơn.</p>`:''}`;
+  }
+  // meals
+  $('#meals').innerHTML=MEALS.map(([m,n])=>{const it=D.e.map((x,i)=>[x,i]).filter(([x])=>x.m===m);const sub=it.reduce((s,[x])=>{const f=F.find(y=>y.id===x.id);return s+(f&&f.v[0]?f.v[0]*x.g/100:0)},0);
+    return `<div class="meal"><div class="mh"><b>${n}</b><span>${fmt(sub)} kcal${e?` <small>/ gợi ý ${fmt(e.target*MSHARE[m])}</small>`:''}${e&&e.gym&&m!=='s'?(()=>{const pr=it.reduce((s,[x])=>{const f=F.find(y=>y.id===x.id);return s+(f&&f.v[1]?f.v[1]*x.g/100:0)},0),need=0.4*e.w;return ` <small class="${it.length&&pr>=need?'okp':'lowp'}">· đạm ${fmt(pr)}/${fmt(need)} g</small>`})():''}</span><button class="btn sm alt" data-addmeal="${m}">+ Thêm</button></div>${it.map(([x,ix])=>{const f=F.find(y=>y.id===x.id);if(!f)return '';return `<div class="de"><span class="dn">${foodSvg(f,34)}<span><b>${esc(title(f))}</b><small>${esc(qty(f,x.g))} · ${fmt((f.v[0]||0)*x.g/100)} kcal</small></span></span><input type="number" inputmode="decimal" min="0.1" step="${f.su?0.5:1}" value="${f.su?+(x.g/100).toFixed(2):x.g}" data-ix="${ix}" data-su="${f.su?1:0}" aria-label="${f.su?'Số phần':'Số gam'}"><button class="x" data-del="${ix}" aria-label="Xoá">×</button></div>`}).join('')}</div>`}).join('');
+  // exercise summary
+  {const w=prof?prof.w:60,xk=D.x.reduce((s,x)=>s+exK(x,w),0),gk=gymK(D,w),ns=D.g?gSets(D.g):0;
+  $('#ex').innerHTML=`<div class="meal"><div class="mh"><b>Tập luyện</b><span>${fmt(xk+gk)} kcal</span><a class="btn sm alt" href="#gym" style="display:inline-flex;align-items:center;text-decoration:none">Mở sổ tập</a></div><p class="hint" style="margin:4px 0 0">${ns?ns+' hiệp tạ ('+fmt(gk)+' kcal)':'Chưa tập tạ'} · ${D.x.length?D.x.length+' hoạt động cardio ('+fmt(xk)+' kcal)':'chưa có cardio'}.</p></div>`}
+  // plan
+  $('#plan').innerHTML=`<div class="meal"><div class="mh"><b>Hôm nay ăn gì?</b><button class="btn sm" id="plGen">${plan?'Đổi gợi ý':'Gợi ý thực đơn'}</button></div>${plan?renderPlan():`<p class="hint">Gợi ý các món Việt cho những bữa chưa ăn, vừa với số kcal còn lại${e?'':' (cần hồ sơ)'}.</p>`}</div>
+  ${D.e.length?`<label class="chk fullday"><input type="checkbox" id="dFull" ${D.full?'checked':''}> Ngày này đã ghi đủ mọi thứ ăn uống (cả nước uống có năng lượng, dầu ăn, đồ ăn vặt)</label>`:''}
+  <div style="display:flex;justify-content:flex-end;margin-top:12px">${D.e.length||D.x.length||(D.g&&D.g.ex.length)?'<button class="btn alt sm" id="dclr">Xoá dữ liệu ngày này</button>':''}</div>`;
+  bindDay();
+}
+
+function gymMac(e,t){
+  const fp=(prof.fat||25)/100,fatG=e.target*fp/9,[pl,ph]=e.prot,pMid=(pl+ph)/2,carbG=Math.max(0,(e.target-pMid*4-fatG*9)/4);
+  const r=(name,g,lo,hi,extra,bad)=>`<div class="nr wd"><span>${name}</span><span class="v">${fmt(g)} g</span><span class="d ${bad?'ov':''}">KN ${Math.round(lo)}–${Math.round(hi)} g</span><span class="bar"><i style="width:${Math.min(g/hi*100,100)}%;${bad?'background:var(--f)':''}"></i></span>${extra?`<span class="hint" style="grid-column:1/-1;margin:0">${extra}</span>`:''}</div>`;
+  return r('Chất đạm',t[1],pl,ph,`= ${fmt(t[1]/e.w)} g/kg cân nặng${e.lbm?', '+fmt(t[1]/e.lbm)+' g/kg nạc':''} · mỗi bữa chính nên ≥ ${fmt(0.4*e.w)} g (0,4 g/kg)`,false)
+    +r('Chất béo',t[2],fatG*0.85,fatG*1.15,'',t[2]>fatG*1.15)
+    +r('Bột đường',t[3],carbG*0.85,carbG*1.15,`mục tiêu ≈ ${fmt(carbG/e.w)} g/kg — dồn nhiều quanh buổi tập`,t[3]>carbG*1.15);
+}
+function mCard(e){
+  const M=e.M;
+  if(!M.ok)return `<div class="mcard"><b>Tiêu hao đo thực tế</b><p class="hint" style="margin:4px 0 0">Cách chính xác nhất: ghi đủ bữa ăn và cân nặng buổi sáng. Sau ≥14 ngày (ít nhất 10 ngày đánh dấu “đã ghi đủ”, 4 lần cân) app tự tính tiêu hao thật của bạn. Chỉ ngày ghi đủ mới được tính, để tránh số ăn bị thiếu. Hiện có: ${M.n} ngày ghi đủ, ${M.nw} lần cân.</p></div>`;
+  const diff=M.tdee-(e.bmr*prof.pal+0);
+  return `<div class="mcard"><b>Tiêu hao đo thực tế: ${fmt(M.tdee)} kcal/ngày</b><p class="hint" style="margin:4px 0">Ăn TB ${fmt(M.avg)} kcal, cân ${M.slope>=0?'tăng':'giảm'} ${fmt(Math.abs(M.slope*7))} kg/tuần (${M.n} ngày, ${M.nw} lần cân). Công thức ước ${fmt(e.bmr*prof.pal)} kcal + tập.</p><label class="chk"><input type="checkbox" id="useM" ${prof.useM?'checked':''}> Dùng số đo thực tế để đặt mục tiêu</label></div>`;
+}
+/* ----- meal plan generator (món Việt theo khẩu phần) ----- */
+const POOL={one:['HCM137','HCM138','HCM140','HCM071','HCM072','HCM073','HCM116','HCM126','HCM127','HCM128','HCM179','HCM174','HCM152','HCM131','HCM109','HCM130','HCM032','HCM033','HCM034','HCM093'],
+  lunch1:['HCM032','HCM033','HCM034','HCM073','HCM130','HCM084','HCM071'],
+  main:['HCM008','HCM010','HCM014','HCM016','HCM017','HCM041','HCM043','HCM052','HCM058','HCM059','HCM060','HCM062','HCM064','HCM065','HCM066','HCM067','HCM089','HCM104','HCM086','HCM049','HCM003','HCM053','HCM087'],
+  soup:['HCM020','HCM021','HCM022','HCM023','HCM024','HCM025','HCM026','HCM029','HCM030','HCM031'],
+  gym:[['05064',150],['01129',100],['01256',170],['14066',32],['15121',100],['05064',100],['08120',50],['11508',200]],
+  snack:['HCM258','HCM301','HCM286','HCM305','HCM249','HCM251','HCM254','HCM281','HCM287','HCM277','HCM260']};
+const byId=id=>F.find(f=>f.id===id);
+const kc=(id,g)=>{const f=byId(id);return f?f.v[0]*g/100:0};
+const pickR=a=>a[Math.floor(Math.random()*a.length)];
+const pr=(id,g)=>{const f=byId(id);return f&&f.v[1]?f.v[1]*g/100:0};
+let GYMU=new Set();
+function bestOf(gen,target,n=60,pt=0){const c=[];const gp=POOL.gym.filter(x=>!GYMU.has(x[0]));for(let i=0;i<n;i++){let items=gen();if(pt&&gp.length){const p0=items.reduce((s,[id,g])=>s+pr(id,g),0);if(p0<pt&&Math.random()<.85){const add=pickR(gp);items=items.concat([add]);const rest=gp.filter(x=>x[0]!==add[0]);if(rest.length&&p0+pr(...add)<pt*0.8&&Math.random()<.5)items=items.concat([pickR(rest)])}}
+    const ri=items.findIndex(x=>x[0]==='HCM001');if(ri>=0){const oth=items.reduce((s,[id,g],j)=>j===ri?s:s+kc(id,g),0);items[ri]=['HCM001',Math.max(50,Math.min(300,Math.round((target-oth)/kc('HCM001',100)*2)/2*100))]}const k=items.reduce((s,[id,g])=>s+kc(id,g),0),p=items.reduce((s,[id,g])=>s+pr(id,g),0);c.push([Math.abs(k-target)/target+(pt?Math.max(0,pt-p)/pt*0.8:0),items])}c.sort((a,b)=>a[0]-b[0]);return pickR(c.slice(0,4))[1]}
+function genPlan(){
+  const e=energy();if(!e)return null;const D=D0();
+  const eaten=D.e.reduce((s,x)=>s+kc(x.id,x.g),0),rem=e.target-eaten;
+  const open=MEALS.map(m=>m[0]).filter(m=>!D.e.some(x=>x.m===m));
+  if(!open.length||rem<150)return {rem,meals:[]};
+  const sh=open.reduce((s,m)=>s+MSHARE[m],0);
+  const used=new Set();const P=k=>{const a=POOL[k].filter(x=>!used.has(x)&&byId(x));return a.length?a:POOL[k]};
+  GYMU=new Set();const pTot=e.gym?(e.prot[0]+e.prot[1])/2-D.e.reduce((s,x)=>s+pr(x.id,x.g),0):0;
+  const meals=open.map(m=>{const T=rem*MSHARE[m]/sh,PT=e.gym?Math.max(0,pTot*MSHARE[m]/sh):0;let items;
+    if(m==='b')items=bestOf(()=>{const a=[[pickR(P('one')),100]];if(Math.random()<.4)a.push([pickR(P('snack')),100]);return a},T,60,PT);
+    else if(m==='s')items=bestOf(()=>{const a=[[pickR(P('snack')),100]];if(T>250)a.push([pickR(P('snack')),100]);return a},T,60,PT);
+    else items=bestOf(()=>{if(Math.random()<.25)return [[pickR(P('lunch1')),100],[pickR(P('soup')),100]];
+      const mn=pickR(P('main')),sp=pickR(P('soup'));const r=Math.max(.5,Math.min(3,Math.round((T-kc(mn,100)-kc(sp,100))/kc('HCM001',100)*2)/2));return [['HCM001',r*100],[mn,100],[sp,100]]},T,80,PT);
+    items.forEach(([id])=>{if(id!=='HCM001')used.add(id);if(POOL.gym.some(x=>x[0]===id))GYMU.add(id)});return {m,T,items}});
+  return {rem,meals};
+}
+function renderPlan(){
+  if(!plan.meals.length)return `<p class="hint">${plan.rem<150?'Bạn đã gần đủ hoặc vượt mục tiêu hôm nay — không cần thêm bữa.':'Các bữa đều đã có món. Xoá một bữa để nhận gợi ý mới.'}</p>`;
+  let tot=0;const html=plan.meals.map(({m,T,items})=>{const s=items.reduce((a,[id,g])=>a+kc(id,g),0),sp=items.reduce((a,[id,g])=>a+pr(id,g),0);tot+=s;return `<div class="pm"><div class="mh"><b>${mname(m)}</b><span>${fmt(s)} kcal <small>/ ${fmt(T)} · đạm ${fmt(sp)} g</small></span></div>${items.map(([id,g])=>{const f=byId(id);return `<div class="pi"><span class="dn">${foodSvg(f,28)}<span>${esc(title(f))} <small>${esc(qty(f,g))}</small></span></span><span>${fmt(kc(id,g))}</span></div>`}).join('')}</div>`}).join('');
+  const ptot=plan.meals.reduce((s,{items})=>s+items.reduce((a,[id,g])=>a+pr(id,g),0),0);
+  return html+`<div class="er b"><span>Tổng gợi ý</span><span>${fmt(tot)} / ${fmt(plan.rem)} kcal · đạm ${fmt(ptot)} g</span></div><button class="btn" id="plUse" style="width:100%;margin-top:10px">Thêm thực đơn này vào ngày</button><p class="hint">Món lấy từ bảng món ăn theo khẩu phần; số chén cơm được điều chỉnh để vừa năng lượng.</p>`;
+}
+function bindDay(){
+  const pv=id=>$('#'+id).value;
+  $('#pSave').onclick=()=>{const p={sex:pv('pSex'),age:+pv('pAge'),h:+pv('pH'),w:+pv('pW'),pal:+pv('pPal'),goal:+pv('pGoal'),gym:$('#pGym').checked,bf:parseFloat(pv('pBf'))||null,fat:+pv('pFat'),rate:+pv('pRate'),useM:prof?prof.useM:false,tw:parseFloat(pv('pTw'))||null};
+    if(p.tw!=null&&!(p.tw>=30&&p.tw<=250)){$('#pErr').textContent='Cân nặng mục tiêu 30–250 kg.';return}
+    p.w0=prof&&prof.tw===p.tw&&prof.w0?prof.w0:p.w;
+    if(p.bf!=null&&!(p.bf>=3&&p.bf<=60)){$('#pErr').textContent='% mỡ hợp lệ: 3–60.';return}
+    if(!(p.age>=18&&p.age<=90&&p.h>=120&&p.h<=220&&p.w>=30&&p.w<=250)){$('#pErr').textContent='Kiểm tra lại: tuổi 18–90, cao 120–220 cm, nặng 30–250 kg. Công thức này dành cho người trưởng thành.';return}
+    prof=p;st.set('prof',prof);plan=null;renderDiary();toast('Đã lưu hồ sơ')};
+  $('#pGym').onchange=e=>{document.querySelector('.gymf').hidden=!e.target.checked;document.querySelector('.gymh').hidden=e.target.checked};
+  {const wi=$('#dWt');if(wi)wi.onchange=()=>{const v=parseFloat(wi.value);if(v>=30&&v<=250){D0().wt=v;if(prof&&day===dkey(new Date())){prof.w=v;st.set('prof',prof)}}else delete D0().wt;saveDays();renderDiary()}}
+  {const fd=$('#dFull');if(fd)fd.onchange=()=>{D0().full=fd.checked;saveDays();renderDiary()}}
+  {const um=$('#useM');if(um)um.onchange=()=>{prof.useM=um.checked;st.set('prof',prof);renderDiary()}}
+  
+  $('#plGen').onclick=()=>{plan=genPlan();if(!plan){toast('Nhập hồ sơ trước');return}renderDiary()};
+  const u=$('#plUse');if(u)u.onclick=()=>{for(const {m,items} of plan.meals)for(const [id,g] of items)D0().e.push({id,g,m});saveDays();plan=null;renderDiary();toast('Đã thêm thực đơn')};
+  const b=$('#dclr');if(b){let armed=false;b.onclick=()=>{if(!armed){armed=true;b.textContent='Bấm lần nữa để xoá';setTimeout(()=>{armed=false;b.textContent='Xoá dữ liệu ngày này'},2500);return}days[day]={e:[],x:[]};saveDays();plan=null;renderDiary()}}
+}
+function shiftDay(n){const d=new Date(day+'T00:00');d.setDate(d.getDate()+n);const k=dkey(d);if(k>dkey(new Date()))return;day=k;plan=null;($('#v-gym').classList.contains('on')?renderGym:renderDiary)()}
+function addEntry(id,g){const m=addMeal||autoMeal();D0().e.push({id,g:+g.toFixed(1),m});saveDays();toast('Đã thêm '+qty(cur,g)+' vào '+mname(m).toLowerCase());if(addMeal){addMeal=null;go('diary')}}
+
+/* ---------- Tập luyện: cardio chuẩn Compendium 2024, sổ tập tạ, tuần theo WHO/ACSM ---------- */
+ACTS.push(
+ ["Máy chạy · đi bộ 3,2–3,9 km/h",3.0,"Máy chạy bộ (dốc 0%)"],["Máy chạy · đi bộ 4,0–4,7 km/h",3.5,"Máy chạy bộ (dốc 0%)"],["Máy chạy · đi bộ 4,8–5,5 km/h",3.8,"Máy chạy bộ (dốc 0%)"],["Máy chạy · đi bộ 5,6–6,3 km/h",4.8,"Máy chạy bộ (dốc 0%)"],["Máy chạy · đi bộ 6,4–7,1 km/h",5.8,"Máy chạy bộ (dốc 0%)"],["Máy chạy · đi bộ 7,2–7,9 km/h",6.8,"Máy chạy bộ (dốc 0%)"],["Máy chạy · đi bộ 8,0–8,9 km/h",8.3,"Máy chạy bộ (dốc 0%)"],
+ ["Chạy 6,4–6,8 km/h",6.5,"Chạy bộ"],["Chạy 6,9–7,7 km/h",7.8,"Chạy bộ"],["Chạy 8,0–8,4 km/h",8.5,"Chạy bộ"],["Chạy 8,9–9,3 km/h",9.0,"Chạy bộ"],["Chạy 9,7–10,1 km/h",9.3,"Chạy bộ"],["Chạy 10,8 km/h",10.5,"Chạy bộ"],["Chạy 11,3 km/h",11.0,"Chạy bộ"],["Chạy 12,1 km/h",11.8,"Chạy bộ"],["Chạy 12,9 km/h",12.0,"Chạy bộ"],["Chạy 13,8 km/h",12.5,"Chạy bộ"],["Chạy 14,5 km/h",13.0,"Chạy bộ"],["Chạy 16,1 km/h",14.8,"Chạy bộ"],["Chạy 17,7 km/h",16.8,"Chạy bộ"],
+ ["Leo dốc 1–5%, nhịp vừa–nhanh",5.3,"Đi bộ leo dốc"],["Leo dốc 6–10%, nhịp vừa–nhanh",7.0,"Đi bộ leo dốc"],["Leo dốc 11–20%, nhịp chậm–vừa",8.8,"Đi bộ leo dốc"],
+ ["Xe đạp tập 50 W",4.0,"Xe đạp tập"],["Xe đạp tập 70–80 W",5.8,"Xe đạp tập"],["Xe đạp tập 90–100 W",6.0,"Xe đạp tập"],["Xe đạp tập 101–125 W",6.8,"Xe đạp tập"],["Xe đạp tập 126–150 W",8.0,"Xe đạp tập"],["Xe đạp tập 151–199 W",10.3,"Xe đạp tập"],["Xe đạp tập 200–229 W",10.8,"Xe đạp tập"],["Xe đạp tập 230–250 W",12.5,"Xe đạp tập"],
+ ["Máy chèo 100–149 W",7.5,"Máy chèo"],["Máy chèo 150–199 W",11.0,"Máy chèo"],["Máy chèo ≥ 200 W",14.0,"Máy chèo"],
+ ["Elliptical mạnh",9.0,"Cardio khác"],["Nhảy dây chậm (< 100 lần/phút)",8.3,"Cardio khác"],["Nhảy dây nhanh (120–160 lần/phút)",12.3,"Cardio khác"],["Bơi sải nhanh",9.8,"Cardio khác"],["Bơi ếch thong thả",5.3,"Cardio khác"]);
+const actCat=(a,i)=>a[2]||(a[0].startsWith('Gym · ')?(/Máy chèo/.test(a[0])?'Máy chèo':/elliptical|leo cầu thang|spin/i.test(a[0])?'Cardio khác':'Cardio trong phòng gym'):'Hoạt động khác');
+const HIDE=new Set([12,21,22,23]); // bài tạ đã chuyển sang sổ tập tạ
+
+/* thư viện bài tạ — m: nhóm cơ chính (đếm hiệp/tuần), h: bài nặng nhiều khớp (MET 5,0), b: tạ thân người */
+const MG=["Ngực","Lưng","Vai","Tay trước","Tay sau","Đùi trước","Đùi sau & mông","Bắp chân","Bụng"];
+const LIB=[
+ ["bench","Đẩy ngực ngang thanh đòn","Barbell Bench Press",[0,4],1],["incl","Đẩy ngực dốc lên","Incline Bench Press",[0,2]],["dbb","Đẩy ngực tạ đơn","Dumbbell Bench Press",[0]],["mcp","Đẩy ngực máy","Machine Chest Press",[0]],["fly","Ép ngực cáp / tạ đơn","Cable / Dumbbell Fly",[0]],["push","Hít đất","Push-up",[0,4],0,1],["dips","Xà kép","Dips",[0,4],0,1],
+ ["dl","Deadlift","Conventional Deadlift",[1,6],1],["pull","Kéo xà đơn","Pull-up / Chin-up",[1,3],0,1],["lpd","Kéo cáp xuống","Lat Pulldown",[1,3]],["bbr","Chèo tạ đòn","Barbell Row",[1]],["dbr","Chèo tạ đơn một tay","One-arm Dumbbell Row",[1]],["scr","Chèo cáp ngồi","Seated Cable Row",[1]],["tbr","Chèo T-bar","T-Bar Row",[1]],["bext","Ưỡn lưng","Back Extension",[6],0,1],
+ ["sq","Squat thanh đòn sau","Back Squat",[5,6],1],["fsq","Squat trước","Front Squat",[5],1],["gob","Goblet squat","Goblet Squat",[5]],["hack","Hack squat","Hack Squat",[5]],["lp","Đạp đùi máy","Leg Press",[5,6]],["lun","Chùng chân bước","Walking Lunge",[5,6]],["bss","Squat tách chân kiểu Bulgaria","Bulgarian Split Squat",[5,6]],["lext","Đá đùi máy","Leg Extension",[5]],["rdl","Deadlift chân thẳng kiểu Romania","Romanian Deadlift",[6],1],["lcurl","Móc đùi máy","Leg Curl",[6]],["ht","Đẩy hông thanh đòn","Barbell Hip Thrust",[6]],["calf","Nhón bắp chân","Standing Calf Raise",[7]],
+ ["ohp","Đẩy vai đứng thanh đòn","Overhead Press",[2,4],1],["dbsp","Đẩy vai tạ đơn ngồi","Seated Dumbbell Shoulder Press",[2]],["lat","Dang tạ ngang","Lateral Raise",[2]],["rdf","Dang tạ sau / vai sau","Reverse Fly",[2]],["fp","Kéo cáp lên mặt","Face Pull",[2]],
+ ["bbc","Cuốn tạ đòn","Barbell Curl",[3]],["dbc","Cuốn tạ đơn","Dumbbell Curl",[3]],["ham","Cuốn búa","Hammer Curl",[3]],["prc","Cuốn ghế dốc","Preacher Curl",[3]],
+ ["pd","Đè cáp tay sau","Triceps Pushdown",[4]],["sk","Duỗi tay sau nằm","Lying Triceps Extension",[4]],["ohe","Duỗi tay sau qua đầu","Overhead Triceps Extension",[4]],["cgb","Đẩy ngực tay hẹp","Close-grip Bench Press",[4,0]],
+ ["plank","Plank (nhập số giây ở ô lần)","Plank",[8],0,1],["hlr","Treo xà nâng chân","Hanging Leg Raise",[8],0,1],["cc","Gập bụng cáp","Cable Crunch",[8]],["abw","Lăn bánh xe bụng","Ab Wheel Rollout",[8],0,1]];
+const LB=Object.fromEntries(LIB.map(x=>[x[0],x]));
+const TPL=[["Toàn thân A (người mới, 2–3 buổi/tuần)",["sq","bench","bbr","ohp","rdl","plank"],"8–12"],["Toàn thân B (người mới)",["dl","incl","lpd","lun","lat","hlr"],"8–12"],
+ ["Thân trên (Upper)",["bench","bbr","ohp","pull","dbc","pd"],"6–12"],["Thân dưới (Lower)",["sq","rdl","lp","lcurl","calf","cc"],"6–12"],
+ ["Đẩy (Push)",["bench","dbsp","incl","lat","pd","ohe"],"6–12"],["Kéo (Pull)",["dl","pull","scr","fp","bbc","ham"],"6–12"],["Chân (Legs)",["sq","rdl","bss","lext","lcurl","calf"],"6–12"]];
+const e1rm=(kg,r)=>kg>0&&r>0&&r<=12?kg*(1+r/30):0;
+const G0=()=>{const d=D0();return d.g||(d.g={ex:[],min:null,met:null})};
+const gSets=g=>g.ex.reduce((s,x)=>s+x.s.filter(t=>t[1]>0).length,0);
+const gMet=g=>g.met||(g.ex.some(x=>LB[x.k]&&LB[x.k][4])?5.0:3.5);
+const gMin=g=>g.min||(gSets(g)?Math.round(gSets(g)*2.5+5):0);
+const gymK=(d,w)=>{const g=d.g;if(!g||!gSets(g))return 0;return netK(gMet(g),w,gMin(g))};
+function hist(k,before){let best=0,last=null;for(const dk of Object.keys(days).sort()){if(dk>=before)break;const g=days[dk].g;if(!g)continue;for(const x of g.ex)if(x.k===k){const v=Math.max(0,...x.s.map(t=>e1rm(t[0],t[1])));if(v>best)best=v;last={d:dk,s:x.s}}}return {best,last}}
+function weekKeys(){const d=new Date(day+'T00:00'),dow=(d.getDay()+6)%7;d.setDate(d.getDate()-dow);return Array.from({length:7},(_,i)=>{const x=new Date(d);x.setDate(d.getDate()+i);return dkey(x)})}
+
+function renderGym(){
+  const D=D0(),g=G0(),w=prof?prof.w:60,today=dkey(new Date());
+  {const t=day===today?'Hôm nay':new Date(day+'T00:00').toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'numeric'});$('#gTitle').textContent=t.charAt(0).toUpperCase()+t.slice(1)}
+  $('#gNext').disabled=day>=today;
+  // tuần
+  const wk=weekKeys();let mod=0,vig=0,sdays=0;const sets=new Array(MG.length).fill(0);
+  for(const k of wk){const d=days[k];if(!d)continue;for(const x of d.x){const m=ACTS[x.a][1];if(m>=6)vig+=x.min;else if(m>=3)mod+=x.min}
+    if(d.g&&gSets(d.g)){sdays++;for(const x of d.g.ex){const n=x.s.filter(t=>t[1]>0).length;if(LB[x.k])for(const mi of LB[x.k][3])sets[mi]+=n}}}
+  const eq=mod+2*vig,pct=Math.min(eq/150*100,100);
+  $('#gWeek').innerHTML=`<div class="dsum"><div class="mh"><b>Tuần này</b><span><small>${new Date(wk[0]+'T00:00').toLocaleDateString('vi-VN',{day:'numeric',month:'numeric'})} – ${new Date(wk[6]+'T00:00').toLocaleDateString('vi-VN',{day:'numeric',month:'numeric'})}</small></span></div>
+   <div class="nr wd"><span>Cardio (quy đổi mức vừa)</span><span class="v">${fmt(eq)} phút</span><span class="d">WHO 150–300</span><span class="bar"><i style="width:${pct}%"></i></span><span class="hint" style="grid-column:1/-1;margin:0">${fmt(mod)} phút mức vừa + ${fmt(vig)} phút mức mạnh (×2). Mạnh = MET ≥ 6.</span></div>
+   <div class="nr wd"><span>Buổi tập tạ</span><span class="v">${sdays} buổi</span><span class="d">WHO ≥ 2</span><span class="bar"><i style="width:${Math.min(sdays/2*100,100)}%"></i></span></div>
+   <div class="sec">Số hiệp mỗi nhóm cơ <span class="hint" style="font-weight:400">— tăng cơ: ~10 hiệp/tuần (ACSM 2026)</span></div>
+   <div class="mgrid">${MG.map((n,i)=>`<div class="mgc ${sets[i]>=10?'ok':sets[i]?'mid':''}"><b>${sets[i]}</b><span>${n}</span></div>`).join('')}</div></div>`;
+  // buổi tạ
+  const opts=MG.map((n,mi)=>`<optgroup label="${n}">${LIB.filter(x=>x[3][0]===mi).map(x=>`<option value="${x[0]}">${x[1]} · ${x[2]}</option>`).join('')}</optgroup>`).join('');
+  const pr=[];
+  const cards=g.ex.map((x,xi)=>{const L=LB[x.k];if(!L)return '';const h=hist(x.k,day);const bestNow=Math.max(0,...x.s.map(t=>e1rm(t[0],t[1])));const isPR=bestNow>0&&h.best>0&&bestNow>h.best+0.01;if(isPR)pr.push(L[1]);
+    const vol=x.s.reduce((s,t)=>s+(t[0]||0)*(t[1]||0),0);
+    return `<div class="exc">${exPics(x.k)}<div class="exhead${EXI[x.k]?' nofig':''}">${EXI[x.k]?'':exSvg(x.k)}<div><div class="mh"><b>${esc(L[1])}</b>${isPR?'<em class="prb">Kỷ lục mới</em>':''}<button class="x" data-gdel="${xi}" aria-label="Xoá bài">×</button></div>
+    <div class="hint" style="margin:0 0 6px">${esc(L[2])} · ${L[3].map(i=>MG[i]).join(', ')}${h.last?` · Lần trước ${new Date(h.last.d+'T00:00').toLocaleDateString('vi-VN',{day:'numeric',month:'numeric'})}: ${h.last.s.filter(t=>t[1]>0).map(t=>(t[0]?fmt(t[0])+'×':'')+t[1]).join(', ')}`:''}</div>${CUE[x.k]?`<p class="cue">${CUE[x.k]}</p>`:''}</div></div>
+    <div class="srow hd"><span>Hiệp</span><span>${L[5]?'Tạ thêm (kg)':'Tạ (kg)'}</span><span>${x.k==='plank'?'Giây':'Lần'}</span><span></span></div>
+    ${x.s.map((t,si)=>`<div class="srow"><span>${si+1}</span><input type="number" inputmode="decimal" step="0.5" min="0" value="${t[0]??''}" data-gs="${xi},${si},0" aria-label="Kg hiệp ${si+1}"><input type="number" inputmode="numeric" min="0" value="${t[1]||''}" data-gs="${xi},${si},1" aria-label="Số lần hiệp ${si+1}"><button class="x" data-gsdel="${xi},${si}" aria-label="Xoá hiệp">×</button></div>`).join('')}
+    <div class="mh" style="margin-top:6px"><button class="btn sm alt" data-gadd="${xi}">+ Hiệp</button><span><small>${vol?'Khối lượng '+fmt(vol)+' kg':''}${bestNow&&x.k!=='plank'?' · 1RM ước '+fmt(bestNow)+' kg':''}${h.best&&x.k!=='plank'?' · tốt nhất trước '+fmt(h.best):''}</small></span></div></div>`}).join('');
+  const k=gymK(D,w);
+  $('#gStr').innerHTML=`<div class="meal"><div class="mh"><b>Tập tạ</b><span>${fmt(k)} kcal</span></div>
+   <div class="exrow2"><select class="sel" id="gPick">${opts}</select><button class="btn sm" id="gAddEx">Thêm bài</button></div>
+   <div class="exrow2"><select class="sel" id="gTpl"><option value="">Dùng buổi tập mẫu…</option>${TPL.map((t,i)=>`<option value="${i}">${t[0]}</option>`).join('')}</select><button class="btn sm alt" id="gUseTpl">Dùng mẫu</button></div>
+   <details class="lib" id="gLib"${st.get('libOpen',0)?' open':''}><summary>Thư viện ${LIB.length} bài tập có ảnh thật</summary>${MG.map((n,mi)=>`<h4>${n}</h4><div class="libg">${LIB.filter(x=>x[3][0]===mi).map(x=>`<div class="libc">${EXI[x[0]]?`<img class="limg" src="${EXI[x[0]].i[0]}" alt="" loading="lazy" data-lb="${x[0]}">`:exSvg(x[0])}<b>${esc(x[1])}</b><span class="hint">${esc(x[2])} · ${x[3].map(i=>MG[i]).join(', ')}</span><p class="cue">${CUE[x[0]]||''}</p><button class="btn sm alt" data-libadd="${x[0]}">+ Thêm vào buổi</button></div>`).join('')}</div>`).join('')}</details>
+   ${cards||'<p class="hint">Chưa có bài nào. Chọn bài, dùng buổi mẫu, hoặc mở thư viện có hình ở trên.</p>'}
+   ${g.ex.length?`<div class="pgrid"><label>Thời gian cả buổi (phút)<input class="sel" id="gMin" type="number" inputmode="numeric" min="1" value="${gMin(g)||''}" placeholder="tự ước"></label><label>Cường độ<select class="sel" id="gMet">${[[0,'Tự động ('+fmt(gMet({...g,met:null}))+' MET)'],[3.5,'Thường · 3,5 MET'],[5,'Squat/Deadlift · 5,0 MET'],[6,'Nặng, nghỉ ngắn · 6,0 MET'],[7.5,'Circuit mạnh · 7,5 MET']].map(([v,l])=>`<option value="${v}"${(g.met||0)==v?' selected':''}>${l}</option>`).join('')}</select></label></div>
+   <p class="hint">${g.min?'':'Thời gian đang tự ước: 2,5 phút mỗi hiệp (gồm nghỉ) + 5 phút khởi động. '}Năng lượng = (MET × 3,5 × ${fmt(w)} kg ÷ 200 − mức nghỉ riêng của bạn ${fmt(rmrMin(w))} kcal/phút) × số phút. Hệ số MET theo Compendium 2024; mức nghỉ lấy từ BMR của bạn thay vì giá trị chuẩn 3,5 ml/kg/phút.</p>`:''}
+   <details class="tips"><summary>Số lần và số hiệp theo chuẩn ACSM</summary><p class="hint">Người mới: tạ nặng vừa đủ để làm được 8–12 lần mỗi hiệp, tập 2–3 buổi/tuần (ACSM 2009).<br>Tăng cơ: chủ yếu 6–12 lần/hiệp, nghỉ 1–2 phút; khoảng 10 hiệp mỗi nhóm cơ mỗi tuần (ACSM 2026).<br>Sức mạnh: tạ ≥ 80% 1RM, 2–3 hiệp mỗi bài (ACSM 2026).<br>Khi làm dư 1–2 lần so với mục tiêu ở 2 buổi liên tiếp, tăng tạ 2–10% (ACSM 2009).<br>1RM ước theo công thức Epley, chỉ tính hiệp ≤ 12 lần.</p></details></div>`;
+  // cardio
+  const cats=[...new Set(ACTS.map((a,i)=>HIDE.has(i)?null:actCat(a,i)).filter(Boolean))];
+  $('#gCar').innerHTML=`<div class="meal"><div class="mh"><b>Cardio & hoạt động khác</b><span>${fmt(D.x.reduce((s,x)=>s+exK(x,w),0))} kcal</span></div>
+   <div class="exrow"><select class="sel" id="xA">${cats.map(c=>`<optgroup label="${c}">${ACTS.map((a,i)=>[a,i]).filter(([a,i])=>!HIDE.has(i)&&actCat(a,i)===c).map(([a,i])=>`<option value="${i}">${a[0].replace(/^(Gym|Máy chạy) · /,'')} · MET ${String(a[1]).replace('.',',')}</option>`).join('')}</optgroup>`).join('')}</select><input class="sel" id="xM" type="number" inputmode="numeric" min="1" value="30" aria-label="Số phút"><button class="btn sm" id="xAdd">Thêm</button></div>
+   <div class="xprev" id="xPrev"></div>
+   ${D.x.map((x,i)=>`<div class="de"><span class="dn">${(k=>k?`<img class="cthumb" src="${EXI[k].i[1]}" alt="" data-lb="${k}">`:exSvg(actScene(ACTS[x.a][0]),'exfig sm'))(cardImg(ACTS[x.a][0]))}<span><b>${esc(ACTS[x.a][0].replace(/^Gym · /,''))}</b><small>${x.min} phút · MET ${String(ACTS[x.a][1]).replace('.',',')} · ${fmt(exK(x,w))} kcal</small></span></span><span></span><button class="x" data-xdel="${i}" aria-label="Xoá">×</button></div>`).join('')}
+   <p class="hint">Ghi đúng tốc độ hoặc công suất (W) hiển thị trên máy. Đồng hồ thông minh thường ước cao hơn thực tế.${prof?'':' Đang tạm tính với 60 kg.'}</p></div>`;
+  bindGym();
+  {const pv=()=>{const a=ACTS[+$('#xA').value];$('#xPrev').innerHTML=a?((k=>k?`<img class="cprev" src="${EXI[k].i[1]}" alt="" data-lb="${k}">`:exSvg(actScene(a[0]),'exfig md'))(cardImg(a[0])))+`<span class="hint">${esc(a[0].replace(/^(Gym|Máy chạy) · /,''))} · MET ${String(a[1]).replace('.',',')}</span>`:'';animateFigs($('#xPrev'))};$('#xA').onchange=pv;pv()}
+  $('#gLib').ontoggle=e=>st.set('libOpen',e.target.open?1:0);
+  animateFigs($('#v-gym'));
+}
+function bindGym(){
+  const g=G0(),save=()=>{saveDays();renderGym()};
+  $('#gAddEx').onclick=()=>{g.ex.push({k:$('#gPick').value,s:[[null,0],[null,0],[null,0]]});save()};
+  $('#gUseTpl').onclick=()=>{const t=TPL[+$('#gTpl').value];if(!t)return;for(const k of t[1])if(!g.ex.some(x=>x.k===k))g.ex.push({k,s:[[null,0],[null,0],[null,0]]});save();toast('Mục tiêu: '+t[2]+' lần mỗi hiệp')};
+  const gm=$('#gMin');if(gm)gm.onchange=()=>{const v=parseFloat(gm.value);g.min=v>0?v:null;save()};
+  const gt=$('#gMet');if(gt)gt.onchange=()=>{g.met=+gt.value||null;save()};
+  $('#xAdd').onclick=()=>{const m=parseFloat($('#xM').value);if(!(m>0))return;D0().x.push({a:+$('#xA').value,min:m});save()};
+}
+document.addEventListener('click',e=>{
+  const la=e.target.closest('[data-libadd]');if(la){G0().ex.push({k:la.dataset.libadd,s:[[null,0],[null,0],[null,0]]});saveDays();renderGym();toast('Đã thêm '+LB[la.dataset.libadd][1]);return}
+  const t=e.target.closest('[data-gdel],[data-gadd],[data-gsdel]');if(!t||!$('#v-gym').classList.contains('on'))return;const g=G0();
+  if(t.dataset.gdel!=null)g.ex.splice(+t.dataset.gdel,1);
+  else if(t.dataset.gadd!=null){const x=g.ex[+t.dataset.gadd],l=x.s[x.s.length-1];x.s.push(l?[l[0],l[1]]:[null,0])}
+  else{const [a,b]=t.dataset.gsdel.split(',').map(Number);g.ex[a].s.splice(b,1)}
+  saveDays();renderGym();
+});
+document.addEventListener('change',e=>{const d=e.target.dataset.gs;if(!d)return;const [a,b,c]=d.split(',').map(Number),v=parseFloat(e.target.value);G0().ex[a].s[b][c]=isNaN(v)?(c?0:null):v;saveDays();renderGym()});
+
+/* ---------- cân nặng mục tiêu ---------- */
+function goalCard(e){
+  if(!prof||!prof.tw)return '';
+  const keys=Object.keys(days).filter(k=>k<=day&&days[k].wt).sort();const cur=keys.length?days[keys[keys.length-1]].wt:prof.w;
+  const tw=prof.tw,w0=prof.w0||cur,d=tw-cur,rate=prof.gym?(prof.rate||0)/100*cur:prof.goal*7/7700;
+  const bmiT=tw/((prof.h/100)**2),prog=w0===tw?100:Math.max(0,Math.min(100,(w0-cur)/(w0-tw)*100));
+  let msg;
+  if(Math.abs(d)<0.3)msg='<b>Đã đạt cân nặng mục tiêu.</b> Chuyển mục tiêu sang “Giữ cân” trong hồ sơ.';
+  else if(!rate||Math.sign(rate)!==Math.sign(d))msg=`<span class="warnt">Mục tiêu là ${d<0?'giảm':'tăng'} ${fmt(Math.abs(d))} kg nhưng hồ sơ đang chọn ${rate?(rate<0?'giảm':'tăng'):'giữ'} cân — đổi mục tiêu trong hồ sơ.</span>`;
+  else{const wks=Math.abs(d/rate),eta=new Date(day+'T00:00');eta.setDate(eta.getDate()+Math.round(wks*7));
+    msg=`Còn <b>${fmt(Math.abs(d))} kg</b> · tốc độ ${fmt(Math.abs(rate))} kg/tuần → khoảng <b>${Math.ceil(wks)} tuần</b>, dự kiến <b>${eta.toLocaleDateString('vi-VN')}</b>.`;
+    if(e&&e.M.ok&&Math.sign(e.M.slope)===Math.sign(d)&&Math.abs(e.M.slope)>0.005){const w2=Math.abs(d/(e.M.slope*7)),e2=new Date(day+'T00:00');e2.setDate(e2.getDate()+Math.round(w2*7));msg+=`<br>Theo xu hướng cân thực tế (${fmt(Math.abs(e.M.slope*7))} kg/tuần): ${Math.ceil(w2)} tuần, khoảng ${e2.toLocaleDateString('vi-VN')}.`}
+    else if(e&&e.M.ok)msg+=`<br><span class="warnt">Xu hướng cân thực tế đang ${e.M.slope>0?'tăng':'giảm'} ${fmt(Math.abs(e.M.slope*7))} kg/tuần — ngược hoặc chưa theo mục tiêu.</span>`}
+  return `<div class="mcard goal"><div class="mh"><b>Mục tiêu ${fmt(tw)} kg</b><span><small>bắt đầu ${fmt(w0)} · hiện ${fmt(cur)} kg</small></span></div><div class="track"><i style="width:${prog}%"></i></div><p class="hint" style="margin:4px 0 0">${msg}</p>${bmiT<18.5?'<p class="warn">Cân nặng mục tiêu cho BMI '+fmt(bmiT)+' — dưới ngưỡng khỏe mạnh 18,5. Nên chọn mục tiêu cao hơn hoặc hỏi chuyên gia.</p>':''}</div>`;
+}
+
+/* ---------- Hình minh hoạ món ăn (SVG tự vẽ, 64×64) ---------- */
+const FI={};
+{
+const sh='<ellipse cx="32" cy="56" rx="22" ry="3.5" fill="#000" opacity=".12"/>';
+const bowl=(inner,c='#f4efe6',rim='#d9cbb5')=>sh+`<path d="M8 30h48c0 13-10 22-24 22S8 43 8 30z" fill="${c}"/><path d="M8 30h48" stroke="${rim}" stroke-width="3" stroke-linecap="round"/>${inner}<path d="M14 36c3 7 9 11 18 12" stroke="#fff" stroke-width="2" fill="none" opacity=".5" stroke-linecap="round"/>`;
+const plate=inner=>sh+`<ellipse cx="32" cy="42" rx="27" ry="11" fill="#eef1f3"/><ellipse cx="32" cy="41" rx="21" ry="8" fill="#fff"/>${inner}`;
+const glass=(fill,top='')=>sh+`<path d="M20 12h24l-3 40H23z" fill="#e8f1f6" opacity=".9"/><path d="M21.6 24h20.8l-2.2 26.5H23.8z" fill="${fill}"/>${top}<path d="M24 16l2 32" stroke="#fff" stroke-width="2" opacity=".6"/>`;
+Object.assign(FI,{
+ noodle:bowl('<path d="M11 30c6-4 14 2 21-2s15 3 21-1" stroke="#f6e7c1" stroke-width="5" fill="none"/><ellipse cx="32" cy="29" rx="22" ry="4" fill="#c98b4b" opacity=".55"/><path d="M16 28c4-3 8 2 12-1M30 27c4-2 7 2 11 0" stroke="#fff3d6" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M34 24l8-4 6 3-7 4z" fill="#9b5a3c"/><path d="M20 25c2-3 5-3 6 0" fill="#3fa34d"/><circle cx="45" cy="27" r="2.4" fill="#e04b3a"/><path d="M40 10l-4 18M46 10l-5 18" stroke="#b07a46" stroke-width="2" stroke-linecap="round"/>'),
+ congee:bowl('<ellipse cx="32" cy="30" rx="22" ry="4.5" fill="#fbf6ea"/><circle cx="26" cy="29" r="1.6" fill="#3fa34d"/><circle cx="36" cy="28" r="1.4" fill="#3fa34d"/><path d="M38 30h6" stroke="#c2793e" stroke-width="2.5" stroke-linecap="round"/><path d="M30 31h4" stroke="#8c4a2f" stroke-width="2.5" stroke-linecap="round"/>'),
+ soup:bowl('<ellipse cx="32" cy="30" rx="22" ry="4.5" fill="#e9c46a" opacity=".8"/><path d="M18 29c3-2 6-2 8 0M34 29c3-2 7-2 9 1" stroke="#3fa34d" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="28" cy="31" r="2" fill="#e76f51"/>','#e3ebef','#b8c7cf'),
+ rice:bowl('<path d="M12 30c2-12 38-12 40 0z" fill="#fffdf6" stroke="#e2d9c6" stroke-width="1.2"/><g fill="#e9e4d8"><ellipse cx="22" cy="25" rx="1.6" ry=".9"/><ellipse cx="30" cy="22" rx="1.6" ry=".9"/><ellipse cx="38" cy="24" rx="1.6" ry=".9"/><ellipse cx="44" cy="27" rx="1.6" ry=".9"/></g>','#5b8fb9','#3c6e96'),
+ riceplate:plate('<path d="M12 41c2-10 18-12 22-1z" fill="#fff" stroke="#ebe6da"/><path d="M31 33l16-3 6 6-15 5z" fill="#b5562e"/><path d="M33 34l13-2M35 37l13-2" stroke="#7a3518" stroke-width="1.5"/><ellipse cx="22" cy="44" rx="5" ry="3" fill="#f2c14e"/><circle cx="22" cy="43.5" r="1.8" fill="#f08c00"/><path d="M42 44c3-2 6-1 8 1" stroke="#3fa34d" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="40" y="38" width="7" height="3" rx="1" fill="#e9967a"/>'),
+ stir:plate('<path d="M16 40c4-6 26-8 32 0-6 5-26 6-32 0z" fill="#8bb174"/><path d="M20 38l6-3M30 36l5 2M38 37l5-2" stroke="#9b5a3c" stroke-width="3.5" stroke-linecap="round"/><circle cx="26" cy="41" r="2" fill="#e76f51"/><circle cx="40" cy="41" r="2" fill="#f4a261"/>'),
+ braise:sh+'<path d="M10 28h44v10c0 9-9 14-22 14S10 47 10 38z" fill="#9c5b3b"/><ellipse cx="32" cy="28" rx="22" ry="5" fill="#6b3a24"/><ellipse cx="32" cy="27.5" rx="18" ry="3.5" fill="#8a4a22"/><rect x="22" y="23" width="8" height="6" rx="1.5" fill="#c06b3e"/><rect x="34" y="23" width="8" height="6" rx="1.5" fill="#b85f33"/><ellipse cx="29" cy="25" rx="3.2" ry="2.6" fill="#fff"/><circle cx="29" cy="25" r="1.4" fill="#f2a900"/><path d="M8 30h4M52 30h4" stroke="#6b3a24" stroke-width="4" stroke-linecap="round"/>',
+ banhmi:sh+'<path d="M6 40c0-10 12-16 26-16s26 6 26 16c0 5-4 8-26 8S6 45 6 40z" fill="#e0a458"/><path d="M8 38c4 3 44 3 48 0" stroke="#7fb069" stroke-width="3" fill="none"/><path d="M10 36c6 2 38 2 44 0" stroke="#d1495b" stroke-width="2.5" fill="none"/><path d="M16 30l6-3M28 28l6-2M40 28l6 1" stroke="#f6d39a" stroke-width="2" stroke-linecap="round"/>',
+ bread:sh+'<path d="M12 50V32c0-10 8-16 20-16s20 6 20 16v18z" fill="#d49a5b"/><path d="M14 32c0-8 8-13 18-13s18 5 18 13" fill="#e8b878"/><path d="M22 24l4 5M32 22l2 6M42 24l-2 5" stroke="#b3763d" stroke-width="2" stroke-linecap="round"/>',
+ sticky:sh+'<path d="M10 44l22-30 22 30z" fill="#5f9e4a"/><path d="M16 44l16-21 16 21z" fill="#f5eeda"/><g fill="#7fa65a"><circle cx="28" cy="38" r="1.8"/><circle cx="34" cy="35" r="1.8"/><circle cx="31" cy="41" r="1.8"/></g><path d="M10 44h44" stroke="#3d6e2c" stroke-width="3" stroke-linecap="round"/>',
+ chung:sh+'<rect x="12" y="16" width="40" height="36" rx="3" fill="#3f7d3a"/><path d="M12 30h40M12 38h40M26 16v36M38 16v36" stroke="#2c5a28" stroke-width="1.5"/><path d="M12 24h40M32 16v36" stroke="#e8d9a8" stroke-width="2.5"/>',
+ roll:plate('<g transform="rotate(-12 32 38)"><rect x="12" y="33" width="26" height="9" rx="4.5" fill="#d98e32"/><rect x="24" y="38" width="26" height="9" rx="4.5" fill="#e3a14a"/><path d="M16 36l3 3M22 35l3 3M30 41l3 3M38 41l3 3" stroke="#b86b1d" stroke-width="1.5"/></g><path d="M44 34c3-3 7-2 8 1" stroke="#3fa34d" stroke-width="3" fill="none" stroke-linecap="round"/>'),
+ freshroll:plate('<rect x="12" y="33" width="38" height="11" rx="5.5" fill="#f4f1ea" opacity=".95"/><path d="M16 36c4 4 9 4 13 0" stroke="#e76f51" stroke-width="3" fill="none"/><path d="M30 37c4 3 10 3 14-1" stroke="#7fb069" stroke-width="3" fill="none"/><rect x="12" y="33" width="38" height="11" rx="5.5" fill="none" stroke="#e4ddd0"/>'),
+ pancake:plate('<path d="M10 40c0-8 44-8 44 0-4 3-40 3-44 0z" fill="#f2b33d"/><path d="M14 40c8-6 30-6 36 0" stroke="#e08a1e" stroke-width="2" fill="none"/><path d="M24 37c2 2 5 2 7 0M34 36c2 2 4 2 6 0" stroke="#e76f51" stroke-width="2.5" fill="none"/><path d="M42 34c3-1 5 0 6 2" stroke="#3fa34d" stroke-width="2.5" fill="none" stroke-linecap="round"/>'),
+ dumpling:plate('<path d="M14 40c0-8 7-12 10-12s10 4 10 12z" fill="#fbf7ef" stroke="#e6dccb"/><path d="M30 41c0-8 7-12 10-12s10 4 10 12z" fill="#fff" stroke="#e6dccb"/><path d="M20 30c2 2 6 2 8 0M36 31c2 2 6 2 8 0" stroke="#e6dccb" stroke-width="1.5" fill="none"/>'),
+ dessert:sh+'<path d="M16 22h32l-4 30H20z" fill="#e8f1f6" opacity=".9"/><path d="M17.5 30h29l-1.6 12h-25.8z" fill="#c07c4c"/><path d="M18.6 42h26.8l-1.2 9H19.8z" fill="#7cb342"/><path d="M17 26h30l-.6 4H17.6z" fill="#fff8e1"/><circle cx="26" cy="35" r="2" fill="#f9f3e3"/><circle cx="36" cy="37" r="2" fill="#f9f3e3"/><path d="M38 8l-6 40" stroke="#ef8354" stroke-width="2.5" stroke-linecap="round"/>',
+ cake:sh+'<path d="M10 30l38-12 6 8v20H10z" fill="#f3d9a4"/><path d="M10 30l38-12 6 8-44 4z" fill="#fff"/><path d="M10 38h44" stroke="#e07a5f" stroke-width="3"/><circle cx="46" cy="18" r="3.5" fill="#d1495b"/>',
+ candy:sh+'<path d="M18 30l-8-6v16zM46 30l8-6v16z" fill="#f28482"/><ellipse cx="32" cy="32" rx="14" ry="10" fill="#f6bd60"/><path d="M24 26c4 3 4 9 0 12M32 22c4 4 4 16 0 20M40 26c-4 3-4 9 0 12" stroke="#f28482" stroke-width="2" fill="none"/>',
+ choc:sh+'<rect x="12" y="14" width="40" height="38" rx="3" fill="#5a3825"/><g fill="#6f4630"><rect x="15" y="17" width="10" height="10" rx="1.5"/><rect x="27" y="17" width="10" height="10" rx="1.5"/><rect x="39" y="17" width="10" height="10" rx="1.5"/><rect x="15" y="29" width="10" height="10" rx="1.5"/><rect x="27" y="29" width="10" height="10" rx="1.5"/><rect x="39" y="29" width="10" height="10" rx="1.5"/></g><path d="M12 42h40v10H12z" fill="#c1121f"/>',
+ icecream:sh+'<path d="M22 32l10 22 10-22z" fill="#d4a373"/><path d="M24 36l8 2 8-2M26 42l6 2 6-2" stroke="#b5835a" stroke-width="1.5" fill="none"/><circle cx="26" cy="27" r="8" fill="#f7c6d0"/><circle cx="38" cy="27" r="8" fill="#fbe7c6"/><circle cx="32" cy="19" r="8" fill="#a3d9b1"/>',
+ meat:sh+'<path d="M10 36c0-12 14-20 28-18s18 10 16 20-14 14-26 12S10 44 10 36z" fill="#c8553d"/><path d="M14 36c2-8 12-13 22-12" stroke="#f3d1c8" stroke-width="3" fill="none"/><path d="M40 26c6 2 9 8 7 14" stroke="#f3d1c8" stroke-width="3" fill="none"/><ellipse cx="32" cy="36" rx="6" ry="4" fill="#e07a5f"/>',
+ drum:sh+'<path d="M14 40c-4-10 4-22 16-22s16 10 12 18l-8 6z" fill="#d68c45"/><path d="M34 42l12 8" stroke="#f1e4cf" stroke-width="5" stroke-linecap="round"/><circle cx="48" cy="50" r="3" fill="#f1e4cf"/><circle cx="49" cy="47" r="3" fill="#f1e4cf"/><path d="M18 30c3-5 8-7 12-6" stroke="#f0b273" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+ sausage:sh+'<rect x="8" y="26" width="48" height="14" rx="7" fill="#b23a48" transform="rotate(-10 32 33)"/><path d="M18 30l3 8M28 28l3 8M38 26l3 8" stroke="#8c2a36" stroke-width="1.5" transform="rotate(-10 32 33)"/><ellipse cx="22" cy="46" rx="10" ry="5" fill="#f2a7a7"/><ellipse cx="22" cy="46" rx="6" ry="2.6" fill="#f7c9c9"/>',
+ fish:sh+'<path d="M8 34c8-12 26-14 38-4l10-8v24l-10-8C34 48 16 46 8 34z" fill="#6c9ab5"/><path d="M8 34c10 6 26 6 38 4" stroke="#a9c8da" stroke-width="3" fill="none"/><circle cx="17" cy="31" r="2.2" fill="#1d3557"/><path d="M28 26v16M34 27v14" stroke="#4f7d99" stroke-width="1.5"/>',
+ shrimp:sh+'<path d="M44 20c-14-6-30 4-28 18 1 8 8 12 16 10" stroke="#f4845f" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M30 48l-8 6M32 48l-4 8" stroke="#f4845f" stroke-width="3" stroke-linecap="round"/><path d="M22 26l4 6M18 34l6 2M20 42l5-2" stroke="#f7b267" stroke-width="2"/><circle cx="44" cy="20" r="1.8" fill="#1d3557"/><path d="M46 18c6-6 10-6 12-4M46 20c6-2 9 0 10 3" stroke="#f4845f" stroke-width="1.5" fill="none"/>',
+ crab:sh+'<ellipse cx="32" cy="38" rx="17" ry="11" fill="#e85d04"/><path d="M15 36l-7-4M15 40l-8 1M16 44l-7 5M49 36l7-4M49 40l8 1M48 44l7 5" stroke="#dc2f02" stroke-width="2.5" stroke-linecap="round"/><path d="M20 28c-6-6-12-6-12 0 4 0 6 2 8 4M44 28c6-6 12-6 12 0-4 0-6 2-8 4" fill="#e85d04"/><circle cx="27" cy="32" r="2" fill="#fff"/><circle cx="37" cy="32" r="2" fill="#fff"/><circle cx="27" cy="32" r="1" fill="#000"/><circle cx="37" cy="32" r="1" fill="#000"/>',
+ squid:sh+'<path d="M32 8c10 8 12 20 8 28H24c-4-8-2-20 8-28z" fill="#f2cc8f"/><path d="M24 36c-2 8-6 12-8 16M28 36c-1 8-2 12-4 16M32 36v16M36 36c1 8 2 12 4 16M40 36c2 8 6 12 8 16" stroke="#e9b872" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="28" cy="30" r="2" fill="#3d405b"/><circle cx="36" cy="30" r="2" fill="#3d405b"/>',
+ shell:sh+'<path d="M8 44c0-16 10-26 24-26s24 10 24 26z" fill="#e9c6a7"/><path d="M32 44V20M32 44L18 24M32 44L46 24M32 44L11 33M32 44l21-11" stroke="#c99a74" stroke-width="2"/><path d="M8 44h48" stroke="#b08060" stroke-width="3" stroke-linecap="round"/>',
+ egg:sh+'<ellipse cx="22" cy="34" rx="12" ry="16" fill="#f5e6d3"/><ellipse cx="18" cy="28" rx="3" ry="5" fill="#fff" opacity=".6"/><ellipse cx="42" cy="42" rx="14" ry="10" fill="#fff"/><circle cx="42" cy="42" r="6" fill="#f6ae2d"/><circle cx="40" cy="40" r="1.8" fill="#fde4a3"/>',
+ milk:sh+'<path d="M20 20l4-8h16l4 8v32H20z" fill="#fff" stroke="#d6e4ee" stroke-width="1.5"/><path d="M20 20h24" stroke="#d6e4ee" stroke-width="1.5"/><path d="M20 32h24v12H20z" fill="#4ea8de"/><circle cx="32" cy="38" r="3" fill="#fff"/>',
+ yogurt:sh+'<path d="M16 22h32l-4 30H20z" fill="#fff" stroke="#e1e8ed" stroke-width="1.5"/><path d="M16 22h32v-4H16z" fill="#90be6d"/><path d="M19 32h26" stroke="#90be6d" stroke-width="4"/><circle cx="32" cy="42" r="4" fill="#f28482"/>',
+ cheese:sh+'<path d="M8 42l30-22 18 10v14z" fill="#f9c74f"/><path d="M8 42h48v8H8z" fill="#f4a93b"/><circle cx="30" cy="34" r="3" fill="#f4a93b"/><circle cx="42" cy="30" r="2" fill="#f4a93b"/><circle cx="20" cy="46" r="2" fill="#e09f3e"/>',
+ tofu:sh+'<path d="M12 26l14-8 26 6v20l-14 8-26-6z" fill="#fbf3dc"/><path d="M12 26l26 6 14-8M38 32v20" stroke="#e8dcb8" stroke-width="1.5" fill="none"/><path d="M12 26v20l26 6" fill="#f3e7c2"/>',
+ beans:sh+'<path d="M10 34c4 12 40 12 44 0z" fill="#8d6e63"/><g fill="#6d4c41"><ellipse cx="22" cy="31" rx="4" ry="2.6"/><ellipse cx="31" cy="29" rx="4" ry="2.6"/><ellipse cx="40" cy="31" rx="4" ry="2.6"/><ellipse cx="27" cy="34" rx="4" ry="2.6"/><ellipse cx="36" cy="34" rx="4" ry="2.6"/></g><g fill="#a1887f"><ellipse cx="23" cy="30" rx="1.5" ry=".8"/><ellipse cx="32" cy="28" rx="1.5" ry=".8"/><ellipse cx="41" cy="30" rx="1.5" ry=".8"/></g>',
+ nuts:sh+'<g fill="#c68b59"><ellipse cx="22" cy="40" rx="8" ry="6"/><ellipse cx="38" cy="42" rx="8" ry="6"/><ellipse cx="30" cy="30" rx="8" ry="6"/></g><g stroke="#9c6644" stroke-width="1.5" fill="none"><path d="M18 40c2-3 6-3 8 0"/><path d="M34 42c2-3 6-3 8 0"/><path d="M26 30c2-3 6-3 8 0"/></g>',
+ grain:sh+'<path d="M14 52l4-30h28l4 30z" fill="#c9b79c"/><path d="M18 22c0-6 28-6 28 0" fill="#ede0c8"/><path d="M14 52h36" stroke="#a68a64" stroke-width="2"/><g fill="#fff"><ellipse cx="26" cy="19" rx="2" ry="1"/><ellipse cx="32" cy="17" rx="2" ry="1"/><ellipse cx="38" cy="19" rx="2" ry="1"/></g><path d="M24 34h16" stroke="#a68a64" stroke-width="2"/>',
+ pasta:plate('<path d="M14 40c4-8 30-8 36 0" stroke="#f2cc8f" stroke-width="5" fill="none"/><path d="M16 42c6-6 26-6 32 0M18 38c6-6 24-6 30 0" stroke="#e9b872" stroke-width="3" fill="none"/><circle cx="32" cy="36" r="5" fill="#d62828"/>'),
+ greens:sh+'<path d="M32 54C14 48 10 30 18 14c8 6 14 18 14 40z" fill="#52b788"/><path d="M32 54c18-6 22-24 14-40-8 6-14 18-14 40z" fill="#40916c"/><path d="M32 54C26 40 24 26 26 18M32 54c6-14 8-28 6-36" stroke="#b7e4c7" stroke-width="2" fill="none"/>',
+ root:sh+'<path d="M24 20c8-2 14 2 14 8L26 54c-2 2-4 1-4-2z" fill="#f77f00" transform="rotate(-20 30 36)"/><path d="M28 14c-2-6 2-8 4-6M32 14c2-6 6-6 6-2" stroke="#2d6a4f" stroke-width="3" stroke-linecap="round" fill="none" transform="rotate(-20 30 36)"/><ellipse cx="44" cy="44" rx="11" ry="8" fill="#c9a26b"/><circle cx="40" cy="42" r="1" fill="#8d6e4a"/><circle cx="47" cy="46" r="1" fill="#8d6e4a"/>',
+ tomato:sh+'<circle cx="32" cy="36" r="17" fill="#e63946"/><path d="M24 20l8 4 8-4-4 6 6 2-10 1-10-1 6-2z" fill="#2d6a4f"/><ellipse cx="25" cy="31" rx="4" ry="6" fill="#fff" opacity=".25"/>',
+ gourd:sh+'<path d="M14 46c-4-6 0-12 8-14l20-12c6-4 12 2 8 8L36 44c-6 6-16 8-22 2z" fill="#6a994e"/><path d="M18 42c6-2 14-8 22-16" stroke="#a7c957" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M48 22l4-4" stroke="#386641" stroke-width="3" stroke-linecap="round"/>',
+ mushroom:sh+'<path d="M10 32c0-12 10-18 22-18s22 6 22 18z" fill="#b08968"/><path d="M26 32h12v16c0 3-12 3-12 0z" fill="#ede0d4"/><circle cx="22" cy="24" r="2.5" fill="#ddb892"/><circle cx="36" cy="20" r="2" fill="#ddb892"/><circle cx="44" cy="27" r="2.5" fill="#ddb892"/>',
+ onion:sh+'<path d="M32 14c12 8 18 18 14 28-2 6-8 10-14 10s-12-4-14-10c-4-10 2-20 14-28z" fill="#c77dff" opacity=".85"/><path d="M32 16c-4 10-4 26 0 36M32 16c6 10 8 24 4 34" stroke="#9d4edd" stroke-width="1.5" fill="none"/><path d="M32 14v-6" stroke="#52b788" stroke-width="3" stroke-linecap="round"/>',
+ chili:sh+'<path d="M18 20c4 0 6 4 8 10 4 12 14 18 24 20-12 4-28-2-32-14-2-6-2-12 0-16z" fill="#d00000"/><path d="M18 20c-2-4 0-8 4-8" stroke="#2d6a4f" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M22 26c2 8 8 14 16 18" stroke="#ff6b6b" stroke-width="2" fill="none" opacity=".6"/>',
+ banana:sh+'<path d="M12 22c4 18 18 28 40 24-2 6-10 10-20 8C18 52 8 38 12 22z" fill="#ffd60a"/><path d="M14 24c4 14 16 22 32 22" stroke="#e9c46a" stroke-width="2" fill="none"/><path d="M12 22l-2-6" stroke="#6b4f2a" stroke-width="3" stroke-linecap="round"/>',
+ citrus:sh+'<circle cx="28" cy="36" r="16" fill="#fb8500"/><circle cx="28" cy="36" r="16" fill="none" stroke="#ffb703" stroke-width="2" stroke-dasharray="1 4"/><circle cx="46" cy="40" r="10" fill="#ffd166"/><circle cx="46" cy="40" r="7.5" fill="#fff3c4"/><path d="M46 32.5v15M38.5 40h15M40.7 34.7l10.6 10.6M51.3 34.7L40.7 45.3" stroke="#ffd166" stroke-width="1.2"/><path d="M28 20c2-4 6-6 8-4" stroke="#2d6a4f" stroke-width="3" fill="none"/>',
+ apple:sh+'<path d="M32 22c-6-6-20-4-20 12s10 22 20 18c10 4 20-2 20-18s-14-18-20-12z" fill="#e63946"/><path d="M32 22c0-4 2-8 4-10" stroke="#6b4f2a" stroke-width="2.5" stroke-linecap="round"/><path d="M34 16c4-4 10-2 10 0-4 2-8 2-10 0z" fill="#52b788"/><ellipse cx="22" cy="32" rx="3" ry="6" fill="#fff" opacity=".3"/>',
+ tropical:sh+'<path d="M12 38c0-14 14-22 26-18 10 4 14 14 12 22-2 8-12 12-22 10S12 46 12 38z" fill="#ffb703"/><path d="M38 20c4-6 10-8 14-6-2 6-8 8-14 6z" fill="#2d6a4f"/><path d="M18 40c4-8 14-14 24-12" stroke="#fb8500" stroke-width="3" fill="none" opacity=".5"/><ellipse cx="22" cy="34" rx="3" ry="5" fill="#fff" opacity=".3"/>',
+ berry:sh+'<g fill="#7b2cbf"><circle cx="24" cy="26" r="6"/><circle cx="36" cy="26" r="6"/><circle cx="30" cy="36" r="6"/><circle cx="18" cy="36" r="6"/><circle cx="42" cy="36" r="6"/><circle cx="24" cy="46" r="6"/><circle cx="36" cy="46" r="6"/></g><g fill="#c77dff" opacity=".6"><circle cx="22" cy="24" r="1.6"/><circle cx="34" cy="24" r="1.6"/><circle cx="28" cy="34" r="1.6"/></g><path d="M30 20v-8l6-2" stroke="#6b4f2a" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+ melon:sh+'<path d="M8 30h48c0 14-10 22-24 22S8 44 8 30z" fill="#2d6a4f"/><path d="M11 30h42c0 11-8 18-21 18S11 41 11 30z" fill="#e5383b"/><g fill="#1b1b1b"><ellipse cx="22" cy="36" rx="1.2" ry="2"/><ellipse cx="32" cy="40" rx="1.2" ry="2"/><ellipse cx="42" cy="36" rx="1.2" ry="2"/><ellipse cx="27" cy="44" rx="1.2" ry="2"/><ellipse cx="37" cy="44" rx="1.2" ry="2"/></g><path d="M11 31h42" stroke="#95d5b2" stroke-width="2"/>',
+ coconut:sh+'<circle cx="32" cy="36" r="18" fill="#7f5539"/><circle cx="32" cy="36" r="13" fill="#fdfcdc"/><path d="M28 10l6 22" stroke="#e76f51" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="36" r="13" fill="none" stroke="#e6ccb2" stroke-width="2"/>',
+ oil:sh+'<path d="M26 8h12v8l6 8v28H20V24l6-8z" fill="#ffd166" opacity=".9"/><rect x="26" y="6" width="12" height="5" rx="1" fill="#2d6a4f"/><rect x="22" y="32" width="20" height="10" rx="2" fill="#fff"/><path d="M26 37h12" stroke="#2d6a4f" stroke-width="2"/>',
+ sauce:sh+'<path d="M27 6h10v10l5 8v28H22V24l5-8z" fill="#7f4f24"/><rect x="27" y="4" width="10" height="5" rx="1" fill="#d00000"/><rect x="23" y="30" width="18" height="12" rx="2" fill="#fefae0"/><path d="M27 36h10" stroke="#d00000" stroke-width="2"/>',
+ spice:sh+'<rect x="18" y="20" width="28" height="32" rx="4" fill="#f4f1de" stroke="#e0d9c4" stroke-width="1.5"/><rect x="16" y="12" width="32" height="10" rx="3" fill="#bc4749"/><g fill="#dda15e"><circle cx="26" cy="36" r="1.5"/><circle cx="32" cy="40" r="1.5"/><circle cx="38" cy="34" r="1.5"/><circle cx="28" cy="44" r="1.5"/><circle cx="36" cy="44" r="1.5"/></g>',
+ sugar:sh+'<rect x="12" y="34" width="12" height="12" rx="1.5" fill="#fff" stroke="#e5e5e5"/><rect x="26" y="34" width="12" height="12" rx="1.5" fill="#fff" stroke="#e5e5e5"/><rect x="19" y="22" width="12" height="12" rx="1.5" fill="#fff" stroke="#e5e5e5"/><path d="M44 52c0-10 4-20 8-24 2 8 0 20-8 24z" fill="#f6bd60"/>',
+ coffee:sh+'<path d="M14 26h32v14c0 8-6 12-16 12S14 48 14 40z" fill="#fff" stroke="#e0d8ce" stroke-width="1.5"/><path d="M46 30c8 0 8 10 0 10" stroke="#e0d8ce" stroke-width="3" fill="none"/><ellipse cx="30" cy="26" rx="16" ry="3.5" fill="#6f4518"/><path d="M24 20c-2-4 2-6 0-10M32 20c-2-4 2-6 0-10" stroke="#bdb2a6" stroke-width="2" fill="none" stroke-linecap="round"/>',
+ tea:sh+'<path d="M14 28h32l-3 16c-1 6-6 8-13 8s-12-2-13-8z" fill="#d8f3dc" stroke="#b7e4c7" stroke-width="1.5"/><ellipse cx="30" cy="28" rx="16" ry="3" fill="#95d5b2"/><path d="M40 22c4-6 10-6 12-4-2 4-8 6-12 4z" fill="#52b788"/>',
+ juice:glass('#fb8500','<circle cx="42" cy="14" r="6" fill="#ffb703"/><path d="M36 6l-6 30" stroke="#e63946" stroke-width="2"/>'),
+ smoothie:glass('#c77dff','<path d="M36 4l-4 30" stroke="#52b788" stroke-width="2.5"/>'),
+ water:glass('#bde0fe'),
+ beer:sh+'<path d="M18 16h24v36H18z" fill="#f4a261"/><path d="M42 22c8 0 8 18 0 18" stroke="#f4a261" stroke-width="4" fill="none"/><path d="M16 16c0-6 28-6 28 0 0 4-28 4-28 0z" fill="#fff"/><g fill="#fff" opacity=".6"><circle cx="24" cy="30" r="1.2"/><circle cx="30" cy="38" r="1.2"/><circle cx="35" cy="26" r="1.2"/></g>',
+ wine:sh+'<path d="M20 10h24c0 14-4 22-12 22S20 24 20 10z" fill="#9d0208"/><path d="M20 10h24" stroke="#ddd" stroke-width="1.5"/><path d="M32 32v16M24 52h16" stroke="#ddd" stroke-width="3" stroke-linecap="round"/>',
+ soda:sh+'<rect x="20" y="10" width="24" height="42" rx="4" fill="#e63946"/><rect x="20" y="10" width="24" height="5" rx="2" fill="#adb5bd"/><path d="M24 24c4 6 12 6 16 0" stroke="#fff" stroke-width="3" fill="none"/>',
+ burger:sh+'<path d="M10 30c0-12 10-16 22-16s22 4 22 16z" fill="#e09f3e"/><path d="M8 34h48" stroke="#52b788" stroke-width="4" stroke-linecap="round"/><path d="M10 38h44v4H10z" fill="#7f4f24"/><path d="M10 44h44c0 4-6 6-22 6s-22-2-22-6z" fill="#e09f3e"/><g fill="#fff8e1"><ellipse cx="24" cy="20" rx="1.4" ry=".8"/><ellipse cx="34" cy="18" rx="1.4" ry=".8"/><ellipse cx="42" cy="22" rx="1.4" ry=".8"/></g>',
+ pizza:sh+'<path d="M32 52L10 16c14-6 30-6 44 0z" fill="#f4d58d"/><path d="M12 18c13-5 27-5 40 0" stroke="#d4a373" stroke-width="4"/><g fill="#d62828"><circle cx="26" cy="26" r="3.5"/><circle cx="38" cy="26" r="3.5"/><circle cx="32" cy="38" r="3.5"/></g>',
+ cereal:bowl('<g fill="#f4a261"><circle cx="20" cy="28" r="3"/><circle cx="28" cy="26" r="3"/><circle cx="36" cy="27" r="3"/><circle cx="44" cy="28" r="3"/><circle cx="32" cy="30" r="3"/></g><path d="M12 30h40" stroke="#fff" stroke-width="3"/>','#e3ebef','#b8c7cf'),
+ baby:sh+'<rect x="18" y="20" width="28" height="32" rx="6" fill="#ffe5ec"/><rect x="16" y="12" width="32" height="10" rx="3" fill="#ffb3c6"/><circle cx="32" cy="36" r="7" fill="#fff"/><circle cx="29" cy="35" r="1" fill="#333"/><circle cx="35" cy="35" r="1" fill="#333"/><path d="M29 38c2 2 4 2 6 0" stroke="#333" stroke-width="1.2" fill="none"/>',
+ snack:sh+'<path d="M16 12h32l-2 6 2 6v22l2 6H16l2-6V24l-2-6z" fill="#ffbe0b"/><path d="M18 18h28M18 46h28" stroke="#fb5607" stroke-width="2"/><ellipse cx="32" cy="32" rx="8" ry="6" fill="#fb5607"/>',
+ dish:plate('<path d="M18 40c2-6 26-6 28 0-4 4-24 4-28 0z" fill="#e9c46a"/><circle cx="26" cy="38" r="3" fill="#e76f51"/><circle cx="36" cy="38" r="3" fill="#2a9d8f"/>')
+});
+}
+const FOODRULES=[
+ [/\b(noodle soup|ramen|pho|wonton soup|chicken noodle|beef noodle)\b/,'noodle'],[/\b(congee|porridge|grits|oatmeal)\b/,'congee'],[/\bfried rice\b/,'riceplate'],[/\brice\b.*\bcooked\b/,'rice'],
+ [/\b(sandwich|sub|hot ?dog|submarine)\b/,'banhmi'],[/\b(egg roll|spring roll)\b/,'roll'],[/\b(pancakes?|crepes?|waffles?)\b/,'pancake'],[/\b(dumplings?|wontons?|potstickers?|ravioli|pierogi)\b/,'dumpling'],
+ [/\b(pudding|flan|custard|gelatin dessert)\b/,'dessert'],[/\b(soups?|chowder|broth|bouillon|stews?|curry|gravy|consomme)\b/,'soup'],[/\b(stir-fried|stir fry)\b/,'stir'],
+ [/\b(ice creams?|frozen yogurt|sherbet|gelato|frozen novelties)\b/,'icecream'],[/\b(chocolate|cocoa)\b/,'choc'],[/\b(candies|candy|gum|marshmallows?|jams?|jelly|jellies|preserves|marmalade|syrups?|honey|frosting)\b/,'candy'],
+ [/\b(cakes?|cookies?|biscuits?|crackers?|pies?|pastry|pastries|muffins?|doughnuts?|croissants?|danish|brownies?|toaster pastries|cheesecake|cobbler|crisp)\b/,'cake'],
+ [/\bpizza\b/,'pizza'],[/\b(burgers?|hamburgers?|cheeseburgers?|tacos?|burritos?|nuggets?|enchiladas?|nachos)\b/,'burger'],[/\b(babyfood|infant formula|toddler)\b/,'baby'],
+ [/\b(snacks?|chips|popcorn|pretzels?|trail mix|granola bars?|bars?)\b/,'snack'],[/\b(cereals?|granola|muesli|oats|bran)\b/,'cereal'],
+ [/\b(beer|ale|lager|malt beverage)\b/,'beer'],[/\b(wine|whiskey|vodka|rum|gin|liqueur|alcoholic|cocktail|daiquiri|distilled)\b/,'wine'],[/\b(coffee|espresso|cappuccino|latte)\b/,'coffee'],[/\b(tea|teas)\b/,'tea'],
+ [/\b(carbonated|cola|soda|energy drink|sports drink)\b/,'soda'],[/\bwater\b.*\b(bottled|tap|municipal)\b|\bwater, bottled\b/,'water'],[/\b(smoothies?|shakes?|protein powder|protein supplement|whey)\b/,'smoothie'],
+ [/\b(juices?|nectars?|lemonade|limeade|fruit drink|juice drink)\b/,'juice'],[/\b(yogurts?|kefir)\b/,'yogurt'],[/\b(cheeses?)\b/,'cheese'],[/\b(milk|cream|creamer|buttermilk|eggnog|half and half)\b/,'milk'],
+ [/\b(eggs?|egg substitute)\b/,'egg'],[/\b(tofu|tempeh)\b/,'tofu'],[/\b(sauces?|ketchup|catsup|mustard|vinegar|mayonnaise|dressings?|salsa|soy sauce|fish sauce|relish|pickle relish|dip)\b/,'sauce'],
+ [/\b(oils?|shortening|margarine|margarine-like|butter|lard|tallow|animal fat|ghee)\b/,'oil'],[/\b(salt, table|spices?|seasoning|baking powder|baking soda|leavening|vanilla extract|yeast)\b/,'spice'],[/\b(sugars?|sweeteners?)\b/,'sugar'],
+ [/\b(sausages?|frankfurters?|bologna|salami|pepperoni|ham|bacon|luncheon|jerky|bratwurst|kielbasa|pastrami|liverwurst|braunschweiger|hot dogs?|beerwurst)\b/,'sausage'],
+ [/\b(shrimp|prawns?|lobster|crayfish)\b/,'shrimp'],[/\b(crabs?)\b/,'crab'],[/\b(squid|octopus|calamari|cuttlefish)\b/,'squid'],[/\b(clams?|oysters?|mussels?|scallops?|snails?|conch|abalone|whelk)\b/,'shell'],
+ [/\b(fish|salmon|tuna|cod|tilapia|mackerel|sardines?|anchov(y|ies)|catfish|carp|herring|trout|pollock|haddock|halibut|flounder|snapper|bass|perch|pike|eel|roe|caviar|surimi)\b/,'fish'],
+ [/\b(chicken|duck|goose|turkey|quail|pheasant|poultry|squab|emu|ostrich|capons?|guinea hen)\b/,'drum'],
+ [/\b(beef|pork|lamb|veal|mutton|goat|venison|bison|elk|deer|moose|rabbit|game meat|steaks?|ribs?|loin|liver|heart|kidneys?|tongue|tripe|brain|meatballs?|ground)\b/,'meat'],
+ [/\b(rice|wheat|flour|barley|millet|quinoa|sorghum|buckwheat|bulgur|couscous|cornmeal|semolina|tapioca|amaranth|rye|spelt|teff|cornstarch)\b/,'grain'],
+ [/\b(pasta|spaghetti|macaroni|noodles?|lasagna)\b/,'pasta'],[/\b(breads?|rolls?|bagels?|buns?|tortillas?|pita|english muffins?|cornbread|stuffing)\b/,'bread'],
+ [/\b(watermelon|melons?|cantaloupe|honeydew)\b/,'melon'],[/\b(coconut)\b/,'coconut'],[/\b(bananas?|plantains?)\b/,'banana'],
+ [/\b(oranges?|tangerines?|lemons?|limes?|grapefruit|pomelo|kumquats?|mandarin|clementines?)\b/,'citrus'],[/\b(apples?|applesauce|pears?|quinces?)\b/,'apple'],
+ [/\b(cherr(y|ies)|grapes?|raisins?|berry|berries|currants?|plums?|prunes?|olives?|litchis?|longans?|rambutan|cranberr(y|ies)|strawberr(y|ies)|blueberr(y|ies)|raspberr(y|ies)|blackberr(y|ies))\b/,'berry'],
+ [/\b(mangos?|mangoes|papayas?|pineapples?|jackfruit|durian|mangosteen|guavas?|carambola|starfruit|persimmons?|passion|kiwi|kiwifruit|avocados?|figs?|dates|apricots?|peach(es)?|nectarines?|sapote|tamarinds?|fruit|fruits|pomegranates?)\b/,'tropical'],
+ [/\b(tomato(es)?)\b/,'tomato'],[/\b(peppers?|chili|chilies|jalapeno|pimento)\b/,'chili'],[/\b(mushrooms?|fungi|truffles?)\b/,'mushroom'],[/\b(onions?|garlic|leeks?|shallots?|scallions?|chives)\b/,'onion'],
+ [/\b(carrots?|potato(es)?|sweet potato(es)?|yams?|taro|cassava|radish(es)?|beets?|turnips?|parsnips?|ginger root|lotus root|jicama|burdock|rutabagas?|arrowroot|celeriac|kohlrabi)\b/,'root'],
+ [/\b(squash|pumpkin|zucchini|cucumbers?|eggplant|gourds?|okra|balsam-pear|pickles?|chayote)\b/,'gourd'],
+ [/\b(nuts?|seeds?|almonds?|cashews?|peanuts?|walnuts?|pistachios?|sesame|sunflower|chestnuts?|pecans?|hazelnuts?|macadamia|peanut butter)\b/,'nuts'],
+ [/\b(beans?|lentils?|chickpeas?|peas|legumes?|soybeans?|edamame|cowpeas|hummus|veggie burgers?)\b/,'beans'],
+ [/\b(lettuce|spinach|kale|cabbage|chard|greens|collards?|broccoli|cauliflower|celery|asparagus|bamboo|sprouts?|basil|coriander|cilantro|parsley|mint|watercress|seaweed|vegetables?|artichokes?|endive|arugula|bok choy|pak-choi|leaves|ferns?|salad)\b/,'greens']];
+const VW=l=>new RegExp('(^|[ ,(])('+l+')(?=[ ,)]|$)');
+const VNRULES=[[/^bánh bông lan/,'cake'],[/súp lơ|bông cải/,'greens'],[/nước khoáng|nước lọc/,'water'],[/sinh tố|nước ép|nước (cam|chanh|quýt|quít|dứa|mía|rau má|táo|cà chua)/,'juice'],[/cà phê/,'coffee'],[/^chè (xanh|búp|khô|đen)|^trà/,'tea'],[/^bia|men bia/,'beer'],[/rượu|cốc tai|cocktail/,'wine'],[/nước ngọt|coca|nước tăng lực|xá xị/,'soda'],
+ [/xôi/,'sticky'],[/bánh chưng|bánh tét|bánh tẻ/,'chung'],[/bánh mì|sandwich/,'banhmi'],[/cơm tấm|cơm chiên|cơm rang/,'riceplate'],[/^cơm/,'rice'],[/cháo/,'congee'],[/xào/,'stir'],
+ [/phở|bún bò|bún riêu|bún mắm|bún măng|bún mộc|bún ốc|bún cua|bún thịt nướng|hủ tíu|hủ tiếu|mì quảng|mì bò|mì thịt|mì vịt|mì vằn thắn|bánh canh|bánh đa cua|^miến (gà|lươn|ngan|măng)|canh bún|hoành thánh/,'noodle'],
+ [/chả giò|nem rán|nem lụi|bò bía|bò cuốn|nem chạo/,'roll'],[/cuốn|bánh ướt/,'freshroll'],[/bánh xèo|bánh khọt|bột chiên|lăn bột chiên/,'pancake'],[/bánh bao|há cảo|xíu mại|bánh bột lọc|bánh bèo|bánh giò|bánh gio|bánh ít|bánh nậm/,'dumpling'],
+ [/^chè|chè |sâm bổ|nước sâm|caramen|flan|tào phớ|thạch|^cốc tai trái cây/,'dessert'],[/^canh|cà ri|^súp|lẩu/,'soup'],[/(^| )kho( |$)|phá lấu|mắm chưng|(^| )ram( |$)|hầm|tần|(^| )om( |$)/,'braise'],[/^gỏi|^nộm/,'stir'],
+ [/^kem|kem (cây|hộp|cornetto)/,'icecream'],[/sô cô la|socola|chocolate|chocopie/,'choc'],[/kẹo|^mứt|mạch nha|mật ong|mật mía/,'candy'],[/^bánh|bông lan|su kem|giò cháo quẩy|quẩy/,'cake'],[/^đường|nước đường/,'sugar'],
+ [/sữa chua/,'yogurt'],[/phô mai|pho mát/,'cheese'],[/^sữa|sữa (bò|dê|bột|đặc|mẹ|đậu|hộp)/,'milk'],[/trứng|hột vịt/,'egg'],[/đậu phụ|đậu hủ|tàu hủ/,'tofu'],
+ [/nước mắm|mắm|xì dầu|nước tương|^tương|tương ớt|sốt|giấm|mayonnaise/,'sauce'],[/^dầu|^mỡ|mỡ (lợn|gà|bò)|bơ thực vật|bơ lạt|bơ sữa/,'oil'],[/^muối|bột ngọt|mì chính|hạt tiêu|^tiêu|cary|bột cà ri|bột quế|^quế|hoa hồi|đại hồi|gia vị|ngũ vị|^men /,'spice'],
+ [/xúc xích|lạp x|chả lụa|chả quế|^giò|giò (lụa|bò|thủ)|pa tê|pate|thịt nguội|nem chua|ruốc|chà bông|jambon|thịt (gà |lợn |bò )?hộp/,'sausage'],
+ [/tôm|tép/,'shrimp'],[/cua|ghẹ/,'crab'],[/mực|bạch tuộc/,'squid'],[/nghêu|ngao|^sò|^ốc|ốc |^hến|^hàu|^trai|sò |hải sâm/,'shell'],[/^cá|cá |lươn|chạch/,'fish'],
+ [VW('gà|vịt|ngan|ngỗng|chim|cút|bồ câu'),'drum'],[VW('thịt|bò|lợn|heo|trâu|cừu|dê|ếch|thỏ|sườn|ba chỉ|gan|tim|lưỡi|bầu dục|óc|tiết|lòng|dạ dày|phổi|tủy|chân giò|móng|mề|đầu|đuôi|gân'),'meat'],
+ [/gạo|^bột|^kê|lúa mì|ngô (hạt|vàng|tẻ|nếp|bắp)|bỏng|cốm|trân châu|bắp giã|^ngô|^bắp/,'grain'],[/^bún|^mì|^mỳ|^miến|bánh phở|nui/,'pasta'],
+ [/dưa hấu|dưa lê|dưa gang|dưa bở|dưa hồng|dưa lưới/,'melon'],[/dừa/,'coconut'],[/chuối/,'banana'],[VW('cam|quýt|quít|bưởi|chanh|quất|tắc'),'citrus'],[/táo|^lê/,'apple'],
+ [VW('nho|dâu|dâu tây|vải|nhãn|chôm chôm|mận|mơ|sơ ri|trám|nhót|sim|thanh trà|me'),'berry'],[VW('xoài|đu đủ|dứa|thơm|mít|sầu riêng|măng cụt|ổi|khế|na|mãng cầu|hồng|hồng xiêm|vú sữa|thanh long|chanh dây|bơ|muỗm|quéo|sấu|roi|doi|gioi|cóc|bòn bon|lựu|kiwi|đào|mắc coọc|gấc'),'tropical'],
+ [/cà chua/,'tomato'],[/ớt/,'chili'],[/nấm|mộc nhĩ/,'mushroom'],[/hành|tỏi|hẹ|kiệu/,'onion'],[/cà rốt|khoai|củ|sắn|gừng|riềng|nghệ|su hào|ngó sen|măng tây/,'root'],
+ [/bầu|bí|mướp|khổ qua|dưa chuột|dưa leo|cà tím|cà pháo|cà muối|đậu bắp|su su|cà bát/,'gourd'],[/^quả |^trái /,'tropical'],[/đậu phộng|lạc|vừng|mè|hạt|điều|óc chó|hạnh nhân/,'nuts'],[/đậu|đỗ/,'beans'],
+ [/rau|cải|xà lách|măng|giá|lá |^lá|súp lơ|bông cải|tía tô|kinh giới|húng|mùi|ngò|thìa là|cần|ngổ|đay|dền|ngót|muống|mồng tơi|bạc hà|hoa|dọc mùng|rong|dưa/,'greens']];
+const GROUPICON={25:'grain',26:'root',27:'nuts',28:'greens',29:'tropical',30:'oil',31:'meat',32:'fish',33:'egg',34:'milk',35:'dish',36:'candy',37:'spice',38:'juice',39:'dish',40:'dish',0:'milk',1:'spice',2:'baby',3:'oil',4:'drum',5:'soup',6:'sausage',7:'cereal',8:'tropical',9:'meat',10:'greens',11:'nuts',12:'meat',13:'juice',14:'fish',15:'beans',16:'meat',17:'cake',18:'candy',19:'grain',20:'burger',21:'dish',22:'snack',23:'dish',24:'dish'};
+function foodIcon(f){
+  if(f._ic)return f._ic;let ic=null;
+  if(f.src==='vn'){const lo=(f.vn||'').toLowerCase().trim();for(const [re,k] of VNRULES)if(re.test(lo)){ic=k;break}}
+  else{const lo=(f.n||'').toLowerCase(),seg=' '+lo.split(',')[0]+' ',en=' '+lo+' ';if(!/^(beverages|restaurant|fast foods?|babyfood|alcoholic|frozen novelties|school lunch|[a-z' ]+\b[A-Z])/.test(lo)&&!/^[A-Z'&. ]{3,},/.test(f.n||''))for(const [re,k] of FOODRULES)if(re.test(seg)){ic=k;break}if(!ic)for(const [re,k] of FOODRULES)if(re.test(en)){ic=k;break}}
+  if(!ic&&GROUPICON[f.g]!=null)ic=GROUPICON[f.g];
+  return f._ic=ic||'dish';
+}
+const foodSvg=(f,size=44)=>PH.get(f.id)?`<img class="fic fimg" src="${PH.get(f.id)}" width="${size}" height="${size}" alt="">`:`<svg class="fic" viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true">${FI[foodIcon(f)]}</svg>`;
+
+/* ---------- Hình động bài tập: người mẫu theo khớp (forward kinematics), 2 tư thế ---------- */
+const BL={T:34,UA:16,FA:16,TH:23,SH:23,F:8,HR:7};
+const rad=d=>d*Math.PI/180;
+const P=(o,a,l)=>[o[0]+l*Math.cos(rad(a)),o[1]+l*Math.sin(rad(a))];
+function solve(p){
+  const hip=p.h,sh=P(hip,p.t,BL.T),neck=P(sh,p.t+(p.hd||0),4),head=P(neck,p.t+(p.hd||0),BL.HR+1);
+  const arm=a=>{const e=P(sh,a[0],BL.UA),w=P(e,a[1],BL.FA);return [e,w]};
+  const leg=l=>{const k=P(hip,l[0],BL.TH),an=P(k,l[1],BL.SH),toe=P(an,l[2]??0,BL.F);return [k,an,toe]};
+  return {hip,sh,head,n:{a:arm(p.a),l:leg(p.l)},f:{a:arm(p.A||p.a),l:leg(p.L||p.l)}};
+}
+const lerp=(a,b,t)=>a+(b-a)*t;
+function mix(p,q,t){if(!q)return p;const m=(x,y)=>x.map((v,i)=>lerp(v,(y??x)[i]??v,t));
+  return {h:m(p.h,q.h),t:lerp(p.t,q.t??p.t,t),hd:lerp(p.hd||0,q.hd||0,t),a:m(p.a,q.a),A:m(p.A||p.a,q.A||q.a),l:m(p.l,q.l),L:m(p.L||p.l,q.L||q.l)}}
+const C={skin:'#e9b48a',shirt:'var(--g)',pant:'#2b3a4a',far:.45,metal:'#5c6770',plate:'#22272e'};
+function figure(J,eq){
+  const ln=(a,b,w,c,o=1)=>`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" opacity="${o}"/>`;
+  const side=(s,o)=>ln(J.hip,s.l[0],8.5,C.pant,o)+ln(s.l[0],s.l[1],7.5,C.pant,o)+ln(s.l[1],s.l[2],5,'#1b1f24',o);
+  const arm=(s,o)=>ln(J.sh,s.a[0],6.5,C.shirt,o)+ln(s.a[0],s.a[1],5.5,C.skin,o);
+  let g=eq.back?eq.back(J):'';
+  g+=side(J.f,C.far)+arm(J.f,C.far);
+  g+=ln(J.hip,J.sh,12,C.shirt)+`<circle cx="${J.head[0].toFixed(1)}" cy="${J.head[1].toFixed(1)}" r="${BL.HR}" fill="${C.skin}"/>`;
+  g+=side(J.n,1);
+  g+=eq.mid?eq.mid(J):'';
+  g+=arm(J.n,1);
+  g+=eq.hand?eq.hand(J):'';
+  return g;
+}
+/* dụng cụ */
+const plate=(p,r=10)=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}" fill="${C.plate}"/><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.2" fill="${C.metal}"/>`;
+const dbell=p=>`<rect x="${(p[0]-6).toFixed(1)}" y="${(p[1]-3).toFixed(1)}" width="12" height="6" rx="2" fill="${C.plate}"/>`;
+const kbell=p=>`<circle cx="${p[0].toFixed(1)}" cy="${(p[1]+8).toFixed(1)}" r="7" fill="${C.plate}"/><path d="M${(p[0]-4).toFixed(1)} ${(p[1]+3).toFixed(1)}q4 -7 8 0" stroke="${C.plate}" stroke-width="2.5" fill="none"/>`;
+const cable=(a)=>J=>`<line x1="${a[0]}" y1="${a[1]}" x2="${J.n.a[1][0].toFixed(1)}" y2="${J.n.a[1][1].toFixed(1)}" stroke="${C.metal}" stroke-width="1.5"/><circle cx="${a[0]}" cy="${a[1]}" r="3" fill="${C.metal}"/>`;
+const S=str=>()=>str;
+const GROUND='<line x1="6" y1="112" x2="154" y2="112" stroke="var(--line)" stroke-width="2"/>';
+const BENCH=S(`<rect x="44" y="76" width="62" height="6" rx="2" fill="${C.metal}"/><path d="M52 82v30M98 82v30" stroke="${C.metal}" stroke-width="3"/>`);
+const INCL=S(`<path d="M62 64l40 16" stroke="${C.metal}" stroke-width="6" stroke-linecap="round"/><path d="M100 80h10M98 82v30M70 70l-4 42" stroke="${C.metal}" stroke-width="3"/>`);
+const SEAT=S(`<rect x="66" y="78" width="30" height="6" rx="2" fill="${C.metal}"/><rect x="62" y="40" width="6" height="40" rx="2" fill="${C.metal}"/><path d="M80 84v28" stroke="${C.metal}" stroke-width="3"/>`);
+const BOX=S(`<rect x="60" y="80" width="34" height="32" rx="3" fill="${C.metal}" opacity=".85"/>`);
+const BAR=S(`<line x1="40" y1="16" x2="120" y2="16" stroke="${C.metal}" stroke-width="3" stroke-linecap="round"/><path d="M46 16v-8M114 16v-8" stroke="${C.metal}" stroke-width="3"/>`);
+const DIPS=S(`<path d="M56 64h26M60 64v48M80 64v48" stroke="${C.metal}" stroke-width="3" stroke-linecap="round"/>`);
+const PAD=S(`<rect x="50" y="100" width="56" height="8" rx="3" fill="${C.metal}"/>`);
+const TOWER=S(`<rect x="126" y="10" width="6" height="102" fill="${C.metal}" opacity=".6"/>`);
+const STEP=S(`<rect x="70" y="100" width="36" height="12" rx="2" fill="${C.metal}"/>`);
+const both=fn=>J=>fn(J.f.a[1])+fn(J.n.a[1]);
+const near=fn=>J=>fn(J.n.a[1]);
+/* tư thế mẫu (góc độ: 0 = phải, 90 = xuống) */
+const ST={h:[80,66],t:-90,a:[90,90],l:[90,90,0]};
+const EX={
+ bench:{p:[{h:[96,72],t:180,a:[78,-98],l:[40,90,0]},{h:[96,72],t:180,a:[-90,-90],l:[40,90,0]}],eq:{back:BENCH,hand:near(p=>plate(p))}},
+ cgb:{p:[{h:[96,72],t:180,a:[70,-100],l:[40,90,0]},{h:[96,72],t:180,a:[-90,-90],l:[40,90,0]}],eq:{back:BENCH,hand:near(p=>plate(p))}},
+ dbb:{p:[{h:[96,72],t:180,a:[78,-98],l:[40,90,0]},{h:[96,72],t:180,a:[-90,-90],l:[40,90,0]}],eq:{back:BENCH,hand:both(dbell)}},
+ fly:{p:[{h:[96,72],t:180,a:[95,-60],A:[95,-60],l:[40,90,0]},{h:[96,72],t:180,a:[-90,-90],l:[40,90,0]}],eq:{back:BENCH,hand:both(dbell)}},
+ incl:{p:[{h:[100,80],t:-158,a:[95,-62],l:[30,90,0]},{h:[100,80],t:-158,a:[-68,-68],l:[30,90,0]}],eq:{back:INCL,hand:near(p=>plate(p))}},
+ mcp:{p:[{h:[82,78],t:-95,a:[100,-10],l:[0,90,0]},{h:[82,78],t:-95,a:[2,2],l:[0,90,0]}],eq:{back:SEAT,hand:near(p=>`<rect x="${(p[0]-2).toFixed(1)}" y="${(p[1]-6).toFixed(1)}" width="4" height="12" rx="2" fill="${C.metal}"/>`)}},
+ push:{p:[{h:[94,86],t:-166,a:[93,93],l:[14,14,90]},{h:[94,97],t:-174,a:[40,150],l:[7,7,90]}],eq:{}},
+ dips:{p:[{h:[70,70],t:-88,a:[88,92],l:[100,165,100]},{h:[72,82],t:-78,a:[40,120],l:[100,165,100]}],eq:{back:DIPS}},
+ dl:{p:[{h:[86,78],t:-150,a:[90,90],l:[150,75,0]},{h:[82,66],t:-90,a:[90,90],l:[90,90,0]}],eq:{hand:near(p=>plate(p))}},
+ rdl:{p:[{h:[90,66],t:-168,a:[90,90],l:[98,88,0]},{h:[82,66],t:-90,a:[90,90],l:[92,90,0]}],eq:{hand:near(p=>plate(p))}},
+ sq:{p:[{h:[82,66],t:-90,a:[-130,40],l:[90,90,0]},{h:[96,88],t:-115,a:[-150,30],l:[178,68,0]}],eq:{hand:J=>plate([J.sh[0]+8,J.sh[1]+3],10)}},
+ fsq:{p:[{h:[82,66],t:-90,a:[160,-20],l:[90,90,0]},{h:[94,88],t:-100,a:[160,-20],l:[178,68,0]}],eq:{hand:J=>plate([J.sh[0]-8,J.sh[1]+2],10)}},
+ gob:{p:[{h:[82,66],t:-90,a:[70,-110],l:[90,90,0]},{h:[94,88],t:-100,a:[60,-115],l:[178,68,0]}],eq:{hand:near(kbell)}},
+ hack:{p:[{h:[82,66],t:-100,a:[-130,40],l:[95,92,0]},{h:[96,86],t:-115,a:[-150,30],l:[175,70,0]}],eq:{back:S(`<path d="M50 20l18 90" stroke="${C.metal}" stroke-width="5" opacity=".7"/>`)}},
+ lp:{p:[{h:[96,84],t:-140,a:[60,30],l:[-60,30,-60]},{h:[96,84],t:-140,a:[60,30],l:[-40,-30,-110]}],eq:{back:S(`<path d="M70 92l40 0M96 92v20" stroke="${C.metal}" stroke-width="5"/>`),mid:J=>`<rect x="${(J.n.l[1][0]-2).toFixed(1)}" y="${(J.n.l[1][1]-14).toFixed(1)}" width="5" height="22" rx="2" fill="${C.metal}" transform="rotate(-40 ${J.n.l[1][0].toFixed(1)} ${J.n.l[1][1].toFixed(1)})"/>`}},
+ lun:{p:[{h:[80,66],t:-90,a:[90,90],l:[80,95,0],L:[100,85,0]},{h:[80,84],t:-90,a:[90,90],l:[-5,92,0],L:[135,40,90]}],eq:{hand:both(dbell)}},
+ bss:{p:[{h:[76,66],t:-92,a:[90,90],l:[80,95,0],L:[110,70,0]},{h:[76,82],t:-95,a:[90,90],l:[-5,92,0],L:[120,10,0]}],eq:{back:S(`<rect x="100" y="80" width="30" height="6" rx="2" fill="${C.metal}"/><path d="M115 86v26" stroke="${C.metal}" stroke-width="3"/>`),hand:both(dbell)}},
+ lext:{p:[{h:[80,78],t:-95,a:[100,80],l:[0,90,0]},{h:[80,78],t:-95,a:[100,80],l:[0,5,-80]}],eq:{back:SEAT,mid:J=>`<circle cx="${J.n.l[1][0].toFixed(1)}" cy="${J.n.l[1][1].toFixed(1)}" r="4" fill="${C.metal}"/>`}},
+ lcurl:{p:[{h:[86,92],t:180,a:[160,180],l:[0,0,-80]},{h:[86,92],t:180,a:[160,180],l:[0,-80,-170]}],eq:{back:S(`<rect x="40" y="96" width="80" height="6" rx="2" fill="${C.metal}"/><path d="M50 102v10M110 102v10" stroke="${C.metal}" stroke-width="3"/>`),mid:J=>`<circle cx="${J.n.l[1][0].toFixed(1)}" cy="${J.n.l[1][1].toFixed(1)}" r="4" fill="${C.metal}"/>`}},
+ ht:{p:[{h:[86,100],t:-165,a:[100,60],l:[-15,90,0]},{h:[90,84],t:-180,a:[100,60],l:[-30,90,0]}],eq:{back:S(`<rect x="44" y="76" width="18" height="8" rx="2" fill="${C.metal}"/><path d="M53 84v28" stroke="${C.metal}" stroke-width="3"/>`),mid:J=>plate([J.hip[0],J.hip[1]-6],9)}},
+ calf:{p:[{h:[80,60],t:-90,a:[90,90],l:[90,90,0]},{h:[80,52],t:-90,a:[90,90],l:[90,90,50]}],eq:{back:S(`<rect x="76" y="106" width="26" height="6" fill="${C.metal}"/>`),hand:both(dbell)}},
+ ohp:{p:[{h:[80,66],t:-90,a:[110,-80],l:[90,90,0]},{h:[80,66],t:-90,a:[-88,-88],l:[90,90,0]}],eq:{hand:near(p=>plate(p))}},
+ dbsp:{p:[{h:[80,78],t:-92,a:[130,-80],l:[0,90,0]},{h:[80,78],t:-92,a:[-92,-92],l:[0,90,0]}],eq:{back:SEAT,hand:both(dbell)}},
+ lat:{p:[{h:[80,66],t:-90,a:[85,90],A:[95,90],l:[90,90,0]},{h:[80,66],t:-90,a:[0,5],A:[180,175],l:[90,90,0]}],eq:{hand:both(dbell)}},
+ rdf:{p:[{h:[84,70],t:-150,a:[95,95],l:[100,85,0]},{h:[84,70],t:-150,a:[-140,-135],A:[-20,-25],l:[100,85,0]}],eq:{hand:both(dbell)}},
+ fp:{p:[{h:[70,66],t:-92,a:[-5,0],l:[90,90,0]},{h:[70,66],t:-92,a:[-40,-140],l:[90,90,0]}],eq:{back:TOWER,hand:cable([129,30])}},
+ bbr:{p:[{h:[86,70],t:-160,a:[90,90],l:[105,80,0]},{h:[86,70],t:-160,a:[20,110],l:[105,80,0]}],eq:{hand:near(p=>plate(p))}},
+ tbr:{p:[{h:[86,70],t:-150,a:[95,90],l:[110,75,0]},{h:[86,70],t:-150,a:[30,115],l:[110,75,0]}],eq:{back:S(`<line x1="20" y1="110" x2="60" y2="96" stroke="${C.metal}" stroke-width="3"/>`),hand:near(p=>plate(p,9))}},
+ dbr:{p:[{h:[96,66],t:-175,a:[90,90],l:[98,85,0]},{h:[96,66],t:-175,a:[20,120],l:[98,85,0]}],eq:{back:S(`<rect x="46" y="72" width="40" height="6" rx="2" fill="${C.metal}"/><path d="M52 78v34M80 78v34" stroke="${C.metal}" stroke-width="3"/>`),hand:near(dbell)}},
+ scr:{p:[{h:[70,92],t:-80,a:[0,0],l:[-5,10,-80]},{h:[70,92],t:-88,a:[150,10],l:[-5,10,-80]}],eq:{back:S(`<rect x="50" y="96" width="44" height="6" rx="2" fill="${C.metal}"/><rect x="124" y="70" width="6" height="42" fill="${C.metal}" opacity=".6"/>`),hand:cable([127,88])}},
+ pull:{p:[{h:[80,82],t:-90,a:[-88,-90],l:[95,110,60]},{h:[80,62],t:-90,a:[-160,-20],l:[95,110,60]}],eq:{back:BAR}},
+ lpd:{p:[{h:[78,84],t:-88,a:[-85,-88],l:[0,90,0]},{h:[78,84],t:-95,a:[150,-60],l:[0,90,0]}],eq:{back:S(`<rect x="60" y="86" width="36" height="6" rx="2" fill="${C.metal}"/><path d="M78 92v20" stroke="${C.metal}" stroke-width="3"/>`),hand:J=>{const p=J.n.a[1];return `<line x1="80" y1="4" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}" stroke="${C.metal}" stroke-width="1.5"/><line x1="${(p[0]-14).toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${(p[0]+14).toFixed(1)}" y2="${p[1].toFixed(1)}" stroke="${C.metal}" stroke-width="3" stroke-linecap="round"/>`}}},
+ bext:{p:[{h:[80,66],t:-210,hd:0,a:[150,150],l:[30,40,40]},{h:[80,66],t:-170,a:[100,100],l:[30,40,40]}],eq:{back:S(`<path d="M74 72l20 14M100 92l14 6" stroke="${C.metal}" stroke-width="5" stroke-linecap="round"/><path d="M90 88l-6 24M112 98l4 14" stroke="${C.metal}" stroke-width="3"/>`)}},
+ bbc:{p:[{h:[80,66],t:-90,a:[92,85],l:[90,90,0]},{h:[80,66],t:-90,a:[96,-75],l:[90,90,0]}],eq:{hand:near(p=>plate(p,9))}},
+ dbc:{p:[{h:[80,66],t:-90,a:[92,85],l:[90,90,0]},{h:[80,66],t:-90,a:[96,-75],l:[90,90,0]}],eq:{hand:both(dbell)}},
+ ham:{p:[{h:[80,66],t:-90,a:[92,85],l:[90,90,0]},{h:[80,66],t:-90,a:[96,-75],l:[90,90,0]}],eq:{hand:both(p=>`<rect x="${(p[0]-3).toFixed(1)}" y="${(p[1]-6).toFixed(1)}" width="6" height="12" rx="2" fill="${C.plate}"/>`)}},
+ prc:{p:[{h:[70,80],t:-80,a:[45,40],l:[0,90,0]},{h:[70,80],t:-80,a:[45,-95],l:[0,90,0]}],eq:{back:S(`<path d="M78 62l18 18" stroke="${C.metal}" stroke-width="6" stroke-linecap="round"/><path d="M90 80v32M60 84h24M70 84v28" stroke="${C.metal}" stroke-width="3"/>`),hand:near(p=>plate(p,8))}},
+ pd:{p:[{h:[76,66],t:-95,a:[95,-60],l:[90,90,0]},{h:[76,66],t:-95,a:[95,95],l:[90,90,0]}],eq:{back:TOWER,hand:cable([129,12])}},
+ sk:{p:[{h:[96,72],t:180,a:[-105,-170],l:[40,90,0]},{h:[96,72],t:180,a:[-105,-95],l:[40,90,0]}],eq:{back:BENCH,hand:near(p=>plate(p,8))}},
+ ohe:{p:[{h:[80,66],t:-90,a:[-95,95],l:[90,90,0]},{h:[80,66],t:-90,a:[-95,-92],l:[90,90,0]}],eq:{hand:near(p=>`<rect x="${(p[0]-6).toFixed(1)}" y="${(p[1]-3).toFixed(1)}" width="12" height="6" rx="2" fill="${C.plate}"/>`)}},
+ plank:{p:[{h:[94,90],t:-172,a:[90,0],l:[12,12,90]},{h:[94,88],t:-174,a:[90,0],l:[11,11,90]}],eq:{}},
+ hlr:{p:[{h:[80,66],t:-90,a:[-90,-90],l:[90,90,0]},{h:[80,66],t:-90,a:[-90,-90],l:[0,0,-60]}],eq:{back:S(`<line x1="40" y1="0" x2="120" y2="0" stroke="${C.metal}" stroke-width="6"/>`)},sh:-34},
+ cc:{p:[{h:[80,86],t:-80,a:[-60,120],l:[90,0,90]},{h:[80,86],t:-150,a:[-130,110],l:[90,0,90]}],eq:{back:TOWER,hand:cable([129,14])}},
+ abw:{p:[{h:[86,82],t:-120,a:[100,90],l:[90,0,0]},{h:[80,92],t:-176,a:[-170,-170],l:[90,0,0]}],eq:{hand:near(p=>`<circle cx="${p[0].toFixed(1)}" cy="${(p[1]+4).toFixed(1)}" r="7" fill="${C.plate}"/>`)}},
+ /* cardio & hoạt động */
+ walk:{p:[{...ST,a:[60,80],A:[120,100],l:[70,100,0],L:[110,90,0]},{...ST,a:[120,100],A:[60,80],l:[110,90,0],L:[70,100,0]}],eq:{}},
+ tread:{p:[{...ST,h:[80,62],a:[60,80],A:[120,100],l:[70,100,0],L:[110,90,0]},{...ST,h:[80,62],a:[120,100],A:[60,80],l:[110,90,0],L:[70,100,0]}],eq:{back:S(`<path d="M30 112l90-4" stroke="${C.metal}" stroke-width="6" stroke-linecap="round"/><path d="M110 108l14-60" stroke="${C.metal}" stroke-width="4" stroke-linecap="round"/><rect x="112" y="40" width="20" height="10" rx="2" fill="${C.metal}"/>`)}},
+ run:{p:[{h:[80,62],t:-80,a:[40,-60],A:[130,80],l:[50,130,0],L:[120,30,60]},{h:[80,60],t:-80,a:[130,80],A:[40,-60],l:[120,30,60],L:[50,130,0]}],eq:{}},
+ hill:{p:[{h:[74,64],t:-78,a:[60,40],A:[120,100],l:[60,110,-20],L:[115,95,-20]},{h:[84,58],t:-78,a:[120,100],A:[60,40],l:[115,95,-20],L:[60,110,-20]}],eq:{back:S(`<path d="M10 112L150 80V112z" fill="${C.metal}" opacity=".25"/>`)}},
+ bike:{p:[{h:[76,62],t:-60,a:[20,40],l:[30,100,0],L:[110,30,0]},{h:[76,62],t:-60,a:[20,40],l:[110,30,0],L:[30,100,0]}],eq:{back:S(`<circle cx="86" cy="96" r="14" fill="none" stroke="${C.metal}" stroke-width="3"/><path d="M76 66l10 30M74 66h8M86 96l26-50h-6" stroke="${C.metal}" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M70 112h40" stroke="${C.metal}" stroke-width="5" stroke-linecap="round"/>`)}},
+ row:{p:[{h:[60,92],t:-70,a:[-20,0],l:[-40,100,-10]},{h:[40,92],t:-110,a:[150,-10],l:[-5,20,-60]}],eq:{back:S(`<path d="M20 102h120" stroke="${C.metal}" stroke-width="5" stroke-linecap="round"/><circle cx="132" cy="90" r="12" fill="none" stroke="${C.metal}" stroke-width="3"/>`),hand:cable([122,88])}},
+ ellip:{p:[{h:[80,56],t:-88,a:[40,-40],A:[110,-60],l:[75,105,0],L:[105,80,0]},{h:[80,56],t:-88,a:[110,-60],A:[40,-40],l:[105,80,0],L:[75,105,0]}],eq:{back:S(`<path d="M60 112h56M110 112l8-80" stroke="${C.metal}" stroke-width="5" stroke-linecap="round"/>`)}},
+ stair:{p:[{h:[78,58],t:-82,a:[40,-60],l:[30,110,0],L:[95,90,0]},{h:[78,54],t:-82,a:[40,-60],l:[95,90,0],L:[30,110,0]}],eq:{back:S(`<path d="M50 112h20v-10h20v-10h20v-10h20" stroke="${C.metal}" stroke-width="4" fill="none"/>`)}},
+ rope:{p:[{...ST,a:[60,20],A:[120,160]},{...ST,h:[80,58],a:[60,20],A:[120,160],l:[90,90,40]}],eq:{hand:J=>{const a=J.n.a[1],b=J.f.a[1];return `<path d="M${a[0].toFixed(1)} ${a[1].toFixed(1)}Q80 ${J.hip[1]>62?118:6} ${b[0].toFixed(1)} ${b[1].toFixed(1)}" stroke="${C.metal}" stroke-width="1.5" fill="none"/>`}}},
+ swim:{p:[{h:[96,70],t:180,a:[-170,-175],A:[60,60],l:[-5,5,0],L:[5,-5,0]},{h:[96,70],t:180,a:[60,60],A:[-170,-175],l:[5,-5,0],L:[-5,5,0]}],eq:{back:S(`<path d="M0 66q10-4 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0V120H0z" fill="#4ea8de" opacity=".25"/>`)}},
+ yoga:{p:[{h:[80,66],t:-90,a:[-90,-90],l:[90,90,0],L:[130,-60,0]},{h:[80,66],t:-90,a:[-80,-100],A:[-100,-80],l:[90,90,0],L:[140,-40,0]}],eq:{back:PAD}},
+ hiit:{p:[{h:[84,84],t:-120,a:[100,80],l:[170,70,0]},{h:[80,52],t:-90,a:[-110,-100],A:[-70,-80],l:[85,95,40]}],eq:{}},
+ kb:{p:[{h:[86,76],t:-150,a:[110,110],l:[120,80,0]},{h:[80,66],t:-90,a:[-5,-5],l:[90,90,0]}],eq:{hand:near(kbell)}},
+ ball:{p:[{...ST,a:[40,20],A:[120,100],l:[70,100,0],L:[110,90,0]},{...ST,h:[82,60],a:[-60,-80],A:[130,100],l:[110,90,0],L:[70,100,0]}],eq:{hand:J=>`<circle cx="${(J.n.a[1][0]+6).toFixed(1)}" cy="${(J.n.a[1][1]-6).toFixed(1)}" r="6" fill="#f4a261"/>`}},
+ racket:{p:[{...ST,a:[150,-150],l:[80,95,0],L:[110,85,0]},{...ST,a:[-60,-40],l:[80,95,0],L:[110,85,0]}],eq:{hand:J=>{const p=J.n.a[1],q=P(p,-60,14);return `<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="${C.plate}" stroke-width="2"/><ellipse cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" rx="5" ry="7" fill="none" stroke="${C.plate}" stroke-width="2"/>`}}},
+ clean:{p:[{...ST,t:-100,a:[60,100],A:[80,110]},{...ST,t:-100,a:[100,140],A:[110,150]}],eq:{hand:J=>{const p=J.n.a[1];return `<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${(p[0]-18).toFixed(1)}" y2="110" stroke="#8d6e63" stroke-width="2.5"/><path d="M${(p[0]-26).toFixed(1)} 112l8-6 8 6z" fill="#e9c46a"/>`}}},
+ stretch:{p:[{h:[80,96],t:-150,a:[-30,-30],l:[0,0,-90]},{h:[80,96],t:-175,a:[-5,-5],l:[0,0,-90]}],eq:{back:PAD}},
+};
+EX.lpd2=EX.lpd;EX.circuit=EX.kb;
+/* gán hoạt động cardio → cảnh */
+function actScene(name){const n=name.toLowerCase();
+ return /máy chạy|treadmill/.test(n)?(/chạy/.test(n)&&!/đi bộ/.test(n)?'run':'tread'):/^chạy/.test(n)?'run':/leo dốc|leo núi|đồi/.test(n)?'hill':/leo cầu thang/.test(n)?'stair':/xe đạp|spin|đạp xe/.test(n)?'bike':/chèo/.test(n)?'row':/elliptical/.test(n)?'ellip':/nhảy dây/.test(n)?'rope':/bơi/.test(n)?'swim':/yoga|pilates/.test(n)?'yoga':/giãn cơ/.test(n)?'stretch':/hiit|burpee|aerobic|bodyweight|circuit/.test(n)?'hiit':/kettlebell/.test(n)?'kb':/cầu lông|tennis|bóng bàn/.test(n)?'racket':/bóng/.test(n)?'ball':/dọn/.test(n)?'clean':/squat|deadlift/.test(n)?'sq':/tạ/.test(n)?'bbc':'walk'}
+/* vẽ + chuyển động */
+const FIGS=new Set();let figT0=0,figRAF=0;const RM=matchMedia('(prefers-reduced-motion: reduce)');
+function exSvg(key,cls='exfig'){const E=EX[key]||EX.walk;const id='fg'+Math.random().toString(36).slice(2,8);
+  return `<svg class="${cls}" viewBox="0 0 160 120" data-ex="${key}" id="${id}" role="img" aria-label="Minh hoạ động tác">${GROUND}<g>${figure(solve(E.p[0]),E.eq)}</g></svg>`}
+function figTick(t){if(!figT0)figT0=t;const ph=((t-figT0)/2600)%1,s=ph<.12?0:ph<.5?(ph-.12)/.38:ph<.62?1:1-(ph-.62)/.38,e=s<.5?2*s*s:1-((-2*s+2)**2)/2;
+  for(const el of [...FIGS]){if(!el.isConnected){FIGS.delete(el);continue}const E=EX[el.dataset.ex];if(!E)continue;el.lastElementChild.innerHTML=figure(solve(mix(E.p[0],E.p[1],e)),E.eq)}
+  figRAF=FIGS.size?requestAnimationFrame(figTick):0}
+const figIO=('IntersectionObserver' in window)?new IntersectionObserver(es=>{for(const x of es){if(x.isIntersecting)FIGS.add(x.target);else FIGS.delete(x.target)}if(FIGS.size&&!figRAF&&!RM.matches)figRAF=requestAnimationFrame(figTick)}):null;
+function animateFigs(root=document){for(const el of root.querySelectorAll('svg[data-ex]')){if(el._o)continue;el._o=1;
+  if(RM.matches){const E=EX[el.dataset.ex];if(E&&E.p[1])el.insertAdjacentHTML('afterbegin',`<g opacity=".25">${figure(solve(E.p[1]),{})}</g>`)}else if(figIO)figIO.observe(el)}}
+
+const CUE={"bench": "Bả vai siết về sau, hạ thanh đòn chạm giữa ngực, đẩy lên thẳng tay; bàn chân bám sàn.", "incl": "Ghế dốc 15–30°, hạ tạ về ngực trên, khuỷu chếch khoảng 45° so với thân.", "dbb": "Hạ tạ ngang ngực đến khi khuỷu hơi thấp hơn mặt ghế, đẩy lên chụm nhẹ trên ngực.", "mcp": "Chỉnh ghế để tay cầm ngang giữa ngực, đẩy ra nhưng không khoá cứng khuỷu.", "fly": "Khuỷu hơi cong và giữ cố định, mở tay đến khi ngực căng nhẹ rồi ôm vòng cung về giữa.", "push": "Thân thẳng từ đầu đến gót, siết bụng và mông, hạ ngực gần sàn, khuỷu chếch khoảng 45°.", "dips": "Hơi nghiêng người về trước, hạ đến khi cánh tay song song sàn, không nhún vai.", "dl": "Thanh đòn sát ống chân, lưng giữ trung tính, đạp sàn bằng chân để đứng thẳng, tạ luôn sát người.", "pull": "Bắt đầu treo thẳng tay, kéo ngực về phía xà bằng cách kéo khuỷu xuống, không đung đưa.", "lpd": "Ngực ưỡn nhẹ, kéo thanh về ngực trên, khuỷu hướng xuống sàn, nhả lên có kiểm soát.", "bbr": "Gập hông, lưng thẳng, kéo thanh về bụng dưới và siết bả vai.", "dbr": "Một tay một gối tựa ghế, lưng phẳng, kéo tạ về phía hông.", "scr": "Ngồi thẳng, kéo tay cầm về bụng, siết bả vai, không ngả người ra sau quá nhiều.", "tbr": "Gập hông, lưng thẳng, kéo tay cầm về ngực dưới, giữ hông cố định.", "bext": "Gập ở hông, hạ thân có kiểm soát, nâng lên đến khi thân thẳng hàng với chân, không ưỡn quá.", "sq": "Thanh đòn trên cơ thang, chân rộng bằng vai, ngồi xuống đến khi đùi ít nhất song song sàn, gối theo hướng mũi chân.", "fsq": "Thanh đòn trên vai trước, khuỷu nâng cao, thân giữ thẳng đứng hơn back squat.", "gob": "Ôm tạ trước ngực, ngồi sâu giữa hai gối, ngực mở, gót chạm sàn.", "hack": "Lưng tì sát đệm, hạ đến khi đùi song song, đẩy bằng cả bàn chân.", "lp": "Lưng và hông áp sát ghế, hạ đến khi gối khoảng 90°, không khoá cứng gối khi đẩy.", "lun": "Bước dài, hạ gối sau gần sàn, gối trước không đổ vào trong, thân thẳng.", "bss": "Mu bàn chân sau đặt lên ghế, hạ thẳng xuống, dồn trọng tâm vào chân trước.", "lext": "Chỉnh trục máy ngang khớp gối, duỗi chân hết tầm rồi hạ chậm.", "rdl": "Gối hơi chùng và cố định, đẩy hông ra sau, tạ trượt sát đùi xuống giữa ống chân, lưng thẳng.", "lcurl": "Hông áp sát ghế, cuốn gót về phía mông, hạ chậm 2–3 giây.", "ht": "Lưng trên tựa ghế, cằm thu, đẩy hông lên đến khi thân song song sàn, siết mông ở đỉnh.", "calf": "Nhón lên cao nhất, giữ 1 giây, hạ gót thấp hơn mép bậc để giãn bắp chân.", "ohp": "Siết bụng và mông, đẩy thanh thẳng đứng, đầu hơi lùi cho thanh đi qua rồi đưa đầu về dưới thanh.", "dbsp": "Lưng tựa ghế, đẩy tạ từ ngang tai lên trên đầu, không ưỡn lưng.", "lat": "Khuỷu hơi cong, nâng tạ sang ngang tới ngang vai, dẫn bằng khuỷu, không nhún vai.", "rdf": "Gập người gần song song sàn, mở tay sang ngang, siết vai sau.", "fp": "Ròng rọc ngang mặt, kéo dây về trán, tách hai tay và xoay vai ra ngoài.", "bbc": "Khuỷu cố định sát thân, cuốn tạ lên, hạ chậm hết tầm, không đung đưa.", "dbc": "Xoay ngửa cổ tay khi cuốn, khuỷu sát người.", "ham": "Lòng bàn tay hướng vào nhau suốt động tác, khuỷu cố định.", "prc": "Mặt sau cánh tay áp ghế dốc, cuốn lên, hạ gần thẳng tay có kiểm soát.", "pd": "Khuỷu ghim sát sườn, đè xuống thẳng tay, chỉ cẳng tay chuyển động.", "sk": "Khuỷu hướng lên trần, hạ tạ về phía trán hoặc sau đầu, rồi duỗi thẳng tay.", "ohe": "Giữ khuỷu hướng lên, hạ tạ ra sau đầu, duỗi thẳng tay lên trên.", "cgb": "Tay rộng hơn vai một chút (không quá hẹp), khuỷu sát thân, hạ về ngực dưới.", "plank": "Khuỷu dưới vai, thân thẳng, siết bụng và mông, thở đều; ghi số giây ở ô “lần”.", "hlr": "Treo xà, nâng chân bằng cơ bụng, không lấy đà đung đưa.", "cc": "Quỳ, giữ dây cạnh đầu, cuộn cột sống gập bụng xuống, hông đứng yên.", "abw": "Quỳ, siết bụng, lăn ra xa đến khi còn giữ được lưng không võng, rồi kéo về."};
+
+/* ---------- Ảnh thật bài tập (Free Exercise DB, Unlicense) ---------- */
+const EXI={"bench":{"i":["ex/bench_0.jpg","ex/bench_1.jpg"],"n":"Barbell Bench Press - Medium Grip","c":"Nằm ghế, bả vai ép xuống ghế, chân bám sàn. Hạ thanh đòn chạm giữa ngực, khuỷu tay chếch ~45°, đẩy thẳng lên."},"incl":{"i":["ex/incl_0.jpg","ex/incl_1.jpg"],"n":"Barbell Incline Bench Press - Medium Grip","c":"Ghế dốc 30–45°. Hạ thanh về ngực trên, giữ bả vai ép ghế, đẩy lên theo đường thẳng."},"dbb":{"i":["ex/dbb_0.jpg","ex/dbb_1.jpg"],"n":"Dumbbell Bench Press","c":"Hai tạ đơn ngang ngực, lòng bàn tay hướng về chân. Đẩy lên, hai tạ gần chạm nhau ở đỉnh, hạ chậm."},"mcp":{"i":["ex/mcp_0.jpg","ex/mcp_1.jpg"],"n":"Leverage Chest Press","c":"Chỉnh ghế để tay cầm ngang ngực giữa. Đẩy ra không khoá cứng khuỷu, thu về có kiểm soát."},"fly":{"i":["ex/fly_0.jpg","ex/fly_1.jpg"],"n":"Dumbbell Flyes","c":"Khuỷu tay hơi cong cố định. Mở tay rộng đến khi căng ngực, ép tạ về theo đường vòng cung."},"push":{"i":["ex/push_0.jpg","ex/push_1.jpg"],"n":"Pushups","c":"Thân thẳng từ đầu đến gót, siết bụng. Hạ ngực gần sàn, khuỷu tay chếch ~45°, đẩy lên."},"dips":{"i":["ex/dips_0.jpg","ex/dips_1.jpg"],"n":"Dips - Chest Version","c":"Nghiêng người về trước để tập ngực. Hạ đến khi vai ngang khuỷu, đẩy lên không nhún vai."},"dl":{"i":["ex/dl_0.jpg","ex/dl_1.jpg"],"n":"Barbell Deadlift","c":"Thanh đòn sát ống chân, lưng thẳng trung tính. Đẩy chân vào sàn, hông và vai lên cùng lúc, đứng thẳng không ngả ra sau."},"pull":{"i":["ex/pull_0.jpg","ex/pull_1.jpg"],"n":"Pullups","c":"Treo tay rộng hơn vai. Kéo ngực lên xà bằng cách đưa khuỷu xuống, hạ hết tầm có kiểm soát."},"lpd":{"i":["ex/lpd_0.jpg","ex/lpd_1.jpg"],"n":"Wide-Grip Lat Pulldown","c":"Ngồi giữ đùi dưới đệm. Kéo thanh về ngực trên, ngực ưỡn nhẹ, không giật người ra sau."},"bbr":{"i":["ex/bbr_0.jpg","ex/bbr_1.jpg"],"n":"Bent Over Barbell Row","c":"Gập hông ~45°, lưng thẳng. Kéo thanh về bụng trên, ép bả vai, hạ chậm."},"dbr":{"i":["ex/dbr_0.jpg","ex/dbr_1.jpg"],"n":"One-Arm Dumbbell Row","c":"Một tay và gối tựa ghế, lưng phẳng. Kéo tạ về hông, khuỷu sát thân."},"scr":{"i":["ex/scr_0.jpg","ex/scr_1.jpg"],"n":"Seated Cable Rows","c":"Ngồi thẳng lưng, gối hơi cong. Kéo tay cầm về bụng, ép bả vai, không ngả người quá nhiều."},"tbr":{"i":["ex/tbr_0.jpg","ex/tbr_1.jpg"],"n":"T-Bar Row with Handle","c":"Đứng hai bên thanh, gập hông, lưng thẳng. Kéo tay cầm về ngực dưới."},"bext":{"i":["ex/bext_0.jpg","ex/bext_1.jpg"],"n":"Hyperextensions (Back Extensions)","c":"Đệm ngang hông. Hạ thân xuống có kiểm soát, nâng lên đến thẳng hàng với chân, không ưỡn quá."},"sq":{"i":["ex/sq_0.jpg","ex/sq_1.jpg"],"n":"Barbell Squat","c":"Thanh đòn trên lưng trên, chân rộng bằng vai. Ngồi xuống đến đùi ít nhất song song sàn, gối theo hướng mũi chân, đứng lên giữ lưng thẳng."},"fsq":{"i":["ex/fsq_0.jpg","ex/fsq_1.jpg"],"n":"Front Barbell Squat","c":"Thanh đòn trên vai trước, khuỷu tay nâng cao. Ngồi thẳng người xuống sâu, đẩy lên."},"gob":{"i":["ex/gob_0.jpg","ex/gob_1.jpg"],"n":"Goblet Squat","c":"Ôm tạ trước ngực. Ngồi xuống giữa hai chân, khuỷu tay vào trong gối, ngực thẳng."},"hack":{"i":["ex/hack_0.jpg","ex/hack_1.jpg"],"n":"Hack Squat","c":"Lưng áp đệm, chân giữa bàn đạp. Hạ đến đùi song song, đẩy lên không khoá gối."},"lp":{"i":["ex/lp_0.jpg","ex/lp_1.jpg"],"n":"Leg Press","c":"Lưng và hông áp ghế. Hạ bàn đạp đến gối ~90°, không để hông cong khỏi ghế, đẩy lên."},"lun":{"i":["ex/lun_0.jpg","ex/lun_1.jpg"],"n":"Bodyweight Walking Lunge","c":"Bước dài, hạ gối sau gần sàn, gối trước không đổ vào trong. Đẩy gót chân trước để bước tiếp."},"bss":{"i":["ex/bss_0.jpg","ex/bss_1.jpg"],"n":"Split Squat with Dumbbells","c":"Mu bàn chân sau đặt lên ghế. Hạ thẳng xuống bằng chân trước, giữ thân thẳng."},"lext":{"i":["ex/lext_0.jpg","ex/lext_1.jpg"],"n":"Leg Extensions","c":"Chỉnh đệm trên cổ chân. Duỗi gối đến gần thẳng, dừng 1 nhịp, hạ chậm."},"rdl":{"i":["ex/rdl_0.jpg","ex/rdl_1.jpg"],"n":"Romanian Deadlift","c":"Gối hơi cong cố định. Đẩy hông ra sau, thanh trượt dọc đùi đến khi căng đùi sau, lưng luôn thẳng."},"lcurl":{"i":["ex/lcurl_0.jpg","ex/lcurl_1.jpg"],"n":"Lying Leg Curls","c":"Nằm sấp, đệm ngay trên gót. Co gối kéo đệm về mông, không nhấc hông."},"ht":{"i":["ex/ht_0.jpg","ex/ht_1.jpg"],"n":"Barbell Hip Thrust","c":"Lưng trên tựa ghế, thanh đòn ở nếp hông. Đẩy hông lên đến thân thẳng hàng với đùi, siết mông."},"calf":{"i":["ex/calf_0.jpg","ex/calf_1.jpg"],"n":"Standing Calf Raises","c":"Đứng trên mép bậc. Hạ gót xuống hết tầm, nhón cao nhất, dừng 1 nhịp."},"ohp":{"i":["ex/ohp_0.jpg","ex/ohp_1.jpg"],"n":"Standing Military Press","c":"Đứng, siết bụng và mông. Đẩy thanh thẳng lên qua đầu, đầu lùi nhẹ cho thanh đi qua."},"dbsp":{"i":["ex/dbsp_0.jpg","ex/dbsp_1.jpg"],"n":"Dumbbell Shoulder Press","c":"Ngồi lưng tựa ghế. Đẩy hai tạ từ ngang tai lên trên, hạ chậm đến ngang tai."},"lat":{"i":["ex/lat_0.jpg","ex/lat_1.jpg"],"n":"Side Lateral Raise","c":"Khuỷu hơi cong. Nâng tạ sang ngang đến ngang vai, dẫn bằng khuỷu, hạ chậm."},"rdf":{"i":["ex/rdf_0.jpg","ex/rdf_1.jpg"],"n":"Reverse Flyes","c":"Gập người về trước, lưng thẳng. Mở tay sang hai bên bằng vai sau, ép bả vai."},"fp":{"i":["ex/fp_0.jpg","ex/fp_1.jpg"],"n":"Face Pull","c":"Dây cáp ngang mặt. Kéo dây về trán, tách hai tay ra hai bên, khuỷu cao."},"bbc":{"i":["ex/bbc_0.jpg","ex/bbc_1.jpg"],"n":"Barbell Curl","c":"Đứng thẳng, khuỷu sát hông. Cuốn thanh lên vai, không đung đưa thân."},"dbc":{"i":["ex/dbc_0.jpg","ex/dbc_1.jpg"],"n":"Dumbbell Bicep Curl","c":"Khuỷu cố định cạnh thân. Cuốn tạ lên, xoay cổ tay ngửa, hạ chậm."},"ham":{"i":["ex/ham_0.jpg","ex/ham_1.jpg"],"n":"Hammer Curls","c":"Lòng bàn tay hướng vào nhau. Cuốn tạ lên, khuỷu không rời thân."},"prc":{"i":["ex/prc_0.jpg","ex/prc_1.jpg"],"n":"Preacher Curl","c":"Mặt sau cánh tay áp đệm ghế. Cuốn lên, hạ gần thẳng tay có kiểm soát."},"pd":{"i":["ex/pd_0.jpg","ex/pd_1.jpg"],"n":"Triceps Pushdown","c":"Khuỷu sát hông cố định. Đè cáp xuống đến thẳng tay, chỉ cẳng tay chuyển động."},"sk":{"i":["ex/sk_0.jpg","ex/sk_1.jpg"],"n":"Lying Triceps Press","c":"Nằm ghế, tay thẳng trên ngực. Gập khuỷu hạ thanh về trán, khuỷu không mở ra, duỗi lên."},"ohe":{"i":["ex/ohe_0.jpg","ex/ohe_1.jpg"],"n":"Cable Rope Overhead Triceps Extension","c":"Quay lưng vào máy cáp, tay qua đầu. Duỗi tay về trước-lên, khuỷu hướng thẳng."},"cgb":{"i":["ex/cgb_0.jpg","ex/cgb_1.jpg"],"n":"Close-Grip Barbell Bench Press","c":"Cầm thanh hẹp bằng vai. Hạ về ngực dưới, khuỷu sát thân, đẩy lên."},"plank":{"i":["ex/plank_0.jpg","ex/plank_1.jpg"],"n":"Plank","c":"Chống khuỷu tay dưới vai, thân thẳng một đường, siết bụng và mông, thở đều."},"hlr":{"i":["ex/hlr_0.jpg","ex/hlr_1.jpg"],"n":"Hanging Leg Raise","c":"Treo xà, không đung đưa. Nâng chân lên ngang hông hoặc cao hơn bằng cơ bụng, hạ chậm."},"cc":{"i":["ex/cc_0.jpg","ex/cc_1.jpg"],"n":"Cable Crunch","c":"Quỳ, cầm dây cáp cạnh đầu. Gập bụng kéo khuỷu về đùi, hông cố định."},"abw":{"i":["ex/abw_0.jpg","ex/abw_1.jpg"],"n":"Ab Roller","c":"Quỳ, giữ bánh xe dưới vai. Lăn ra trước giữ lưng không võng, cuộn bụng kéo về."},"c_walk":{"i":["ex/c_walk_0.jpg","ex/c_walk_1.jpg"],"n":"Walking, Treadmill","c":""},"c_run":{"i":["ex/c_run_0.jpg","ex/c_run_1.jpg"],"n":"Running, Treadmill","c":""},"c_bike":{"i":["ex/c_bike_0.jpg","ex/c_bike_1.jpg"],"n":"Bicycling, Stationary","c":""},"c_row":{"i":["ex/c_row_0.jpg","ex/c_row_1.jpg"],"n":"Rowing, Stationary","c":""},"c_ell":{"i":["ex/c_ell_0.jpg","ex/c_ell_1.jpg"],"n":"Elliptical Trainer","c":""},"c_stair":{"i":["ex/c_stair_0.jpg","ex/c_stair_1.jpg"],"n":"Stairmaster","c":""},"c_rope":{"i":["ex/c_rope_0.jpg","ex/c_rope_1.jpg"],"n":"Rope Jumping","c":""},"c_kb":{"i":["ex/c_kb_0.jpg","ex/c_kb_1.jpg"],"n":"One-Arm Kettlebell Swings","c":""}};
+const cardImg=n=>/chèo/i.test(n)?'c_row':/xe đạp|spin/i.test(n)?'c_bike':/elliptical/i.test(n)?'c_ell':/cầu thang/i.test(n)?'c_stair':/nhảy dây/i.test(n)?'c_rope':/kettlebell/i.test(n)?'c_kb':/^Chạy/.test(n)?'c_run':/Máy chạy|Đi bộ|Leo dốc/i.test(n)?'c_walk':null;
+function exPics(k){const e=EXI[k];if(!e)return '';return `<div class="pics" data-lb="${k}" role="button" aria-label="Phóng to ảnh">${e.i.map((u,j)=>`<figure><img src="${u}" alt="${esc(e.n)} — ${j?'kết thúc':'bắt đầu'}" loading="lazy"><figcaption>${j?'Kết thúc':'Bắt đầu'}</figcaption></figure>`).join('')}</div>`}
+function lightbox(k){const e=EXI[k];if(!e)return;const L=LB[k];const box=document.createElement('div');box.className='lbx';box.innerHTML=`<div class="lbin"><button class="icon lbc" aria-label="Đóng">×</button><b>${esc(L?L[1]:e.n)}</b><div class="hint" style="margin:0 0 8px">${esc(e.n)}</div>${e.i.map((u,j)=>`<figure><img src="${u}" alt=""><figcaption>${j?'Kết thúc':'Bắt đầu'}</figcaption></figure>`).join('')}${CUE[k]?`<p>${CUE[k]}</p>`:''}<p class="hint">Ảnh: Free Exercise DB — phạm vi công cộng.</p></div>`;box.onclick=ev=>{if(ev.target===box||ev.target.closest('.lbc'))box.remove()};document.body.appendChild(box)}
+document.addEventListener('click',e=>{const p=e.target.closest('[data-lb]');if(p)lightbox(p.dataset.lb)});
+
+/* ---------- Ảnh thật món ăn do người dùng chụp/tải (IndexedDB, chỉ trên máy này) ---------- */
+const PH=new Map();window.__PH=PH;window.__phPut=(id,url)=>{PH.set(id,url);try{idb&&idb.transaction('p','readwrite').objectStore('p').put(url,id)}catch(e){}};let idb=null;
+function idbOpen(){return new Promise(r=>{try{const q=indexedDB.open('dd-photos',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>{idb=q.result;r(idb)};q.onerror=()=>r(null)}catch(e){r(null)}})}
+async function phLoad(){const db=await idbOpen();if(!db)return;try{const rq=db.transaction('p').objectStore('p').openCursor();rq.onsuccess=()=>{const c=rq.result;if(c){PH.set(c.key,c.value);c.continue()}}}catch(e){}}
+function phSave(id,url){PH.set(id,url);try{window.MamSync&&window.MamSync.photo(id,url)}catch(e){}try{idb&&idb.transaction('p','readwrite').objectStore('p').put(url,id)}catch(e){}}
+function phDel(id){PH.delete(id);try{window.MamSync&&window.MamSync.photo(id,null)}catch(e){}try{idb&&idb.transaction('p','readwrite').objectStore('p').delete(id)}catch(e){}}
+function phFromFile(file){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const m=720,sc=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.82))};img.onerror=rej;img.src=u})}
+phLoad();
+
+function go(v){
+  if(!['search','compare','rank','diary','gym'].includes(v))v='search';
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+  document.querySelector('.sb').style.display=document.querySelector('.chips').style.display=v==='search'?'':'none';
+  if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);
+  closeSheet();
+  ({search:renderResults,compare:renderCompare,rank:renderRank,diary:renderDiary,gym:renderGym})[v]();
+  window.scrollTo(0,0);
+}
+
+function init(){
+  N=D.nutrients;
+  F=D.foods.map(([id,n,g,v,w])=>({id,n,g,v,w,lc:n.toLowerCase()}));
+  F.forEach(f=>{f.vn=gloss(f.n);f.src='us'});
+  {const NM={'05064':'Ức gà nướng, bỏ da','01129':'Trứng gà luộc','01256':'Sữa chua Hy Lạp không đường, không béo','14066':'Bột whey protein','14058':'Bột whey protein isolate','15121':'Cá ngừ ngâm nước (hộp)','08120':'Yến mạch','11508':'Khoai lang nướng'};F.forEach(f=>{if(NM[f.id])f.vn=NM[f.id]})}
+  let nVN=0;
+  if(VN){const base=GV.length;VN.groups.forEach(g=>GV.push(g));
+    const vf=VN.foods.map(([id,vn,en,g,v,rf,dish,su])=>({id,n:en,vn,g:base+g,v,w:[],lc:en.toLowerCase(),vlc:' '+strip(vn).replace(/[(),]/g,' ').replace(/hu tiu/g,'hu tiu hu tieu'),src:'vn',rf,dish:dish===1,su:su||null}));
+    nVN=vf.length;F=vf.concat(F);DISHG=base+VN.groups.length-2;SERVG=base+VN.groups.length-1}
+  $('#count').textContent=(F.length-nVN).toLocaleString('vi-VN')+' USDA + '+nVN+' Việt Nam';
+  $('#chips').innerHTML=`<button class="chip on" data-g="-1">Tất cả</button>`+(nVN?`<button class="chip" data-g="${SERVG}">Món theo khẩu phần</button><button class="chip" data-g="${DISHG}">Món Việt / 100 g</button><button class="chip" data-g="-2">Thực phẩm Việt Nam</button>`:'')+GV.map((g,i)=>[g,i]).filter(([,i])=>![2,23].includes(i)&&i<25).map(([g,i])=>`<button class="chip" data-g="${i}">${g}</button>`).join('');
+  $('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;gsel=+b.dataset.g;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));renderResults()};
+  let h;$('#q').oninput=()=>{clearTimeout(h);h=setTimeout(renderResults,140)};
+  $('#qx').onclick=()=>{$('#q').value='';renderResults();$('#q').focus()};
+  document.addEventListener('click',e=>{
+    const it=e.target.closest('[data-id]');if(it&&!e.target.closest('button,input')){openFood(it.dataset.id);return}
+    const pk=e.target.closest('[data-pick]');if(pk){pick=+pk.dataset.pick;go('search');$('#q').focus();return}
+    const dl=e.target.closest('[data-del]');if(dl){D0().e.splice(+dl.dataset.del,1);saveDays();renderDiary();return}
+    const xd=e.target.closest('[data-xdel]');if(xd){D0().x.splice(+xd.dataset.xdel,1);saveDays();renderDiary();return}
+    const am=e.target.closest('[data-addmeal]');if(am){addMeal=am.dataset.addmeal;go('search');$('#q').focus();return}
+  });
+  document.addEventListener('change',e=>{if(e.target.dataset.ix!=null){const g=parseFloat(e.target.value);if(g>0){D0().e[+e.target.dataset.ix].g=e.target.dataset.su==='1'?g*100:g;saveDays();renderDiary()}}});
+  $('#aAdd').onclick=()=>addEntry(cur.id,grams);
+  $('#dPrev').onclick=()=>shiftDay(-1);$('#dNext').onclick=()=>shiftDay(1);$('#gPrev').onclick=()=>shiftDay(-1);$('#gNext').onclick=()=>shiftDay(1);
+  $('#aCmp').onclick=()=>{const i=slots[0]?(slots[1]?1:1):0;slots[i]=cur.id;if(i===0)slots[1]=slots[1]||null;st.set('slots',slots);go('compare');if(!slots[1]||!slots[0])toast('Chọn thêm thực phẩm thứ hai')};
+  $('#rkN').innerHTML=NV.map((n,i)=>i===11?'':`<option value="${i}">${n}</option>`).join('');$('#rkN').value=rk.n;
+  $('#rkG').innerHTML=`<option value="-1">Mọi nhóm</option><option value="-2">Việt Nam (tất cả)</option>`+GV.map((g,i)=>`<option value="${i}">${g}</option>`).join('');
+  $('#rkN').onchange=e=>{rk.n=+e.target.value;st.set('rkn',rk.n);renderRank()};
+  $('#rkG').onchange=e=>{rk.g=+e.target.value;renderRank()};
+  $('#rkMode').onclick=e=>{const b=e.target.closest('button');if(!b)return;rk.m=b.dataset.m;$('#rkMode').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderRank()};
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+  window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
+  go(location.hash.slice(1)||'search');
+}
+Promise.all([fetch('data.json').then(r=>r.json()),fetch('vn.json').then(r=>r.json()).catch(()=>null)]).then(([j,v])=>{D=j;VN=v;init()}).catch(()=>{$('#count').textContent='Không tải được dữ liệu';$('#results').innerHTML='<li class="empty">Không tải được dữ liệu. Hãy tải lại trang.</li>'});
+}
+</script>
+<script>
+{
+const isNative=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+if(isNative){const A=window.Capacitor.Plugins&&window.Capacitor.Plugins.App;
+  if(A)A.addListener('backButton',()=>{const lb=document.querySelector('.lbx');if(lb){lb.remove();return}
+    const sh=document.getElementById('sheet');if(sh&&sh.classList.contains('on')){document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));return}
+    if(location.hash&&location.hash!=='#search'){location.hash='#search';return}A.exitApp()})}
+else if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+}
+</script>
+<script src="firebase-config.js"></script>
+<script src="sync.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+# Nạp Đốt — Calo món Việt & Gym
+
+*Nạp vào – đốt ra.* Tra dinh dưỡng 9.700 thực phẩm và món Việt, tính calo còn lại trong ngày, sổ tập gym.
+
+App Android và iOS (Capacitor 8), chạy được cả khi không có mạng. Có tài khoản để đồng bộ dữ liệu qua Firebase.
+
+- `www/`: toàn bộ app: giao diện, dữ liệu dinh dưỡng, ảnh bài tập, font
+- `src/sync.js`: đăng nhập, đồng bộ, xoá tài khoản (Firebase)
+- `android/`, `ios/`: dự án gốc cho từng hệ điều hành
+- `.github/workflows/`: GitHub tự đóng gói APK/AAB và đưa bản web lên GitHub Pages
+- `docs/`: trang chính sách quyền riêng tư và trang xoá tài khoản (CH Play bắt buộc)
+- `firestore.rules`: luật bảo mật để mỗi người chỉ đọc được dữ liệu của mình
+
+Mã ứng dụng (package name) là **`vn.napdot.app`**. Sau khi đã đăng lên CH Play thì **không đổi được nữa**. Muốn đổi, sửa trong `capacitor.config.json` và `android/app/build.gradle` (namespace, applicationId) **trước** lần đăng đầu tiên.
+
+---
+
+## Bước 1: Tạo Firebase (khoảng 10 phút, miễn phí)
+
+1. Vào https://console.firebase.google.com → **Add project** → đặt tên `nap-dot` → tắt Google Analytics (không cần).
+2. **Build → Authentication → Get started → Sign-in method → Email/Password → Enable**.
+3. **Build → Firestore Database → Create database** → chọn vị trí `asia-southeast1` (Singapore, gần Việt Nam nhất) → **Production mode**.
+4. Mở tab **Rules** của Firestore, dán toàn bộ nội dung file `firestore.rules`, bấm **Publish**.
+5. **Project settings (bánh răng) → General → Your apps → biểu tượng `</>` (Web)** → đặt tên `nap-dot-web` → **Register app**. Copy đoạn `firebaseConfig`, ví dụ:
+   ```json
+   {"apiKey":"AIza...","authDomain":"nap-dot.firebaseapp.com","projectId":"nap-dot","storageBucket":"nap-dot.firebasestorage.app","messagingSenderId":"123","appId":"1:123:web:abc"}
+   ```
+   Đổi sang đúng định dạng JSON như trên: tên khoá và giá trị đều đặt trong ngoặc kép.
+6. **Authentication → Settings → Authorized domains → Add domain**: thêm `TÊN-GITHUB.github.io` cho bản web. App Android/iOS không cần bước này.
+
+## Bước 2: Đưa mã lên GitHub
+
+1. Tạo tài khoản https://github.com (miễn phí) → **New repository** → tên `nap-dot` → **Public** → Create. (Tài khoản GitHub miễn phí chỉ bật được GitHub Pages — bản web cho iPhone — với kho Public. Kho không chứa mật khẩu hay khoá: khoá ký và cấu hình Firebase nằm trong *Secrets*, không ai xem được.)
+2. Tải toàn bộ thư mục này lên kho (kéo thả trong trang web GitHub, hoặc dùng `git push`).
+3. **Settings → Secrets and variables → Actions → New repository secret**, thêm:
+   - `FIREBASE_CONFIG`: đoạn JSON ở Bước 1.5.
+
+## Bước 3: Tạo khoá ký (làm 1 lần)
+
+1. Vào tab **Actions** → chọn **"Tạo khoá ký Android (chạy 1 lần)"** → **Run workflow**.
+2. Chạy xong, mở lần chạy đó, tải mục **KHOA-KY-BI-MAT-tai-ve-roi-xoa** về máy. Mục này tự xoá sau 1 ngày.
+3. Thêm 4 Secrets, giá trị lấy từ 4 file `.txt` trong gói vừa tải:
+   `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`.
+4. **Cất file `upload.jks` và mật khẩu ở nơi an toàn** (Google Drive cá nhân, trình quản lý mật khẩu). Khi đăng lên CH Play, hãy dùng **Play App Signing**: nếu mất khoá này, vẫn xin Google cấp lại được.
+
+## Bước 4: Đóng gói
+
+Mỗi lần đẩy mã lên nhánh `main` (hoặc vào **Actions → "Android — build APK & AAB" → Run workflow**), GitHub tạo ra:
+- **NapDot-APK-cai-thu**: file `app-debug.apk`, gửi qua Zalo/Drive để cài thử trên Android (bật "Cài từ nguồn không xác định").
+- **NapDot-CHPlay-AAB-va-APK**: file `app-release.aab` dùng để tải lên CH Play.
+
+Bản web lên tại `https://TÊN-GITHUB.github.io/nap-dot/`. Để bật: **Settings → Pages → Source: GitHub Actions**. Người dùng iPhone mở link bằng Safari → Chia sẻ → **Thêm vào Màn hình chính** để dùng như một app.
+
+**Trước khi đăng**: mở `docs/privacy.html` và `docs/delete-account.html`, điền các chỗ `[ĐIỀN …]` (tên nhà phát triển, email liên hệ, ngày đăng).
+
+## Bước 5: CH Play (tài khoản cá nhân)
+
+1. **Create app** → tên `Nạp Đốt — Calo món Việt & Gym` → App, Free.
+2. **App content** (phải làm đủ):
+   - Privacy policy: `https://TÊN-GITHUB.github.io/nap-dot/privacy.html`
+   - App access: app dùng được không cần đăng nhập. Chọn "All functionality available without special access".
+   - Ads: No.
+   - Content rating: làm bảng hỏi (app không có nội dung nhạy cảm).
+   - Target audience: **18+**.
+   - **Data safety**:
+     - Có thu thập: *Personal info → Email address*; *Health and fitness → Health info, Fitness info*; *Photos and videos → Photos*.
+     - Mục đích: *App functionality, Account management*.
+     - Không chia sẻ cho bên thứ ba. Có mã hoá khi truyền. Việc thu thập là tuỳ chọn (không đăng nhập vẫn dùng được).
+     - Người dùng có thể yêu cầu xoá. Delete URL: `https://TÊN-GITHUB.github.io/nap-dot/delete-account.html`.
+   - **Health apps declaration**: chọn nhóm *Nutrition and weight management* và *Activity and fitness*; xác nhận app có lời nhắc không thay thế tư vấn y tế (app đã có).
+3. **Testing → Closed testing**: tạo track → tải `app-release.aab` lên → thêm **ít nhất 15–20 email tester** (Google yêu cầu tối thiểu 12 người tham gia liên tục 14 ngày). Gửi link tham gia cho họ và nhắc họ mở app vài lần mỗi tuần.
+4. Sau 14 ngày: **Apply for production access** → trả lời bảng hỏi → chờ duyệt (thường vài ngày).
+5. **Production → Create release** → tải AAB mới nhất → Review → Rollout.
+
+Mỗi lần cập nhật: đẩy mã lên GitHub, tải `app-release.aab` mới (số phiên bản tự tăng theo lần build) lên Production.
+
+## iPhone (App Store)
+
+- Cần **Apple Developer Program (99 USD/năm)** và một máy Mac có Xcode, hoặc dịch vụ build trên mạng (Codemagic, Ionic Appflow…).
+- Kiểm tra dự án iOS: **Actions → "iOS — kiểm tra build (không ký)"**.
+- Trên Mac: `npm ci && npm run build && npx cap sync ios && npx cap open ios` → chọn Team ở **Signing & Capabilities** → **Product → Archive** → Distribute lên App Store Connect.
+- Trong lúc chưa có tài khoản Apple, người dùng iPhone dùng bản web (Bước 4).
+
+## Phát triển trên máy tính
+
+```bash
+npm ci
+cp firebase.config.example.json firebase.config.json   # dán cấu hình Firebase
+npm run build && npx cap sync
+npx cap open android      # cần Android Studio
+```
+
+## Lưu ý bản quyền dữ liệu trước khi phát hành
+- USDA SR28 và ảnh Free Exercise DB: phạm vi công cộng, dùng tự do.
+- Bảng thành phần thực phẩm Việt Nam là ấn phẩm của Viện Dinh dưỡng Quốc gia. Khi phát hành thương mại, nên xin phép Viện.
+- Bảng món ăn theo khẩu phần (308 món) là bản số hoá cộng đồng, chưa rõ nguồn gốc bản quyền. Nên xác minh nguồn hoặc gỡ ra trước khi phát hành.

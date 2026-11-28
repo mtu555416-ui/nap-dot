@@ -1,0 +1,12 @@
+{
+  "appId": "vn.napdot.app",
+  "appName": "Nạp Đốt",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#1d6b45"
+  },
+  "ios": {
+    "backgroundColor": "#1d6b45",
+    "contentInset": "never"
+  }
+}
