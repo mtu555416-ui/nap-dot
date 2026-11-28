@@ -94,3 +94,13 @@ npx cap open android      # cần Android Studio
 - USDA SR28 và ảnh Free Exercise DB: phạm vi công cộng, dùng tự do.
 - Bảng thành phần thực phẩm Việt Nam là ấn phẩm của Viện Dinh dưỡng Quốc gia. Khi phát hành thương mại, nên xin phép Viện.
 - Bảng món ăn theo khẩu phần (308 món) là bản số hoá cộng đồng, chưa rõ nguồn gốc bản quyền. Nên xác minh nguồn hoặc gỡ ra trước khi phát hành.
+
+## Sao lưu Google Drive (tuỳ chọn)
+
+App dùng quyền `drive.file` (chỉ thấy file do chính app tạo). Google chỉ cho app Android đăng nhập khi app đã được đăng ký với **chữ ký cố định**, nên cần làm sau khi đã có secret `NAPDOT_KEY_PASS`.
+
+1. https://console.cloud.google.com → chọn dự án (dùng chung dự án Firebase nếu có) hoặc tạo mới.
+2. **APIs & Services → Library → Google Drive API → Enable**.
+3. **Google Auth Platform → Branding**: tên `Nạp Đốt`, email hỗ trợ. **Audience**: External; thêm Gmail của bạn (và người dùng thử) vào *Test users*.
+4. **Clients → Create client → Android**: Package name `vn.napdot.app`, SHA-1 lấy trong ghi chú của bản phát hành mới nhất trên trang Releases.
+5. Không cần đưa mã client vào app. Mở app → Hôm nay → Sao lưu dữ liệu → **Kết nối Google Drive**.
