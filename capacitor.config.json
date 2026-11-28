@@ -8,5 +8,11 @@
   "ios": {
     "backgroundColor": "#1d6b45",
     "contentInset": "never"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_napdot",
+      "iconColor": "#1d6b45"
+    }
   }
 }
