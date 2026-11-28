@@ -14,6 +14,7 @@ jobs:
           echo "== Auth signUp probe"; curl -s -X POST -H 'content-type: application/json' -d '{"returnSecureToken":true}' "https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=$K" | head -c 400; echo
           echo "== AI Logic"; curl -s -X POST -H 'content-type: application/json' -d '{"contents":[{"role":"user","parts":[{"text":"Trả lời đúng một chữ: OK"}]}]}' "https://firebasevertexai.googleapis.com/v1beta/projects/$P/models/gemini-flash-latest:generateContent?key=$K" | head -c 700; echo
           echo "== Firestore"; curl -s "https://firestore.googleapis.com/v1/projects/$P/databases/(default)/documents/x/y?key=$K" | head -c 400; echo
+          echo "== Drive API"; curl -s "https://www.googleapis.com/drive/v3/about?fields=user&key=$K" | head -c 500; echo
       - name: Bản web iPhone (GitHub Pages)
         run: |
           U=https://mtu555416-ui.github.io/nap-dot
