@@ -10,6 +10,10 @@ on:
         description: "Giới hạn số khái niệm (0 = tất cả)"
         required: false
         default: "0"
+      review:
+        description: "override = chỉ tạo bảng soát cho ảnh đã chỉnh"
+        required: false
+        default: "override"
 permissions:
   contents: write
 concurrency: { group: food-photos, cancel-in-progress: false }
@@ -26,6 +30,7 @@ jobs:
         env:
           ONLY: ${{ github.event.inputs.only }}
           LIMIT: ${{ github.event.inputs.limit }}
+          REVIEW: ${{ github.event.inputs.review }}
         run: python scripts/fetch_images.py
       - name: Commit
         run: |

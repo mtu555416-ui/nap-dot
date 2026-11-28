@@ -93,7 +93,7 @@ def pick_vn(name, kind):
     N = words(name); log = []
     def wiki_ok(title):
         T = words(re.sub(r'\(.*?\)', '', title))
-        return T and set(T) <= set(N) and (N[:len(T)] == T or len(T) >= 2)
+        return T and set(T) <= set(N) and (T == N or len(T) >= 2)
     def commons_ok(title):
         F = set(words(title.replace('File:', '').rsplit('.', 1)[0]))
         need = max(1, min(len(N), 2 if len(N) <= 3 else 3))
@@ -152,6 +152,13 @@ def pick_en(key):
             if a: a['how'] = 'commons-search'; return a
     return None
 
+def pick_query(q):
+    for ft, ii in commons_search(q, 15):
+        if ii and BAD.search(ft) is None:
+            a = accept_file(ft, ii)
+            if a: a['how'] = 'override-q:' + q; return a
+    return None
+def is_brand(w): return bool(re.match(r"^[A-Z][A-Z&'.-]{2,}$", w))
 def concepts():
     d = json.load(open(os.path.join(ROOT, 'www', 'data.json'))); v = json.load(open(os.path.join(ROOT, 'www', 'vn.json')))
     C = {}
@@ -159,14 +166,17 @@ def concepts():
         for f in v['foods']:
             n = re.sub(r'\(.*?\)', '', f[1]); n = re.sub(r'\b[Ll]oại [IV]+\b', '', n); n = re.sub(r'\s+', ' ', n).strip(' ,')
             kind = 'serv' if f[6] == 2 else 'dish' if f[6] == 1 else 'ing'
-            C.setdefault('vn:' + n, {'lang': 'vi', 'name': n, 'kind': kind, 'ids': []})['ids'].append(f[0])
+            k = 'vn:' + n
+            if k in C and C[k]['kind'] != kind and kind == 'serv': k += ' #phần'
+            C.setdefault(k, {'lang': 'vi', 'name': n, 'kind': kind, 'ids': [], 'en': f[2] or ''})['ids'].append(f[0])
     if ONLY in ('', 'us'):
         GENERIC = {'Fish', 'Nuts', 'Seeds', 'Spices', 'Beverages', 'Cereals', 'Oil', 'Sauce', 'Soup', 'Snacks', 'Candies', 'Cheese', 'Game meat', 'Alcoholic beverage', 'Crustaceans', 'Mollusks', 'Cereals ready-to-eat', 'Salad dressing', 'Cookies', 'Crackers', 'Bread', 'Cake', 'Puddings', 'Pie', 'Frozen novelties', 'Ice creams', 'Yogurt', 'Milk', 'Cream', 'Pasta', 'Rice', 'Noodles', 'Fruit juice'}
         for f in d['foods']:
             segs = [s.strip() for s in f[1].split(',')]; h = segs[0]
-            if f[2] in (2, 20, 23, 24) or h in ('Infant formula', 'Babyfood') or (re.search(r'[A-Z]{3,}', h) and h.upper() == h) or "'S" in h: continue
+            if f[2] in (2, 20, 23, 24) or h in ('Infant formula', 'Babyfood') or is_brand(h.split()[0]) or "'S" in h: continue
             k = h + (', ' + segs[1] if h in GENERIC and len(segs) > 1 else '')
-            C.setdefault('us:' + k, {'lang': 'en', 'name': k, 'kind': 'ing', 'ids': []})['ids'].append(f[0])
+            brand = h in GENERIC and len(segs) > 1 and any(is_brand(w) for w in segs[1].split())
+            C.setdefault('us:' + k, {'lang': 'en', 'name': k, 'kind': 'ing', 'ids': [], 'brand': brand})['ids'].append(f[0])
     return C
 
 def save_img(a):
@@ -189,10 +199,23 @@ def main():
         n += 1
         o = OVR.get(ck, '__none__')
         prev = PREV.get(ck)
+        if o == '__none__' and c.get('brand'):
+            o = {'q': 'breakfast cereal bowl milk'} if c['name'].startswith('Cereals ready-to-eat') else {'q': 'oatmeal porridge bowl'} if c['name'].startswith('Cereals,') else None
         if o == '__none__' and prev and prev.get('file') and not prev.get('override') and os.path.exists(os.path.join(OUT, prev['key'] + '.jpg')):
             rep[ck] = {**prev, 'ids': c['ids']}; continue
+        if o == '__none__' and prev and prev.get('how') == 'not-found' and not os.environ.get('RETRY'):
+            rep[ck] = {**prev, 'ids': c['ids']}; continue
         if o is None: rep[ck] = {'name': c['name'], 'ids': c['ids'], 'file': None, 'how': 'blocked'}; continue
-        if o != '__none__':
+        if isinstance(o, dict):
+            if 'q' in o: a = pick_query(o['q'])
+            elif 'wiki' in o:
+                lang, t = o['wiki'].split(':', 1); tt, f = wiki_exact(lang, t); a = None
+                if f:
+                    ft, ii = fileinfo(f); a = accept_file(ft or f, ii)
+                    if a: a['how'] = 'override-wiki:' + t
+            elif o.get('en') and c.get('en'): a = pick_en(c['en']); a and a.update(how='override-en:' + a['how'])
+            else: a = None
+        elif o != '__none__':
             ft, ii = fileinfo(o); a = accept_file(ft or o, ii) if ii else None
             if a: a['how'] = 'override'
         else:
@@ -222,7 +245,7 @@ def main():
         if f.startswith('sheet-'): os.remove(os.path.join(REV, f))
     try: font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 13)
     except Exception: font = ImageFont.load_default()
-    rows = [(ck, r) for ck, r in sorted(rep.items()) if r.get('file')]
+    rows = [(ck, r) for ck, r in sorted(rep.items()) if r.get('file') and (os.environ.get('REVIEW') != 'override' or r.get('override'))]
     per = 48
     for si in range(0, len(rows), per):
         sh = Image.new('RGB', (8 * 200, 6 * 190), 'white'); d = ImageDraw.Draw(sh)
