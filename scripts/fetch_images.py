@@ -43,7 +43,7 @@ def api(host, **p):
 
 def strip(s): return ''.join(c for c in unicodedata.normalize('NFD', s) if unicodedata.category(c) != 'Mn').replace('đ', 'd').replace('Đ', 'D').lower()
 def words(s): return [w for w in re.findall(r'[\w]+', strip(s)) if len(w) > 0]
-BAD = re.compile(r'logo|map|diagram|icon|flag|chart|coat.of.arms|structure|molecule|formula|skeletal|label|nutrition|packag|stamp|poster|menu|sign|drawing|illustration|herbarium|botanical|plate_\d|\.svg|\.gif|distribution|range|banknote|coin|cartoon|clipart', re.I)
+BAD = re.compile(r'logo|map|diagram|icon|flag|chart|coat.of.arms|structure|molecule|formula|skeletal|label|nutrition|packag|stamp|poster|menu|sign|drawing|illustration|herbarium|botanical|plate_\d|\.svg|\.gif|distribution|range|banknote|coin|cartoon|clipart|k.hler|medizinal|botanical|flora|plantae|tafel|tab\\.', re.I)
 OKLIC = re.compile(r'^(cc0|public domain|pd|cc[- ]by(-sa)?( \d\.\d)?( [a-z]+)?)', re.I)
 
 def lic_ok(meta):
@@ -141,7 +141,8 @@ def pick_en(key):
             if a: a['how'] = f'enwiki:{tt}'; return a
     for t, f in wiki_search('en', q + ' food'):
         T = [sing(w) for w in words(re.sub(r'\(.*?\)', '', t))]
-        if T and set(T) <= set(Q) | {'food', 'as', 'and'} and set(Q) & set(T):
+        H = sing(key.split(', ')[0].lower().split()[-1]) if ', ' in key and key.split(', ')[0] not in HEADFIRST else None
+        if T and set(T) <= set(Q) | {'food', 'as', 'and'} and set(Q) & set(T) and (not H or H in T):
             ft, ii = fileinfo(f); a = accept_file(ft or f, ii)
             if a: a['how'] = f'enwiki-search:{t}'; return a
     for ft, ii in commons_search(q + ' food'):
