@@ -17,3 +17,5 @@ www/sync.js
 www/firebase-config.js
 .DS_Store
 scripts/__pycache__/
+*.p12
+www/app-version.json

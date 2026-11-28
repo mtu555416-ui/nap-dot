@@ -18,10 +18,11 @@ android {
     }
     signingConfigs {
         release {
-            // Khoá ký lấy từ biến môi trường (GitHub Secrets) — không bao giờ đưa file khoá vào kho mã
+            // Khoá ký: file khoá trong kho mã đã mã hoá AES-256, chỉ giải được bằng mật khẩu trong GitHub Secrets
             def ks = System.getenv("ANDROID_KEYSTORE_PATH")
             if (ks) {
                 storeFile file(ks)
+                if (ks.endsWith('.p12')) storeType 'pkcs12'
                 storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
                 keyAlias System.getenv("ANDROID_KEY_ALIAS")
                 keyPassword System.getenv("ANDROID_KEY_PASSWORD")

@@ -24,21 +24,38 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npx cap sync android
-      - name: Khoá ký (nếu đã thêm Secrets)
+      - name: Ghi số phiên bản cho app (để app tự báo khi có bản mới)
+        run: |
+          echo "{\"v\":${{ github.run_number }}}" > www/app-version.json
+          npx cap copy android
+      - name: Khoá ký cố định (để cài đè, không phải gỡ app)
         env:
           KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          NAPDOT_KEY_PASS: ${{ secrets.NAPDOT_KEY_PASS }}
         run: |
-          if [ -n "$KS_B64" ]; then
+          if [ -n "$NAPDOT_KEY_PASS" ] && [ -f android/keys/napdot-upload.p12.enc ]; then
+            printf '%s' "$NAPDOT_KEY_PASS" > "$RUNNER_TEMP/kp"
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in android/keys/napdot-upload.p12.enc -out "$RUNNER_TEMP/upload.p12" -pass file:"$RUNNER_TEMP/kp"
+            rm "$RUNNER_TEMP/kp"
+            echo "::add-mask::$NAPDOT_KEY_PASS"
+            {
+              echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/upload.p12"
+              echo "ANDROID_KEYSTORE_PASSWORD=$NAPDOT_KEY_PASS"
+              echo "ANDROID_KEY_PASSWORD=$NAPDOT_KEY_PASS"
+              echo "ANDROID_KEY_ALIAS=napdot-upload"
+            } >> "$GITHUB_ENV"
+          elif [ -n "$KS_B64" ]; then
             echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
             echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
+          else
+            echo "::warning::Chưa có secret NAPDOT_KEY_PASS — APK vẫn ký bằng khoá tạm, cài đè sẽ không được."
           fi
       - name: Build
         working-directory: android
-        env:
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
+          if [ -z "$ANDROID_KEY_ALIAS" ]; then
+            export ANDROID_KEYSTORE_PASSWORD="${{ secrets.ANDROID_KEYSTORE_PASSWORD }}" ANDROID_KEY_ALIAS="${{ secrets.ANDROID_KEY_ALIAS }}" ANDROID_KEY_PASSWORD="${{ secrets.ANDROID_KEY_PASSWORD }}"
+          fi
           chmod +x gradlew
           ./gradlew --no-daemon assembleDebug
           if [ -n "$ANDROID_KEYSTORE_PATH" ]; then ./gradlew --no-daemon bundleRelease assembleRelease; fi
@@ -59,4 +76,4 @@ jobs:
         run: |
           if [ -n "$ANDROID_KEYSTORE_PATH" ]; then cp android/app/build/outputs/apk/release/app-release.apk NapDot.apk; else cp android/app/build/outputs/apk/debug/app-debug.apk NapDot.apk; fi
           TAG="v1.0.${{ github.run_number }}"
-          gh release create "$TAG" NapDot.apk --title "Nạp Đốt $TAG" --notes "Bản cài thử cho Android. Tải NapDot.apk về điện thoại rồi mở để cài." --latest
+          gh release create "$TAG" NapDot.apk --title "Nạp Đốt $TAG" --notes "Bản cài cho Android. Tải NapDot.apk về điện thoại rồi mở để cài (cài đè lên bản cũ được khi đã có khoá ký cố định)." --latest

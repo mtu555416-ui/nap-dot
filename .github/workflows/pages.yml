@@ -24,6 +24,7 @@ jobs:
           cp docs/*.html www/
           sed -i "s#https://REPLACE_PAGES_URL#$PAGES_URL#g" www/*.html
       - uses: actions/configure-pages@v5
+        with: { enablement: true }
       - uses: actions/upload-pages-artifact@v3
         with: { path: www }
       - id: d

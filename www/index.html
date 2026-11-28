@@ -184,6 +184,7 @@ h3{font-size:20px;font-weight:800;margin:8px 0 6px}
 .lbin figure{margin:0 0 8px}.lbin img{width:100%;border-radius:8px;display:block}.lbin figcaption{font-size:13px;color:var(--mut)}.lbc{position:absolute;right:10px;top:10px}
 .fph{width:calc(100% + 24px);margin:-10px -12px 10px;aspect-ratio:16/10;object-fit:cover;display:block}
 .fimg{object-fit:cover;border-radius:10px;background:#eee}
+.updbar{position:fixed;left:10px;right:10px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:35;display:flex;align-items:center;gap:8px;background:var(--ink,#1b1b1b);color:#fff;border-radius:14px;padding:10px 10px 10px 14px;box-shadow:0 6px 24px rgba(0,0,0,.25);font-size:14px;line-height:1.3}.updbar span{flex:1;min-width:0}.updbar .btn{white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;height:38px}.updbar .x{background:none;border:0;color:#fff;font-size:22px;padding:0 4px;cursor:pointer}
 .credit{font-size:11px;line-height:1.35;color:var(--mut,#777);margin:-6px 0 8px;overflow-wrap:anywhere}.credit a{color:inherit}.crl{font-size:12px;padding-left:22px;line-height:1.45}.crl li{margin:3px 0;overflow-wrap:anywhere}
 .phrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 8px}.phrow .btn{display:inline-flex;align-items:center}
 .exhead.nofig{display:block!important}
@@ -1085,6 +1086,19 @@ if(isNative){const A=window.Capacitor.Plugins&&window.Capacitor.Plugins.App;
     const sh=document.getElementById('sheet');if(sh&&sh.classList.contains('on')){document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));return}
     if(location.hash&&location.hash!=='#search'){location.hash='#search';return}A.exitApp()})}
 else if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+/* Báo bản mới ngay trong app Android: so số phiên bản với bản mới nhất trên GitHub Releases */
+if(isNative&&window.Capacitor.getPlatform&&window.Capacitor.getPlatform()==='android'){(async()=>{try{
+  const me=(await (await fetch('app-version.json',{cache:'no-store'})).json()).v;if(!me)return;
+  let last=null;try{last=JSON.parse(localStorage.getItem('nd-upd')||'null')}catch(e){}
+  let latest;if(last&&Date.now()-last.t<6*36e5)latest=last.v;else{
+    const r=await fetch('https://api.github.com/repos/mtu555416-ui/nap-dot/releases/latest',{headers:{Accept:'application/vnd.github+json'}});if(!r.ok)return;
+    const m=/v1\.0\.(\d+)/.exec((await r.json()).tag_name||'');if(!m)return;latest=+m[1];try{localStorage.setItem('nd-upd',JSON.stringify({t:Date.now(),v:latest}))}catch(e){}}
+  if(!(latest>me))return;let skip=0;try{skip=+localStorage.getItem('nd-upd-skip')||0}catch(e){}if(skip>=latest)return;
+  const bar=document.createElement('div');bar.className='updbar';bar.setAttribute('role','status');
+  bar.innerHTML=`<span><b>Có bản mới 1.0.${latest}</b> · bạn đang dùng 1.0.${me}</span><a class="btn sm" href="https://github.com/mtu555416-ui/nap-dot/releases/latest/download/NapDot.apk">Cập nhật</a><button class="x" aria-label="Để sau">×</button>`;
+  bar.querySelector('a').onclick=()=>toast('Đang tải bản mới — mở file NapDot.apk để cài đè, dữ liệu giữ nguyên');
+  bar.querySelector('.x').onclick=()=>{try{localStorage.setItem('nd-upd-skip',latest)}catch(e){}bar.remove()};
+  document.body.appendChild(bar)}catch(e){}})()}
 }
 </script>
 <script src="firebase-config.js"></script>
