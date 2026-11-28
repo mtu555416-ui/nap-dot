@@ -43,7 +43,7 @@ def api(host, **p):
 
 def strip(s): return ''.join(c for c in unicodedata.normalize('NFD', s) if unicodedata.category(c) != 'Mn').replace('đ', 'd').replace('Đ', 'D').lower()
 def words(s): return [w for w in re.findall(r'[\w]+', strip(s)) if len(w) > 0]
-BAD = re.compile(r'logo|map|diagram|icon|flag|chart|coat.of.arms|structure|molecule|formula|skeletal|label|nutrition|packag|stamp|poster|menu|sign|drawing|illustration|herbarium|botanical|plate_\d|\.svg|\.gif|distribution|range|banknote|coin|cartoon|clipart|k.hler|medizinal|botanical|flora|plantae|tafel|tab\\.', re.I)
+BAD = re.compile(r'logo|\bmap\b|_map\b|diagram|\bicons?\b|\bflag\b|\bchart\b|coat.of.arms|molecule|structural.formula|skeletal|nutrition.facts|\bstamp\b|poster|drawing|illustration|herbarium|botanical|\.svg$|\.gif$|distribution.map|banknote|cartoon|clipart|k.hler|medizinal|\bflora\b|plantae|\btafel\b', re.I)
 OKLIC = re.compile(r'^(cc0|public domain|pd|cc[- ]by(-sa)?( \d\.\d)?( [a-z]+)?)', re.I)
 
 def lic_ok(meta):
