@@ -8,6 +8,8 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(StepsPlugin.class);
+        registerPlugin(TrackPlugin.class);
+        registerPlugin(GDrivePlugin.class);
         super.onCreate(savedInstanceState);
         applyTextZoom();
     }
