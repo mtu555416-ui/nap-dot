@@ -35,7 +35,7 @@ button{cursor:pointer}
 .wrap{max-width:760px;margin:0 auto}
 .brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .brand h1{font-size:24px;line-height:1.1;font-weight:800;margin:0}
-.brand{position:relative}.acct{position:absolute;right:0;top:-4px;width:44px;height:44px;border-radius:22px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;display:flex;align-items:center;justify-content:center}#acctDot{position:absolute;right:6px;top:6px;width:10px;height:10px;border-radius:5px;background:transparent}#acctDot.on{background:#4cc488}#acctDot.err{background:#f2b632}
+.brand{position:relative;padding-right:56px}.acct{position:absolute;right:0;top:-4px;width:44px;height:44px;border-radius:22px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;display:flex;align-items:center;justify-content:center}#acctDot{position:absolute;right:6px;top:6px;width:10px;height:10px;border-radius:5px;background:transparent}#acctDot.on{background:#4cc488}#acctDot.err{background:#f2b632}
 .brand h1{padding-right:52px}
 .brand h1 .tag{font-size:13px;font-weight:600;opacity:.8;margin-left:6px;letter-spacing:0}
 .brand small{font-size:13px;opacity:.85}
@@ -185,7 +185,7 @@ h3{font-size:20px;font-weight:800;margin:8px 0 6px}
 .fph{width:calc(100% + 24px);margin:-10px -12px 10px;aspect-ratio:16/10;object-fit:cover;display:block}
 .fimg{object-fit:cover;border-radius:10px;background:#eee}
 .stchk{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:13.5px;line-height:1.4;color:var(--mut)}.stchk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--g)}.stchk b{display:block;color:var(--ink);font-size:15px}
-.calw{max-width:460px}.calh{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 48px 10px}.calh b{min-width:150px;text-align:center;font-size:17px}
+.calw{max-width:460px}.calh{display:flex;align-items:center;justify-content:center;gap:10px;margin:44px 0 10px}.calh b{min-width:120px;text-align:center;font-size:17px}
 .calg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.calg .wd{font-size:12px;color:var(--mut);text-align:center;padding:2px 0}
 .cd{min-height:58px;border:1px solid var(--line);border-radius:10px;background:var(--panel,#fff);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:4px 1px;font:inherit;color:var(--ink);cursor:pointer;min-width:0;overflow:hidden}
 .cd b{font-size:14px;line-height:1.2}.cd i,.cd s{font-style:normal;text-decoration:none;font-size:10.5px;line-height:1.25;white-space:nowrap;color:var(--mut)}.cd i{color:var(--ink);font-weight:600}.cd s{color:light-dark(#3b6fb6,#8db4ec)}
@@ -202,11 +202,12 @@ h3{font-size:20px;font-weight:800;margin:8px 0 6px}
 .sntot{display:flex;justify-content:space-between;align-items:baseline;border-top:4px solid var(--rule);padding:8px 0;margin-top:6px;font-weight:800}.sntot strong{font-size:22px}
 .coach .cm{margin:6px 0;padding:8px 10px;border-radius:10px;font-size:14px;line-height:1.45;border-left:4px solid var(--line)}.coach .cm.ok{border-color:var(--p);background:light-dark(#eef7f1,#1b2d22)}.coach .cm.w{border-color:var(--f);background:light-dark(#fdf0eb,#33221c)}.coach .cm.i{border-color:var(--c);background:light-dark(#fbf6e8,#2e2a1c)}
 .corow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.corow .btn{flex:1 1 auto}
-.snaprow{display:flex;gap:8px;margin:0 0 8px}.snaprow .btn:first-child{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.snaprow{display:flex;gap:8px;margin:0 0 8px}.snaprow .btn:first-child{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px}.snaprow .btn,.exbtn,#aAdd{white-space:normal;height:auto;min-height:48px;line-height:1.25;padding-top:6px;padding-bottom:6px}
+@media (max-width:360px){.snaprow .btn svg{display:none}.mealpick button{min-width:0;padding:0 4px;font-size:13px}.mealpick{flex-wrap:nowrap}}
 .sur{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.45;color:var(--mut)}.sur b{display:block;color:var(--ink);font-size:15px}.sur i{font-style:normal;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;background:var(--line);color:var(--ink);font-weight:800}.sur.ok i{background:var(--p);color:#fff}
 .trk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.trk div{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}.trk strong{display:block;font-size:30px;line-height:1.1}.trk span{font-size:13px;color:var(--mut)}
 .trrow{display:flex;align-items:center;gap:8px;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}.trrow span:first-child{flex:1}.trrow .x{background:none;border:0;font-size:20px;color:var(--mut);cursor:pointer}
-.bkl{font-size:14px;line-height:1.45;margin:8px 0 4px}.bkl b:first-child{display:block}
+.warnc{display:block;color:var(--f)}html{overflow-x:clip}.pills .pill{white-space:normal;text-align:left;height:auto;min-height:36px;line-height:1.3}.plan .btn{white-space:normal;height:auto;min-height:40px;line-height:1.25;padding-top:6px;padding-bottom:6px}.bkl{font-size:14px;line-height:1.45;margin:8px 0 4px}.bkl b:first-child{display:block}
 .exw{max-width:640px;height:92vh;display:flex;flex-direction:column;padding-bottom:10px}.exh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-right:44px}.exh b{font-size:17px}.nado{display:inline-flex}.exh .hint{margin:0;flex:1;min-width:140px;font-size:12.5px}
 .exlog{flex:1;overflow:auto;padding:8px 0;display:flex;flex-direction:column;gap:8px;min-height:120px}
 .cu{align-self:flex-end;max-width:85%;background:var(--g);color:#fff;border-radius:14px 14px 4px 14px;padding:8px 12px;font-size:15px;line-height:1.45;white-space:pre-wrap}
@@ -214,7 +215,7 @@ h3{font-size:20px;font-weight:800;margin:8px 0 6px}
 .plan{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0;background:var(--bg)}.plan .pi{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px}.plan .pi small{color:var(--mut)}.plan .pi.tot{font-weight:800;border-bottom:0}.plan .btn{width:100%;margin-top:6px}
 #exQ{margin:4px 0;max-height:84px;overflow:auto}.exin{display:flex;gap:6px;align-items:flex-end}.exin textarea{flex:1;height:auto;min-height:44px;max-height:120px;padding:10px;resize:none}
 .exprev{display:flex;align-items:center;gap:8px;margin-top:6px}.exprev img{width:52px;height:52px;object-fit:cover;border-radius:8px}.exbtn{width:100%;margin:0 0 10px}
-.updbar{position:fixed;left:10px;right:10px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:35;display:flex;align-items:center;gap:8px;background:var(--ink,#1b1b1b);color:#fff;border-radius:14px;padding:10px 10px 10px 14px;box-shadow:0 6px 24px rgba(0,0,0,.25);font-size:14px;line-height:1.3}.updbar span{flex:1;min-width:0}.updbar .btn{white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;height:38px}.updbar .x{background:none;border:0;color:#fff;font-size:22px;padding:0 4px;cursor:pointer}
+.updbar{position:fixed;left:10px;right:10px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:35;display:flex;align-items:center;gap:8px;background:#1b1f1c;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 10px 10px 14px;box-shadow:0 6px 24px rgba(0,0,0,.25);font-size:14px;line-height:1.3}.updbar span{flex:1;min-width:0}.updbar .btn{white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;height:38px}.updbar .x{background:none;border:0;color:#fff;font-size:22px;padding:0 4px;cursor:pointer}
 .credit{font-size:11px;line-height:1.35;color:var(--mut,#777);margin:-6px 0 8px;overflow-wrap:anywhere}.credit a{color:inherit}.crl{font-size:12px;padding-left:22px;line-height:1.45}.crl li{margin:3px 0;overflow-wrap:anywhere}
 .phrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 8px}.phrow .btn{display:inline-flex;align-items:center}
 .exhead.nofig{display:block!important}
@@ -419,7 +420,7 @@ function homeHTML(){
   const rec=(st.get('recent',[])||[]).map(id=>F.find(f=>f.id===id)).filter(Boolean).slice(0,8);
   const rq=(st.get('rq',[])||[]).slice(0,6);
   const row=f=>`<li class="item" data-id="${esc(f.id)}"><span class="thumb">${foodSvg(f,46)}</span><b>${esc(title(f))}</b><span class="kc">${fmt(f.v[0]*defG(f)/100)}<small>kcal · ${esc(f.su?'1 phần':fmt(defG(f))+' g')}</small></span><button class="qa" data-qa="${esc(f.id)}" aria-label="Thêm nhanh ${esc(title(f))}">+</button><span class="en">${f.su?esc(f.su)+' · ':''}${esc(GV[f.g])}</span></li>`;
-  card+=`<li><div class="snaprow"><button class="btn" data-snap="1"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg> Chụp món ăn để tính calo</button><button class="btn alt" data-snap="0" aria-label="Chọn ảnh có sẵn">Chọn ảnh</button></div>${prof?'<button class="btn alt exbtn" data-expert="1">Hỏi Nado — AI dinh dưỡng & thể hình</button>':''}</li>`;
+  card+=`<li><div class="snaprow"><button class="btn" data-snap="1"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg> Chụp món ăn để tính calo</button><button class="btn alt" data-snap="0" aria-label="Chọn ảnh có sẵn">Chọn ảnh</button></div>${prof?'<button class="btn alt exbtn" data-expert="1">Hỏi Nado · AI dinh dưỡng & gym</button>':''}</li>`;
   return card+(rec.length?`<li class="hsec">Món hay ăn<span class="hint" style="margin:0;font-weight:400">bấm + để thêm nhanh</span></li>${rec.map(row).join('')}`:'')
    +(rq.length?`<li class="hsec">Tìm gần đây<button data-clrq="1">Xoá</button></li><li><div class="pills">${rq.map(q=>`<button class="pill" data-pq="${esc(q)}">${esc(q)}</button>`).join('')}</div></li>`:'')
    +`<li class="hsec">Món Việt phổ biến</li><li><div class="pills">${POPQ.map(q=>`<button class="pill" data-pq="${esc(q)}">${esc(q)}</button>`).join('')}</div></li>
@@ -438,7 +439,7 @@ function yCount(m){const y=new Date(day+'T00:00');y.setDate(y.getDate()-1);const
 function renderResults(){
   const q=$('#q').value;const r=search(q,gsel);
   $('#pickbar').innerHTML=addMeal&&pick==null?`<div class="pickbar"><span>Chọn món cho ${mname(addMeal).toLowerCase()} — mở món rồi bấm “+ Nhật ký”</span><button id="pc">Huỷ</button></div>`:pick!=null?`<div class="pickbar"><span>Chọn thực phẩm cho cột ${pick?'B':'A'}</span><button id="pc">Huỷ</button></div>`:'';
-  if(pick!=null)$('#pc').onclick=()=>{pick=null;go('compare')};else if(addMeal)$('#pc').onclick=()=>{addMeal=null;go('diary')};
+  if(pick!=null)$('#pc').onclick=()=>{pick=null;go('compare')};else if(addMeal)$('#pc').onclick=()=>{addMeal=null;addDay=null;go('diary')};
   if(!q&&gsel===-1&&pick==null){$('#results').innerHTML=homeHTML();return}
   if(!q&&gsel===-1){$('#results').innerHTML=`<li class="empty">Gõ tên thực phẩm bằng tiếng Việt hoặc tiếng Anh, hoặc chọn một nhóm ở trên.<br><br>Ví dụ: <b>cơm tấm</b>, <b>bún bò huế</b>, <b>phở bò</b>, <b>bánh chưng</b>, <b>rau muống</b>, <b>ức gà</b>, <b>cá hồi</b>, <b>oats</b></li>`;return}
   $('#results').innerHTML=r.length?r.map(f=>`<li class="item" data-id="${esc(f.id)}"><span class="thumb">${foodSvg(f,46)}</span><b>${esc(title(f))}</b><span class="kc">${fmt(f.v[0])}<small>${f.su?'kcal/phần':'kcal'}</small></span>${pick==null?`<button class="qa" data-qa="${esc(f.id)}" aria-label="Thêm nhanh ${esc(title(f))}">+</button>`:''}<span class="en">${f.src==='vn'?'<em class="vnb">VN</em>':''}${f.su?esc(f.su)+' · ':f.vn&&f.n?esc(f.n)+' · ':''}${esc(GV[f.g])}</span><span class="mini">${miniBar(f.v)}</span></li>`).join('')+(r.length===80?'<li class="empty">Hiển thị 80 kết quả đầu — gõ cụ thể hơn để thu hẹp.</li>':''):`<li class="empty">Không tìm thấy. Thử từ khác hoặc tên tiếng Anh.</li>`;
@@ -471,7 +472,7 @@ function drawLabel(){
   $('#sx').onclick=closeSheet;
   $('#phIn').onchange=async ev=>{const fl=ev.target.files[0];if(!fl)return;try{phSave(f.id,await phFromFile(fl));drawLabel();toast('Đã lưu ảnh')}catch(e){toast('Không đọc được ảnh')}};
   {const r=$('#phRm');if(r)r.onclick=()=>{phDel(f.id);drawLabel()}}
-  {const m=selMeal||addMeal||autoMeal();$('#aAdd').textContent='+ Thêm vào '+mname(m).toLowerCase().replace('bữa ','bữa ')}
+  {const m=selMeal||addMeal||autoMeal(),td=dkey(new Date()),od=addMeal&&addDay&&addDay<td?addDay:null;$('#aAdd').textContent='+ '+mname(m).replace('Bữa ','Bữa ')+(od?' · '+new Date(od+'T00:00').toLocaleDateString('vi-VN',{day:'numeric',month:'numeric'}):'')}
   document.querySelectorAll('[data-mp]').forEach(b=>b.onclick=()=>{selMeal=b.dataset.mp;drawLabel()});
   ps.onchange=()=>{grams=+ps.value;drawLabel()};
   $('#pg').onchange=e=>{const g=parseFloat(e.target.value);if(g>0){grams=f.su?g*100:g;drawLabel()}};
@@ -729,12 +730,12 @@ function drawCal(){
   <p class="hint" style="margin:8px 0 0">Bấm vào một ngày để xem và sửa nhật ký ngày đó. Mục tiêu tính theo hồ sơ hiện tại.</p>`;
 }
 function shiftDay(n){const d=new Date(day+'T00:00');d.setDate(d.getDate()+n);const k=dkey(d);if(k>dkey(new Date()))return;day=k;plan=null;($('#v-gym').classList.contains('on')?renderGym:renderDiary)()}
-let selMeal=null;
+let selMeal=null,addDay=null;
 const defG=f=>f.su?100:(f.w&&f.w.length?f.w[0][2]:100);
-function addEntry(id,g,mm){const f=F.find(x=>x.id===id)||cur;const m=mm||addMeal||selMeal||autoMeal();if(day!==dkey(new Date())){day=dkey(new Date())}const D=D0();D.e.push({id,g:+g.toFixed(1),m});const ix=D.e.length-1;saveDays();
+function addEntry(id,g,mm){const f=F.find(x=>x.id===id)||cur;const m=mm||addMeal||selMeal||autoMeal();const tgt=addMeal&&addDay&&addDay<=dkey(new Date())?addDay:dkey(new Date());if(day!==tgt){day=tgt}const D=D0();D.e.push({id,g:+g.toFixed(1),m});const ix=D.e.length-1;saveDays();
   try{const rs=st.get('recent',[]).filter(x=>x!==id);rs.unshift(id);st.set('recent',rs.slice(0,24))}catch(e){}
   toast('Đã thêm vào '+mname(m).toLowerCase()+' · '+fmt((f.v[0]||0)*g/100)+' kcal',()=>{const E=D0().e;if(E[ix]&&E[ix].id===id){E.splice(ix,1);saveDays();if($('#v-diary').classList.contains('on'))renderDiary();else if($('#v-search').classList.contains('on'))renderResults()}});
-  if(addMeal){addMeal=null;go('diary')}else if($('#v-search').classList.contains('on')&&!$('#q').value)renderResults()}
+  if(addMeal){addMeal=null;addDay=null;go('diary')}else if($('#v-search').classList.contains('on')&&!$('#q').value)renderResults()}
 
 /* ---------- Tập luyện: cardio chuẩn Compendium 2024, sổ tập tạ, tuần theo WHO/ACSM ---------- */
 ACTS.push(
@@ -1149,12 +1150,13 @@ function go(v){
 const AIK='nd-ai';
 const aiCfg=()=>{try{return JSON.parse(localStorage.getItem(AIK)||'null')||{}}catch(e){return {}}};
 const aiSet=c=>{try{localStorage.setItem(AIK,JSON.stringify(c))}catch(e){}};
-const builtinAI=()=>{const c=aiCfg();return !!window.NapAI&&!(c.key&&c.prov&&c.prov!=='builtin')};
+const builtinAI=()=>{const c=aiCfg();return !!window.NapAI&&!window.NapAI.down&&!(c.key&&c.prov&&c.prov!=='builtin')};
+const aiDownCheck=e=>{if(window.NapAI&&/chưa được bật|App Check/.test(String(e&&e.message))){window.NapAI.down=true;return true}return false};
 const aiReady=()=>{const c=aiCfg();return builtinAI()||!!(c.key&&c.prov&&c.prov!=='builtin')};
 const AIMODEL={gemini:'gemini-flash-latest',claude:'claude-sonnet-5-5'};
 function aiJSON(t){if(!t)throw new Error('AI không trả lời');const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw new Error('AI trả lời sai định dạng');return JSON.parse(t.slice(a,b+1))}
 async function aiCall({sys,text,img,json,maxTok}){
-  if(builtinAI())return window.NapAI.generate({sys,msgs:[{r:'u',t:text}],img,json});
+  if(builtinAI()){try{return await window.NapAI.generate({sys,msgs:[{r:'u',t:text}],img,json})}catch(e){if(aiDownCheck(e))throw new Error('Nado (AI của app) đang tạm ngừng. Bạn có thể dùng khoá AI miễn phí của riêng mình trong “Kết nối AI”.');throw e}}
   const c=aiCfg();if(!c.key)throw new Error('Chưa có khoá AI');const model=(c.model||'').trim()||AIMODEL[c.prov];
   const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),60000);
   try{
@@ -1179,7 +1181,7 @@ function modal(html,cls){const box=document.createElement('div');box.className='
 /* ---------- Cài đặt AI ---------- */
 function openAiSettings(after){
   const c=aiCfg();
-  const hasB=!!window.NapAI,useB=hasB&&!(c.key&&c.prov&&c.prov!=='builtin');
+  const hasB=!!window.NapAI&&!window.NapAI.down,useB=hasB&&!(c.key&&c.prov&&c.prov!=='builtin');
   const box=modal(`<b>AI của bạn</b><p class="hint">${hasB?'Nado — AI riêng của Nạp Đốt — dùng được ngay, không cần khoá. Bạn chỉ cần khoá riêng nếu muốn dùng nhà cung cấp khác.':'AI riêng của app chưa được bật (chủ app cần bật Firebase AI Logic). Trong lúc chờ, bạn có thể dùng khoá AI của riêng mình: khoá chỉ lưu trên máy này, không đồng bộ.'}</p>
   <label class="fl">Nhà cung cấp<select class="sel" id="aiP">${hasB?`<option value="builtin"${useB?' selected':''}>Nado — AI của Nạp Đốt (không cần khoá)</option>`:''}<option value="gemini"${!useB&&c.prov!=='claude'?' selected':''}>Google Gemini — khoá riêng, có gói miễn phí</option><option value="claude"${c.prov==='claude'?' selected':''}>Anthropic Claude — trả phí theo lượt</option></select></label>
   <p class="hint" id="aiHow"></p>
@@ -1359,7 +1361,7 @@ const NADO_SVG='<svg viewBox="0 0 32 32" width="30" height="30"><circle cx="16" 
 const chatGet=()=>{try{return JSON.parse(localStorage.getItem(CHK)||'[]')}catch(e){return []}};
 const chatPut=a=>{try{localStorage.setItem(CHK,JSON.stringify(a.slice(-30)))}catch(e){}};
 async function aiChat(sys,msgs,img,maxTok){
-  if(builtinAI())return window.NapAI.generate({sys,msgs,img});
+  if(builtinAI()){try{return await window.NapAI.generate({sys,msgs,img})}catch(e){if(aiDownCheck(e))throw new Error('Nado (AI của app) đang tạm ngừng. Bấm “Kết nối AI” để dùng khoá AI miễn phí của riêng bạn — mất khoảng 2 phút.');throw e}}
   const c=aiCfg();if(!c.key)throw new Error('Chưa có khoá AI');const model=(c.model||'').trim()||AIMODEL[c.prov];
   const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),90000);
   try{
@@ -1449,7 +1451,7 @@ function openExpert(seed){
     const img=chatImg;chatImg=null;box.querySelector('#exPrev').innerHTML='';
     try{const t=await aiChat(EXPERT_SYS,hist,img,2500);const b=chatGet();b.push({r:'a',t:t||'(AI không trả lời)',ts:Date.now()});chatPut(b)}
     catch(e){const b=chatGet();b.push({r:'a',t:'⚠ '+e.message,ts:Date.now()});chatPut(b)}
-    go.disabled=false;draw()};
+    go.disabled=false;draw();if(!aiReady()){log.insertAdjacentHTML('beforeend','<button class="btn sm" id="exKey" style="align-self:flex-start">Kết nối AI bằng khoá riêng</button>');box.querySelector('#exKey').onclick=()=>{box.remove();openAiSettings(()=>openExpert())}}};
   box.querySelector('#exGo').onclick=()=>{const t=box.querySelector('#exT');const q=t.value;t.value='';send(q)};
   box.querySelector('#exT').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();box.querySelector('#exGo').click()}};
   box.querySelector('#exQ').onclick=e=>{const p=e.target.closest('[data-exq]');if(p)send(p.dataset.exq)};
@@ -1515,7 +1517,9 @@ function bkImport(){const i=document.createElement('input');i.type='file';i.acce
 const GDK='nd-gdrive',GDNAME='NapDot-saoluu.json';
 const gdCfg=()=>{try{return JSON.parse(localStorage.getItem(GDK)||'{}')}catch(e){return {}}};
 const gdSet=c=>{try{localStorage.setItem(GDK,JSON.stringify(c))}catch(e){}};
-async function gdTok(interactive){const P=NP('GDrive');if(!P)throw new Error('Chỉ có trên app Android');return (await P.authorize({interactive})).accessToken}
+async function gdTok(interactive){const P=NP('GDrive');if(!P)throw new Error('Chỉ có trên app Android');
+  try{const t=(await P.authorize({interactive})).accessToken;if(gdCfg().na){const c=gdCfg();delete c.na;gdSet(c)}return t}
+  catch(e){if(String(e&&e.code)==='10'){gdSet({...gdCfg(),na:Date.now()});throw new Error('Sao lưu Google Drive chưa sẵn sàng (nhà phát triển đang thiết lập). Dữ liệu vẫn được Android tự sao lưu vào tài khoản Google của máy.')}throw e}}
 async function gdF(tok,url,opt){const o=opt||{};const r=await fetch(url,{...o,headers:{...(o.headers||{}),Authorization:'Bearer '+tok}});if(!r.ok){const t=await r.text().catch(()=>'');const e=new Error(r.status===403&&/has not been used|disabled/i.test(t)?'Google Drive API chưa được bật trong dự án Google Cloud':'Google Drive lỗi '+r.status);e.status=r.status;throw e}return r}
 async function gdFind(tok){const q=encodeURIComponent(`name='${GDNAME}' and trashed=false`);const j=await (await gdF(tok,`https://www.googleapis.com/drive/v3/files?q=${q}&spaces=drive&orderBy=modifiedTime%20desc&fields=files(id,modifiedTime)`)).json();return (j.files||[])[0]||null}
 async function gdPut(tok,id,body){
@@ -1545,7 +1549,7 @@ function gdAuto(){const c=gdCfg();if(!c.on||!NP('GDrive'))return;if(Date.now()-(
 function bkCard(){
   const nat=!!NP('GDrive'),c=gdCfg();
   return `<div class="meal bkc"><div class="mh"><b>Sao lưu dữ liệu</b></div>
-  ${nat?`<p class="bkl"><b>Google Drive</b>${c.on?`Đã kết nối${c.email?' <b>'+esc(c.email)+'</b>':''} · lần cuối ${c.last?new Date(c.last).toLocaleString('vi-VN'):'—'}. App tự sao lưu sau mỗi lần thay đổi (cách nhau ít nhất 15 phút) vào file “${GDNAME}” trong Drive của bạn.`:'Tự sao lưu nhật ký ăn, tập, bước chân vào Google Drive của bạn. App chỉ thấy file do chính nó tạo.'}</p>
+  ${nat?`<p class="bkl"><b>Google Drive</b>${c.on?`Đã kết nối${c.email?' <b>'+esc(c.email)+'</b>':''} · lần cuối ${c.last?new Date(c.last).toLocaleString('vi-VN'):'—'}. App tự sao lưu sau mỗi lần thay đổi (cách nhau ít nhất 15 phút) vào file “${GDNAME}” trong Drive của bạn.`:(c.na?'<span class="warnc">Google Drive chưa sẵn sàng — nhà phát triển đang thiết lập. Trong lúc chờ, Android vẫn tự sao lưu và bạn có thể xuất file sao lưu.</span>':'Tự sao lưu nhật ký ăn, tập, bước chân vào Google Drive của bạn. App chỉ thấy file do chính nó tạo.')}</p>
   <div class="corow">${c.on?'<button class="btn sm" id="gdNow">Sao lưu ngay</button><button class="btn sm alt" id="gdRes">Khôi phục từ Drive</button><button class="btn sm alt" id="gdOff">Ngắt</button>':'<button class="btn sm" id="gdOn">Kết nối Google Drive</button><button class="btn sm alt" id="gdRes">Khôi phục từ Drive</button>'}</div>
   <p class="bkl"><b>Sao lưu Android</b>Hệ thống cũng tự sao lưu dữ liệu app vào tài khoản Google của máy (thường 1 lần/ngày khi sạc và có Wi-Fi) và khôi phục khi cài lại. Kiểm tra trong Cài đặt máy › Google › Sao lưu.</p>`:'<p class="bkl">Bản web/iPhone: dùng file sao lưu bên dưới, hoặc đăng nhập tài khoản để đồng bộ.</p>'}
   ${NP('Steps')?'<button class="btn sm alt" id="suOpen" style="width:100%;margin-top:6px">Kiểm tra quyền & thiết lập</button>':''}
@@ -1631,7 +1635,7 @@ function init(){
     const pk=e.target.closest('[data-pick]');if(pk){pick=+pk.dataset.pick;go('search');$('#q').focus();return}
     const dl=e.target.closest('[data-del]');if(dl){D0().e.splice(+dl.dataset.del,1);saveDays();renderDiary();return}
     const xd=e.target.closest('[data-xdel]');if(xd){D0().x.splice(+xd.dataset.xdel,1);saveDays();renderDiary();return}
-    const am=e.target.closest('[data-addmeal]');if(am){addMeal=am.dataset.addmeal;go('search');$('#q').focus();return}
+    const am=e.target.closest('[data-addmeal]');if(am){addMeal=am.dataset.addmeal;addDay=day;go('search');$('#q').focus();return}
   });
   document.addEventListener('change',e=>{if(e.target.dataset.ix!=null){const g=parseFloat(e.target.value);if(g>0){D0().e[+e.target.dataset.ix].g=e.target.dataset.su==='1'?g*100:g;saveDays();renderDiary()}}});
   $('#aAdd').onclick=()=>addEntry(cur.id,grams);

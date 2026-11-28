@@ -113,7 +113,7 @@ async function pull() {
 
 /* ---------- account panel ---------- */
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const ERR = { 'auth/invalid-email': 'Email không hợp lệ.', 'auth/missing-password': 'Hãy nhập mật khẩu.', 'auth/weak-password': 'Mật khẩu cần ít nhất 6 ký tự.',
+const ERR = { 'auth/configuration-not-found': 'Máy chủ đăng nhập chưa được bật (nhà phát triển đang thiết lập). App vẫn dùng bình thường, dữ liệu lưu trên máy.', 'auth/operation-not-allowed': 'Đăng nhập bằng email chưa được bật trên máy chủ.', 'auth/invalid-email': 'Email không hợp lệ.', 'auth/missing-password': 'Hãy nhập mật khẩu.', 'auth/weak-password': 'Mật khẩu cần ít nhất 6 ký tự.',
   'auth/email-already-in-use': 'Email này đã có tài khoản — hãy chọn Đăng nhập.', 'auth/invalid-credential': 'Sai email hoặc mật khẩu.', 'auth/wrong-password': 'Sai mật khẩu.',
   'auth/user-not-found': 'Chưa có tài khoản với email này.', 'auth/too-many-requests': 'Thử quá nhiều lần, hãy đợi ít phút.', 'auth/network-request-failed': 'Không có mạng. Dữ liệu vẫn lưu trên máy và sẽ đồng bộ khi có mạng.',
   'auth/requires-recent-login': 'Vì an toàn, hãy nhập lại mật khẩu để xác nhận.', 'permission-denied': 'Máy chủ từ chối quyền truy cập (kiểm tra luật bảo mật Firestore).', 'unavailable': 'Mất kết nối máy chủ, sẽ thử lại sau.' };
