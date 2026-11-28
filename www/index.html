@@ -203,7 +203,13 @@ h3{font-size:20px;font-weight:800;margin:8px 0 6px}
 .coach .cm{margin:6px 0;padding:8px 10px;border-radius:10px;font-size:14px;line-height:1.45;border-left:4px solid var(--line)}.coach .cm.ok{border-color:var(--p);background:light-dark(#eef7f1,#1b2d22)}.coach .cm.w{border-color:var(--f);background:light-dark(#fdf0eb,#33221c)}.coach .cm.i{border-color:var(--c);background:light-dark(#fbf6e8,#2e2a1c)}
 .corow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.corow .btn{flex:1 1 auto}
 .snaprow{display:flex;gap:8px;margin:0 0 8px}.snaprow .btn:first-child{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.aqout p{margin:8px 0;line-height:1.5}
+.exw{max-width:640px;height:92vh;display:flex;flex-direction:column;padding-bottom:10px}.exh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-right:44px}.exh b{font-size:17px}.exh .hint{margin:0;flex:1;min-width:140px;font-size:12.5px}
+.exlog{flex:1;overflow:auto;padding:8px 0;display:flex;flex-direction:column;gap:8px;min-height:120px}
+.cu{align-self:flex-end;max-width:85%;background:var(--g);color:#fff;border-radius:14px 14px 4px 14px;padding:8px 12px;font-size:15px;line-height:1.45;white-space:pre-wrap}
+.ca{align-self:flex-start;max-width:96%;background:var(--panel,#f4f5f3);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:8px 12px;font-size:15px;line-height:1.5}.ca p{margin:6px 0}.ca ul{margin:4px 0;padding-left:20px}.ca li{margin:3px 0}.ca.typing{color:var(--mut);font-style:italic}
+.plan{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0;background:var(--bg)}.plan .pi{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px}.plan .pi small{color:var(--mut)}.plan .pi.tot{font-weight:800;border-bottom:0}.plan .btn{width:100%;margin-top:6px}
+#exQ{margin:4px 0;max-height:84px;overflow:auto}.exin{display:flex;gap:6px;align-items:flex-end}.exin textarea{flex:1;height:auto;min-height:44px;max-height:120px;padding:10px;resize:none}
+.exprev{display:flex;align-items:center;gap:8px;margin-top:6px}.exprev img{width:52px;height:52px;object-fit:cover;border-radius:8px}.exbtn{width:100%;margin:0 0 10px}
 .updbar{position:fixed;left:10px;right:10px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:35;display:flex;align-items:center;gap:8px;background:var(--ink,#1b1b1b);color:#fff;border-radius:14px;padding:10px 10px 10px 14px;box-shadow:0 6px 24px rgba(0,0,0,.25);font-size:14px;line-height:1.3}.updbar span{flex:1;min-width:0}.updbar .btn{white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;height:38px}.updbar .x{background:none;border:0;color:#fff;font-size:22px;padding:0 4px;cursor:pointer}
 .credit{font-size:11px;line-height:1.35;color:var(--mut,#777);margin:-6px 0 8px;overflow-wrap:anywhere}.credit a{color:inherit}.crl{font-size:12px;padding-left:22px;line-height:1.45}.crl li{margin:3px 0;overflow-wrap:anywhere}
 .phrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 8px}.phrow .btn{display:inline-flex;align-items:center}
@@ -289,6 +295,7 @@ b,strong,h1,h2,h3,.sec{font-weight:800}
 
   <section class="view" id="v-gym">
     <div class="dayhead"><button class="icon" id="gPrev" aria-label="Ngày trước">‹</button><h3 id="gTitle">Hôm nay</h3><button class="icon" id="gNext" aria-label="Ngày sau">›</button></div>
+    <button class="btn alt exbtn" data-expert="Buổi tập hôm nay nên tập gì? Dựa vào số hiệp từng nhóm cơ tuần này và sức mạnh của tôi.">Hỏi huấn luyện viên AI: hôm nay tập gì?</button>
     <div id="gWeek"></div><div id="gStr"></div><div id="gCar"></div>
   </section>
 
@@ -407,7 +414,7 @@ function homeHTML(){
   const rec=(st.get('recent',[])||[]).map(id=>F.find(f=>f.id===id)).filter(Boolean).slice(0,8);
   const rq=(st.get('rq',[])||[]).slice(0,6);
   const row=f=>`<li class="item" data-id="${esc(f.id)}"><span class="thumb">${foodSvg(f,46)}</span><b>${esc(title(f))}</b><span class="kc">${fmt(f.v[0]*defG(f)/100)}<small>kcal · ${esc(f.su?'1 phần':fmt(defG(f))+' g')}</small></span><button class="qa" data-qa="${esc(f.id)}" aria-label="Thêm nhanh ${esc(title(f))}">+</button><span class="en">${f.su?esc(f.su)+' · ':''}${esc(GV[f.g])}</span></li>`;
-  card+=`<li><div class="snaprow"><button class="btn" data-snap="1"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg> Chụp món ăn để tính calo</button><button class="btn alt" data-snap="0" aria-label="Chọn ảnh có sẵn">Chọn ảnh</button></div></li>`;
+  card+=`<li><div class="snaprow"><button class="btn" data-snap="1"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg> Chụp món ăn để tính calo</button><button class="btn alt" data-snap="0" aria-label="Chọn ảnh có sẵn">Chọn ảnh</button></div>${prof?'<button class="btn alt exbtn" data-expert="1">Hỏi chuyên gia AI dinh dưỡng & thể hình</button>':''}</li>`;
   return card+(rec.length?`<li class="hsec">Món hay ăn<span class="hint" style="margin:0;font-weight:400">bấm + để thêm nhanh</span></li>${rec.map(row).join('')}`:'')
    +(rq.length?`<li class="hsec">Tìm gần đây<button data-clrq="1">Xoá</button></li><li><div class="pills">${rq.map(q=>`<button class="pill" data-pq="${esc(q)}">${esc(q)}</button>`).join('')}</div></li>`:'')
    +`<li class="hsec">Món Việt phổ biến</li><li><div class="pills">${POPQ.map(q=>`<button class="pill" data-pq="${esc(q)}">${esc(q)}</button>`).join('')}</div></li>
@@ -419,6 +426,7 @@ document.addEventListener('click',e=>{
   const pq=e.target.closest('[data-pq]');if(pq){$('#q').value=pq.dataset.pq;renderResults();window.scrollTo(0,0);return}
   if(e.target.closest('[data-clrq]')){st.set('rq',[]);renderResults();return}
   const sn=e.target.closest('[data-snap]');if(sn){snapPick(sn.dataset.snap==='1');return}
+  const xp=e.target.closest('[data-expert]');if(xp){openExpert(xp.dataset.expert==='1'?'':xp.dataset.expert);return}
   const cy=e.target.closest('[data-copyy]');if(cy){const m=cy.dataset.copyy,y=new Date(day+'T00:00');y.setDate(y.getDate()-1);const Y=days[dkey(y)];if(!Y)return;const add=Y.e.filter(x=>x.m===m).map(x=>({id:x.id,g:x.g,m}));D0().e.push(...add);saveDays();renderDiary();toast('Đã chép '+add.length+' món từ hôm qua',()=>{const E=D0().e;E.splice(E.length-add.length,add.length);saveDays();renderDiary()});return}
 });
 function yCount(m){const y=new Date(day+'T00:00');y.setDate(y.getDate()-1);const Y=days[dkey(y)];return Y?Y.e.filter(x=>x.m===m).length:0}
@@ -1161,10 +1169,10 @@ function openAiSettings(after){
   <label class="fl">Nhà cung cấp<select class="sel" id="aiP"><option value="gemini"${c.prov!=='claude'?' selected':''}>Google Gemini — có gói miễn phí</option><option value="claude"${c.prov==='claude'?' selected':''}>Anthropic Claude — trả phí theo lượt</option></select></label>
   <p class="hint" id="aiHow"></p>
   <label class="fl">Khoá API<input class="sel" id="aiK" type="password" autocomplete="off" spellcheck="false" value="${esc(c.key||'')}" placeholder="Dán khoá vào đây"></label>
-  <label class="fl">Mô hình (để trống = mặc định)<input class="sel" id="aiM" type="text" autocomplete="off" spellcheck="false" value="${esc(c.model||'')}" placeholder=""></label>
+  <label class="fl">Mô hình (để trống = mặc định)<input class="sel" id="aiM" type="text" list="aiML" autocomplete="off" spellcheck="false" value="${esc(c.model||'')}" placeholder=""></label><datalist id="aiML"></datalist><p class="hint" id="aiMH"></p>
   <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="aiSave" style="flex:1">Lưu và thử</button>${c.key?'<button class="btn alt" id="aiDel">Xoá khoá</button>':''}</div><p class="hint" id="aiMsg"></p>
   <p class="hint">Ảnh món ăn và số liệu bạn hỏi sẽ được gửi tới nhà cung cấp AI đã chọn để phân tích.</p>`,'aiw');
-  const how=()=>{const p=$('#aiP').value;$('#aiM').placeholder=AIMODEL[p];$('#aiHow').innerHTML=p==='gemini'?'Lấy khoá miễn phí: vào <b>aistudio.google.com/apikey</b> bằng tài khoản Google → <b>Create API key</b> → sao chép.':'Lấy khoá: vào <b>console.anthropic.com</b> → nạp tiền → <b>API Keys</b> → <b>Create Key</b>.'};how();
+  const how=()=>{const p=$('#aiP').value;$('#aiM').placeholder=AIMODEL[p];$('#aiML').innerHTML=(p==='gemini'?['gemini-flash-latest','gemini-pro-latest']:['claude-sonnet-5-5','claude-opus-5-5','claude-haiku-5-5']).map(x=>`<option value="${x}">`).join('');$('#aiMH').textContent=p==='gemini'?'Muốn chuyên gia suy luận sâu hơn: gõ gemini-pro-latest (chậm hơn, hạn mức miễn phí thấp hoặc cần bật thanh toán).':'claude-opus-5-5 suy luận sâu nhất nhưng đắt hơn; claude-haiku-5-5 nhanh và rẻ nhất.';$('#aiHow').innerHTML=p==='gemini'?'Lấy khoá miễn phí: vào <b>aistudio.google.com/apikey</b> bằng tài khoản Google → <b>Create API key</b> → sao chép.':'Lấy khoá: vào <b>console.anthropic.com</b> → nạp tiền → <b>API Keys</b> → <b>Create Key</b>.'};how();
   $('#aiP').onchange=how;
   const del=$('#aiDel');if(del)del.onclick=()=>{aiSet({});box.remove();toast('Đã xoá khoá AI');renderDiary()};
   $('#aiSave').onclick=async()=>{const n={prov:$('#aiP').value,key:$('#aiK').value.trim(),model:$('#aiM').value.trim()};if(!n.key){$('#aiMsg').textContent='Chưa dán khoá.';return}
@@ -1196,12 +1204,14 @@ Quy ước:
 - "count" và "unit" là số lượng đếm được theo đơn vị Việt (tô, chén, đĩa, ly, cuốn, cái, con, miếng, quả, xiên, lát).
 - "confidence" 0–1 cho cả nhận diện lẫn khối lượng. Nếu không chắc là món gì, vẫn đoán tên gần nhất và hạ confidence.
 ${hint?'Người dùng ghi chú: "'+hint.replace(/"/g,"'")+'"\n':''}Trả về JSON đúng dạng:
-{"food":true,"items":[{"vi":"tên món tiếng Việt thông dụng","en":"English name","type":"dish|ingredient|drink","method":"luộc/chiên/xào/nướng/hấp/sống/...","grams":0,"grams_low":0,"grams_high":0,"count":1,"unit":"tô","confidence":0.7}],"meal":"b|l|d|s","note":"nhận xét ngắn về ảnh nếu khó ước lượng"}
-Nếu ảnh không có đồ ăn: {"food":false,"items":[],"note":"lý do"}`}
+{"food":true,"items":[{"db":"mục khớp nhất, chép nguyên văn từ DANH SÁCH MÓN","vi":"tên món tiếng Việt thông dụng","en":"English name","type":"dish|ingredient|drink","method":"luộc/chiên/xào/nướng/hấp/sống/...","grams":0,"grams_low":0,"grams_high":0,"count":1,"unit":"tô","confidence":0.7}],"meal":"b|l|d|s","note":"nhận xét ngắn về ảnh nếu khó ước lượng"}
+Nếu ảnh không có đồ ăn: {"food":false,"items":[],"note":"lý do"}
+"db": chọn trong DANH SÁCH MÓN dưới đây mục khớp nhất (ưu tiên món chế biến sẵn đúng tên; nếu không có thì nguyên liệu chính); để trống nếu không có mục nào phù hợp.
+DANH SÁCH MÓN: ${vnList()}`}
 function snapCands(it){
   const seen=new Set(),out=[];const add=a=>{for(const f of a){if(!seen.has(f.id)){seen.add(f.id);out.push(f)}}};
-  const vi=(it.vi||'').trim(),en=(it.en||'').trim();
-  if(vi){add(search(vi,-2).slice(0,6));const w=vi.split(/\s+/);if(w.length>2)add(search(w.slice(0,2).join(' '),-2).slice(0,3))}
+  const vi=(it.vi||'').trim(),en=(it.en||'').trim();const L=byLabel(it.db);if(L)add([L]);
+  if(vi){add(nameMatches(vi,6));const w=vi.split(/\s+/);if(w.length>2)add(nameMatches(w.slice(0,2).join(' '),3))}
   if(en)add(search(en,-1).filter(f=>f.src!=='vn').slice(0,5));
   return out.slice(0,10);
 }
@@ -1278,14 +1288,14 @@ function coach(k){
 }
 function coachCard(){
   const M=prof?coach(day).slice(0,5):[];const rem=remCfg(),nat=!!NotiP();
-  return `<div class="meal coach"><div class="mh"><b>${prof?'Trợ lý':'Chụp món ăn'}</b>${aiReady()?'<button class="btn sm alt" id="coAsk">Hỏi AI</button>':''}</div>
+  return `<div class="meal coach"><div class="mh"><b>${prof?'Trợ lý':'Chụp món ăn'}</b>${prof?'<button class="btn sm" id="coAsk">Chuyên gia AI</button>':''}</div>
   ${M.map(([l,t])=>`<p class="cm ${l}">${t}</p>`).join('')}
   <div class="corow"><button class="btn sm alt" id="coSnap">Chụp món ăn</button><button class="btn sm alt" id="coPick">Chọn ảnh</button>${nat?`<button class="btn sm alt" id="coRem">${rem.on?'Nhắc: bật':'Bật nhắc nhở'}</button>`:''}<button class="btn sm alt" id="coAi">${aiReady()?'AI: đã kết nối':'Kết nối AI'}</button></div>
   ${prof?'':'<p class="hint" style="margin:6px 0 0">Nhập hồ sơ ở trên để trợ lý tính thiếu/thừa calo cho bạn.</p>'}${nat||!prof?'':'<p class="hint" style="margin:6px 0 0">Thông báo nhắc chỉ có trên app Android; bản web/iPhone xem trợ lý tại đây.</p>'}</div>`;
 }
 function bindCoach(){
   const b=(id,f)=>{const x=$('#'+id);if(x)x.onclick=f};
-  b('coSnap',()=>snapPick(true));b('coPick',()=>snapPick(false));b('coAi',()=>openAiSettings());b('coRem',openRemSettings);b('coAsk',openAsk);
+  b('coSnap',()=>snapPick(true));b('coPick',()=>snapPick(false));b('coAi',()=>openAiSettings());b('coRem',openRemSettings);b('coAsk',()=>openExpert());
 }
 
 /* ---------- Hỏi AI (dựa trên số liệu thật của bạn) ---------- */
@@ -1295,16 +1305,144 @@ function ctxText(){const e=dayE(day)||energy();const D=D0(),[t]=totals(D.e),W=we
 Ngày ${day}: đã ăn ${fI(t[0])} kcal, đạm ${fI(t[1])} g, béo ${fI(t[2])} g, bột đường ${fI(t[3])} g, natri ${fI(t[17])} mg. Mục tiêu ${fI(e.target)} kcal, tiêu hao ${fI(e.tdee)} kcal${D.st!=null?', '+fI(D.st)+' bước':''}.
 Món đã ghi: ${items||'chưa có'}.
 ${W?`${W.n} ngày gần nhất: TB ${fI(W.avgE)} kcal/ngày, chênh lệch TB ${fI(W.bal)} kcal/ngày.`:''}`}
-function openAsk(){
-  const box=modal(`<b>Hỏi trợ lý AI</b><p class="hint">AI trả lời dựa trên số liệu hôm nay của bạn trong app. Không thay thế bác sĩ hay chuyên gia dinh dưỡng.</p>
-  <div class="pills">${['Tối nay nên ăn gì cho vừa đủ?','Hôm nay tôi ăn có cân đối không?','Làm sao bù phần ăn vượt mà không nhịn?','Gợi ý bữa sáng nhiều đạm, món Việt'].map(q=>`<button class="pill" data-aq="${esc(q)}">${esc(q)}</button>`).join('')}</div>
-  <textarea class="sel" id="aqT" rows="3" placeholder="Hoặc tự gõ câu hỏi…" style="width:100%;height:auto;padding:10px;margin-top:8px"></textarea>
-  <button class="btn" id="aqGo" style="width:100%;margin-top:8px">Hỏi</button><div id="aqOut" class="aqout"></div>`,'aiw');
-  box.querySelector('.pills').onclick=e=>{const p=e.target.closest('[data-aq]');if(p){$('#aqT').value=p.dataset.aq;$('#aqGo').click()}};
-  $('#aqGo').onclick=async()=>{const q=$('#aqT').value.trim();if(!q)return;const o=$('#aqOut'),g=$('#aqGo');g.disabled=true;o.innerHTML='<p class="hint">Đang trả lời…</p>';
-    try{const t=await aiCall({sys:'Bạn là trợ lý dinh dưỡng trong app Nạp Đốt (Việt Nam). Trả lời tiếng Việt, ngắn gọn, thực tế, ưu tiên món Việt dễ mua. Dùng đúng số liệu được cung cấp, không bịa số. Không khuyên ăn dưới mức an toàn (nữ 1.200, nam 1.500 kcal hoặc dưới chuyển hoá cơ bản), không chẩn đoán bệnh; nếu có dấu hiệu rối loạn ăn uống hay bệnh lý, khuyên gặp chuyên gia. Không dùng markdown phức tạp.',text:ctxText()+'\n\nCâu hỏi: '+q,maxTok:900});
-      o.innerHTML=t.split(/\n+/).filter(Boolean).map(x=>`<p>${esc(x.replace(/^[*#\-\s]+/,'').replace(/\*\*/g,''))}</p>`).join('')}
-    catch(e){o.innerHTML=`<p class="warn">${esc(e.message)}</p>`}g.disabled=false};
+/* ---------- Chuyên gia AI: dinh dưỡng lâm sàng + huấn luyện sức mạnh ----------
+   AI được nạp đầy đủ số liệu thật của người dùng (14 ngày ăn, cân nặng, bước, buổi tập, sức mạnh) và các
+   khuyến nghị có bằng chứng. Thực đơn/lịch tập AI đề xuất được app khớp lại với bảng dinh dưỡng và thư viện
+   bài tập, nên kcal và tên bài là số liệu thật, không phải AI tự bịa. */
+const EXPERT_SYS=`Bạn là "Chuyên gia Nạp Đốt": kết hợp tư duy của một chuyên gia dinh dưỡng lâm sàng và một huấn luyện viên sức mạnh – thể hình rất giàu kinh nghiệm thực tế với người Việt Nam. Bạn là AI, không phải bác sĩ; không tự nhận là người thật hay có bằng cấp.
+
+CÁCH LÀM VIỆC
+- Luôn dựa vào SỐ LIỆU THẬT trong phần "DỮ LIỆU NGƯỜI DÙNG". Trích đúng con số, không bịa. Thiếu dữ liệu thì nói rõ và hỏi lại 1–2 câu ngắn.
+- Phân tích như chuyên gia: tìm nguyên nhân gốc (ghi chép thiếu, ăn cuối tuần, đạm thấp, ngủ, tập chưa đủ khối lượng, giữ nước…) chứ không chỉ nhắc lại số.
+- Đưa khuyến nghị CỤ THỂ, đo được: gam đạm, kcal, số hiệp/tuần, mức tạ, RIR, số bước, thời điểm ăn. Ưu tiên món Việt dễ mua, giá hợp lý.
+- Ngắn gọn, rõ ràng, tiếng Việt tự nhiên; dùng gạch đầu dòng khi liệt kê; tối đa khoảng 250 chữ trừ khi được yêu cầu kế hoạch chi tiết.
+- Nói rõ mức chắc chắn khi bằng chứng còn tranh cãi.
+
+KIẾN THỨC NỀN (dùng khi phù hợp, nêu tên nguồn ngắn gọn)
+- Năng lượng: Mifflin-St Jeor; Katch-McArdle khi biết % mỡ; 1 kg mỡ ≈ 7.700 kcal; giảm 0,5–1% cân nặng/tuần để giữ cơ; tăng cơ +0,25–0,5%/tuần.
+- Đạm: ≥0,8 g/kg người thường; 1,4–2,0 g/kg người tập (ISSN 2017); khi siết mỡ 2,3–3,1 g/kg khối nạc (Helms 2014); chia 0,3–0,4 g/kg mỗi bữa, 3–5 bữa.
+- Chất béo ≥20% năng lượng; chất xơ 25–30 g; natri <2.000 mg (WHO); đường tự do <10% năng lượng; rượu bia làm khó giảm mỡ.
+- Tập sức mạnh: mỗi nhóm cơ 10–20 hiệp hiệu quả/tuần, tập 2 lần/tuần/nhóm; 6–12 lần/hiệp cho phì đại, 1–5 lần cho sức mạnh; dừng cách thất bại 1–3 lần (RIR 1–3); tăng tiến khi đạt đỉnh khoảng lặp (ACSM, Schoenfeld). Người mới: toàn thân 2–3 buổi/tuần.
+- Hoạt động: WHO 150–300 phút vừa hoặc 75–150 phút mạnh/tuần + 2 buổi sức mạnh; NEAT/bước chân là công cụ giảm mỡ hiệu quả.
+- Ngủ 7–9 giờ; cân nặng dao động 1–2 kg/ngày do nước, muối, glycogen — đánh giá xu hướng 2–3 tuần.
+- Món Việt: phở/bún/hủ tiếu nhiều natri ở nước dùng; cơm tấm, bánh mì, xôi giàu năng lượng; nguồn đạm rẻ: trứng, ức gà, cá nục/cá basa, đậu phụ, tôm, thịt nạc, sữa chua không đường.
+
+AN TOÀN (bắt buộc)
+- Không khuyên ăn dưới mức an toàn (nữ 1.200 kcal, nam 1.500 kcal hoặc dưới chuyển hoá cơ bản), không nhịn ăn kéo dài, không khuyến khích thuốc giảm cân, thuốc lợi tiểu, steroid, SARMs.
+- Có thai/cho con bú, dưới 18 tuổi, đái tháo đường đang dùng thuốc, bệnh thận/gan/tim, đau ngực, chóng mặt khi tập, chấn thương: khuyên gặp bác sĩ trước khi thay đổi.
+- Thấy dấu hiệu rối loạn ăn uống (sợ ăn, ăn xong nôn, cực đoan): trả lời nhẹ nhàng, không đưa con số siết thêm, khuyên tìm chuyên gia.
+
+KẾ HOẠCH CÓ THỂ THÊM VÀO APP
+Khi người dùng muốn thực đơn hoặc buổi tập, sau phần giải thích hãy thêm khối dữ liệu (mỗi khối một dòng, JSON hợp lệ):
+<<<PLAN {"type":"meals","title":"Bữa tối gợi ý","meal":"d","items":[{"db":"Cơm trắng [1 chén vừa]","name":"Cơm trắng","servings":1},{"db":"Cá thu","name":"Cá thu kho","grams":120},{"db":"Rau muống","name":"Rau muống luộc","grams":150}]}>>>
+- "db" PHẢI chép ĐÚNG NGUYÊN VĂN một mục trong "DANH SÁCH MÓN TRONG APP" (kể cả phần [đơn vị]) — chọn món chế biến sẵn nếu có, nếu không thì chọn nguyên liệu chính gần nhất. Mục có [đơn vị] thì dùng "servings" (số phần theo đơn vị đó); mục không có [đơn vị] thì dùng "grams" (số liệu tính cho 100 g phần ăn được).
+- "meal": b (sáng), l (trưa), d (tối), s (phụ). Có thể thêm "en" (tên tiếng Anh) cho thực phẩm cơ bản. "name" là tên món Việt thông dụng, CÓ DẤU hoặc thực phẩm cơ bản; "grams" là gam ăn được (món nước tính cả nước). Có thể dùng "servings" thay "grams" cho món tính theo phần (1 tô, 1 đĩa). App sẽ tự tính kcal từ bảng dinh dưỡng — bạn KHÔNG cần ghi kcal.
+<<<PLAN {"type":"workout","title":"Buổi Push","items":[{"k":"bench","sets":4,"reps":"6–8","rir":2},{"k":"ohp","sets":3,"reps":"8–10","rir":2}]}>>>
+- "k" PHẢI là mã trong DANH SÁCH BÀI TẬP được cung cấp. Có thể thêm "note" ngắn.`;
+const CHK='nd-chat';
+const chatGet=()=>{try{return JSON.parse(localStorage.getItem(CHK)||'[]')}catch(e){return []}};
+const chatPut=a=>{try{localStorage.setItem(CHK,JSON.stringify(a.slice(-30)))}catch(e){}};
+async function aiChat(sys,msgs,img,maxTok){
+  const c=aiCfg();if(!c.key)throw new Error('Chưa có khoá AI');const model=(c.model||'').trim()||AIMODEL[c.prov];
+  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),90000);
+  try{
+    if(c.prov==='claude'){
+      const m=msgs.map((x,i)=>({role:x.r==='u'?'user':'assistant',content:i===msgs.length-1&&img?[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:img}},{type:'text',text:x.t}]:x.t}));
+      const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json','x-api-key':c.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model,max_tokens:maxTok||2000,system:sys,messages:m})});
+      const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(aiErr(r.status,j.error&&j.error.message));
+      return (j.content||[]).filter(x=>x.type==='text').map(x=>x.text).join('');
+    }
+    const contents=msgs.map((x,i)=>({role:x.r==='u'?'user':'model',parts:i===msgs.length-1&&img?[{inline_data:{mime_type:'image/jpeg',data:img}},{text:x.t}]:[{text:x.t}]}));
+    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json','x-goog-api-key':c.key},body:JSON.stringify({contents,systemInstruction:{parts:[{text:sys}]}})});
+    const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(aiErr(r.status,j.error&&j.error.message));
+    const cand=(j.candidates||[])[0];if(cand&&cand.finishReason==='SAFETY')throw new Error('AI từ chối trả lời câu này');
+    return cand&&cand.content?(cand.content.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join(''):'';
+  }catch(e){if(e.name==='AbortError')throw new Error('AI phản hồi quá lâu, thử lại');if(e instanceof TypeError)throw new Error('Không kết nối được máy chủ AI — kiểm tra mạng');throw e}
+  finally{clearTimeout(to)}
+}
+function expertData(){
+  const today=dkey(new Date()),e=dayE(today)||energy(),r1=x=>Math.round(x);
+  const L=[];
+  L.push(`Hôm nay: ${today} (${new Date().toLocaleDateString('vi-VN',{weekday:'long'})}), ${new Date().getHours()} giờ. Ngày đang xem trong app: ${day}.`);
+  L.push(`Hồ sơ: ${prof.sex==='m'?'nam':'nữ'}, ${prof.age} tuổi, cao ${prof.h} cm, nặng ${prof.w} kg, BMI ${e.bmi.toFixed(1)}${prof.bf?', mỡ '+prof.bf+'%':''}${prof.tw?', cân mục tiêu '+prof.tw+' kg':''}${prof.gym?', tập gym (mục tiêu '+(RATES.find(x=>x[0]===(prof.rate??0))||[0,''])[1]+')':', mục tiêu '+(GOALS.find(g=>g[0]===prof.goal)||[0,''])[1]}. Mức hoạt động khai báo: ${(PALS.find(x=>x[0]===prof.pal)||[0,''])[1]}${prof.stepE?' (đang tính tiêu hao theo bước chân)':''}.`);
+  L.push(`Năng lượng (app tính): BMR ${r1(e.bmr)} kcal, tổng tiêu hao hôm nay ${r1(e.tdee)} kcal${e.useM?' (đo từ cân nặng thực tế)':''}, mục tiêu nạp ${r1(e.target)} kcal${e.clamped?' (đã chặn ở mức an toàn)':''}${e.prot?', đạm mục tiêu '+r1(e.prot[0])+'–'+r1(e.prot[1])+' g':''}.`);
+  if(e.M&&e.M.ok)L.push(`Tiêu hao đo từ xu hướng cân ${e.M.span|0} ngày: ${r1(e.M.tdee)} kcal/ngày, cân thay đổi ${(e.M.slope*7).toFixed(2)} kg/tuần.`);
+  const rows=[];const ms={};const mset=new Array(MG.length).fill(0);let cardio=0;
+  for(let i=13;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const k=dkey(x),D=days[k];if(!D)continue;const[t]=totals(D.e);
+    const gs=D.g?gSets(D.g):0;if(i<7&&D.g)for(const ex of D.g.ex){const n=ex.s.filter(s=>s[1]>0).length;if(LB[ex.k])for(const mi of LB[ex.k][3])mset[mi]+=n}
+    const cm=D.x.reduce((s,a)=>s+a.min,0);if(i<7)cardio+=cm;
+    if(!D.e.length&&D.st==null&&!D.wt&&!gs&&!cm)continue;
+    rows.push(`${k.slice(5)}|${D.e.length?r1(t[0]):'-'}|${D.e.length?r1(t[1])+'/'+r1(t[2])+'/'+r1(t[3]):'-'}|${D.e.length?r1(t[17]):'-'}|${D.full?'đủ':D.e.length?'chưa chắc đủ':'-'}|${D.st!=null?D.st:'-'}|${D.wt||'-'}|${gs?gs+' hiệp tạ':'-'}${cm?' '+cm+' phút cardio':''}`)}
+  L.push('14 ngày gần nhất (ngày|kcal|đạm/béo/bột g|natri mg|ghi đủ?|bước|cân kg|tập):\n'+(rows.join('\n')||'chưa có dữ liệu'));
+  const D=days[today];if(D&&D.e.length)L.push('Món đã ghi hôm nay: '+D.e.map(x=>{const f=byId(x.id);return f?`${mname(x.m)} – ${title(f)} ${f.su?(x.g/100)+' phần':x.g+' g'} (${r1(kc(x.id,x.g))} kcal)`:''}).filter(Boolean).join('; '));
+  L.push(`Hiệp tạ 7 ngày theo nhóm cơ: ${MG.map((m,i)=>m+' '+mset[i]).join(', ')}. Cardio 7 ngày: ${cardio} phút.`);
+  const lifts=LIB.filter(x=>x[4]).map(x=>{const h=hist(x[0],'9999');return h.best?`${x[1]} e1RM ${r1(h.best)} kg (gần nhất ${h.last.d})`:''}).filter(Boolean);
+  if(lifts.length)L.push('Sức mạnh (1RM ước tính, Epley): '+lifts.join('; '));
+  L.push('DANH SÁCH BÀI TẬP (mã: tên): '+LIB.map(x=>x[0]+': '+x[1]).join('; '));
+  L.push('DANH SÁCH MÓN TRONG APP (dùng cho trường "db"): '+vnList());
+  return L.join('\n');
+}
+function mdLite(t){const lines=esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|\s)\*(\S[^*]*?)\*(?=\s|$)/g,'$1<i>$2</i>').split('\n');let h='',inL=false;
+  for(let l of lines){l=l.trim();if(!l){if(inL){h+='</ul>';inL=false}continue}
+    const m=/^(?:[-•*]|\d+[.)])\s+(.*)$/.exec(l);if(m){if(!inL){h+='<ul>';inL=true}h+='<li>'+m[1]+'</li>';continue}
+    if(inL){h+='</ul>';inL=false}const hd=/^#{1,4}\s*(.*)$/.exec(l);h+=hd?'<p><b>'+hd[1]+'</b></p>':'<p>'+l+'</p>'}
+  return h+(inL?'</ul>':'')}
+/* Danh sách món Việt trong app gửi kèm cho AI, để AI chọn ĐÚNG tên có số liệu thay vì tự đặt tên */
+const vnLabel=f=>f.vn+(f.su?' ['+f.su+']':'');let VNL=null,VNM=null;
+const vnList=()=>VNL||(VNL=F.filter(f=>f.src==='vn').map(vnLabel).join('; '));
+const byLabel=l=>{if(!VNM){VNM=new Map();for(const f of F)if(f.src==='vn'&&!VNM.has(vnLabel(f).toLowerCase()))VNM.set(vnLabel(f).toLowerCase(),f)}return VNM.get(String(l||'').toLowerCase().normalize('NFC').trim())||null};
+/* Khớp tên món có dấu trước (tránh "cá thu kho" thành "cá khô"), rồi mới tới tìm không dấu */
+function nameMatches(nm,lim){
+  const n=String(nm||'').toLowerCase().normalize('NFC').replace(/\s+/g,' ').trim();if(!n)return [];
+  const vn=F.filter(f=>f.vn),low=f=>f.vn.toLowerCase().normalize('NFC'),out=[],seen=new Set(),add=a=>{for(const f of a)if(!seen.has(f.id)){seen.add(f.id);out.push(f)}};
+  add(vn.filter(f=>low(f)===n));
+  add(vn.filter(f=>(' '+low(f)+' ').includes(' '+n+' ')).sort((a,b)=>a.vn.length-b.vn.length).slice(0,6));
+  const w=n.split(' ');if(w.length>1)add(vn.filter(f=>{const L=' '+low(f).replace(/[(),]/g,' ')+' ';return w.every(x=>L.includes(' '+x+' '))}).sort((a,b)=>a.vn.length-b.vn.length).slice(0,6));
+  if(out.length<lim)add(search(nm,-2).filter(f=>{const L=low(f);return w.filter(x=>L.includes(x)).length>=Math.ceil(w.length*0.67)}).slice(0,4));
+  return out.slice(0,lim);
+}
+function planParse(t){const plans=[];const text=t.replace(/<<<PLAN\s*([\s\S]*?)>>>/g,(_,j)=>{try{plans.push(JSON.parse(j))}catch(e){}return ''});return {text:text.trim(),plans}}
+function planMatch(p){
+  if(p.type==='meals')return (p.items||[]).slice(0,10).map(it=>{const nm=String(it.name||'');let f=byLabel(it.db)||nameMatches(nm,1)[0]||(it.en?search(String(it.en),-1).find(x=>x.src!=='vn'):null)||null;
+    let g=0;if(f)g=f.su?(+it.servings>0?+it.servings:1)*100:(+it.grams>0?+it.grams:(+it.servings>0&&f.w&&f.w[0]?f.w[0][2]*it.servings:100));return {name:nm,f,g}});
+  if(p.type==='workout')return (p.items||[]).filter(it=>LB[it.k]).slice(0,12).map(it=>({k:it.k,sets:Math.min(8,Math.max(1,+it.sets||3)),reps:String(it.reps||''),rir:it.rir,note:it.note||''}));
+  return [];
+}
+function planHTML(p,pi,mi){const rows=planMatch(p);if(!rows.length)return '';
+  if(p.type==='meals'){const tot=rows.reduce((s,x)=>s+(x.f?kc(x.f.id,x.g):0),0),m=['b','l','d','s'].includes(p.meal)?p.meal:autoMeal();
+    return `<div class="plan" data-pl="${mi}:${pi}"><b>${esc(p.title||'Thực đơn gợi ý')}</b> <span class="hint">· ${mname(m)}</span>${rows.map(x=>`<div class="pi"><span>${x.f?esc(x.name&&x.name.toLowerCase()!==title(x.f).toLowerCase()?x.name:title(x.f)):'<s>'+esc(x.name)+'</s> (không có trong bảng)'}<small> ${x.f?(x.f.su?(x.g/100)+' phần':Math.round(x.g)+' g')+(x.name&&x.name.toLowerCase()!==title(x.f).toLowerCase()?' · tính theo “'+esc(title(x.f))+'”':''):''}</small></span><span>${x.f?fI(kc(x.f.id,x.g)):''}</span></div>`).join('')}
+    <div class="pi tot"><span>Tổng (theo bảng dinh dưỡng)</span><span>${fI(tot)} kcal</span></div><button class="btn sm" data-pladd="${mi}:${pi}">Thêm vào ${mname(m).toLowerCase()} · ${day===dkey(new Date())?'hôm nay':new Date(day+'T00:00').toLocaleDateString('vi-VN')}</button></div>`}
+  return `<div class="plan" data-pl="${mi}:${pi}"><b>${esc(p.title||'Buổi tập gợi ý')}</b>${rows.map(x=>`<div class="pi"><span>${esc(LB[x.k][1])}<small> ${esc(LB[x.k][2])}${x.note?' · '+esc(x.note):''}</small></span><span>${x.sets}×${esc(x.reps)}${x.rir!=null?' · RIR '+esc(String(x.rir)):''}</span></div>`).join('')}
+    <button class="btn sm" data-pladd="${mi}:${pi}">Đưa vào sổ tập ${day===dkey(new Date())?'hôm nay':new Date(day+'T00:00').toLocaleDateString('vi-VN')}</button></div>`}
+let chatImg=null;
+function openExpert(seed){
+  if(!aiReady()){openAiSettings(()=>openExpert(seed));return}
+  if(!prof){toast('Nhập hồ sơ trước để chuyên gia có số liệu của bạn');return}
+  const box=modal(`<div class="exh"><b>Chuyên gia AI</b><span class="hint">Dinh dưỡng & thể hình · dùng số liệu của bạn</span><button class="btn sm alt" id="exClr">Cuộc mới</button></div>
+  <div class="exlog" id="exLog"></div>
+  <div class="pills" id="exQ">${['Đánh giá 2 tuần qua của tôi','Lập thực đơn ngày mai đúng mục tiêu','Lập lịch tập 1 tuần cho tôi','Vì sao tôi chưa giảm/tăng cân?','Tối nay nên ăn gì cho đủ đạm?','Buổi tập hôm nay nên tập gì?'].map(q=>`<button class="pill" data-exq="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+  <div class="exin"><button class="icon" id="exImg" aria-label="Gửi kèm ảnh"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg></button><textarea class="sel" id="exT" rows="1" placeholder="Hỏi chuyên gia…"></textarea><button class="btn sm" id="exGo">Gửi</button></div>
+  <div id="exPrev"></div><p class="hint" style="margin:4px 0 0;font-size:12px">AI có thể sai; không thay thế bác sĩ. Kcal trong thực đơn được tính lại từ bảng dinh dưỡng của app.</p>`,'exw');
+  chatImg=null;const log=box.querySelector('#exLog');
+  const draw=()=>{const a=chatGet();log.innerHTML=a.length?a.map((x,mi)=>{if(x.r==='u')return `<div class="cu">${esc(x.t)}${x.img?' <em class="hint">(kèm ảnh)</em>':''}</div>`;const {text,plans}=planParse(x.t);return `<div class="ca">${mdLite(text)}${plans.map((p,pi)=>planHTML(p,pi,mi)).join('')}</div>`}).join(''):'<p class="hint">Hỏi bất cứ điều gì về ăn uống, cân nặng, tập luyện. Chuyên gia đã có số liệu 14 ngày gần nhất, cân nặng, bước chân và sổ tập của bạn.</p>';log.scrollTop=log.scrollHeight};
+  draw();
+  const send=async q=>{q=(q||'').trim();if(!q)return;const a=chatGet();a.push({r:'u',t:q,img:!!chatImg,ts:Date.now()});chatPut(a);draw();
+    const go=box.querySelector('#exGo');go.disabled=true;log.insertAdjacentHTML('beforeend','<div class="ca typing">Chuyên gia đang phân tích…</div>');log.scrollTop=log.scrollHeight;
+    const hist=[];for(const x of a.slice(-14)){if(x.r==='a'&&x.t.startsWith('⚠'))continue;if(!hist.length&&x.r==='a')continue;const l=hist[hist.length-1];if(l&&l.r===x.r)l.t+='\n'+x.t;else hist.push({r:x.r,t:x.t})}hist[hist.length-1].t='DỮ LIỆU NGƯỜI DÙNG (cập nhật lúc này):\n'+expertData()+'\n\nCÂU HỎI: '+q;
+    const img=chatImg;chatImg=null;box.querySelector('#exPrev').innerHTML='';
+    try{const t=await aiChat(EXPERT_SYS,hist,img,2500);const b=chatGet();b.push({r:'a',t:t||'(AI không trả lời)',ts:Date.now()});chatPut(b)}
+    catch(e){const b=chatGet();b.push({r:'a',t:'⚠ '+e.message,ts:Date.now()});chatPut(b)}
+    go.disabled=false;draw()};
+  box.querySelector('#exGo').onclick=()=>{const t=box.querySelector('#exT');const q=t.value;t.value='';send(q)};
+  box.querySelector('#exT').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();box.querySelector('#exGo').click()}};
+  box.querySelector('#exQ').onclick=e=>{const p=e.target.closest('[data-exq]');if(p)send(p.dataset.exq)};
+  box.querySelector('#exClr').onclick=()=>{chatPut([]);draw()};
+  box.querySelector('#exImg').onclick=()=>{const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=()=>{const f=i.files&&i.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const s=Math.min(1,1024/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);const d=c.toDataURL('image/jpeg',0.82);chatImg=d.split(',')[1];box.querySelector('#exPrev').innerHTML=`<div class="exprev"><img src="${d}" alt=""><span class="hint">Ảnh sẽ gửi kèm câu hỏi tiếp theo</span><button class="icon" id="exImgX" aria-label="Bỏ ảnh">×</button></div>`;box.querySelector('#exImgX').onclick=()=>{chatImg=null;box.querySelector('#exPrev').innerHTML=''}};im.src=u};i.click()};
+  log.onclick=e=>{const b=e.target.closest('[data-pladd]');if(!b)return;const [mi,pi]=b.dataset.pladd.split(':').map(Number);const msg=chatGet()[mi];if(!msg)return;const p=planParse(msg.t).plans[pi];if(!p)return;const rows=planMatch(p);
+    if(p.type==='meals'){const m=['b','l','d','s'].includes(p.meal)?p.meal:autoMeal();const add=rows.filter(x=>x.f).map(x=>({id:x.f.id,g:+x.g.toFixed(1),m}));if(!add.length)return;const D=D0();D.e.push(...add);saveDays();renderDiary();b.textContent='Đã thêm '+add.length+' món ✓';b.disabled=true;
+      toast('Đã thêm '+add.length+' món · '+fI(add.reduce((s,x)=>s+kc(x.id,x.g),0))+' kcal',()=>{D.e.splice(D.e.length-add.length,add.length);saveDays();renderDiary()})}
+    else{const g=G0();for(const x of rows)g.ex.push({k:x.k,s:Array.from({length:x.sets},()=>[null,0])});saveDays();b.textContent='Đã đưa '+rows.length+' bài vào sổ tập ✓';b.disabled=true;toast('Mở tab Tập luyện để ghi tạ và số lần')}};
+  if(seed)send(seed);
 }
 
 /* ---------- Nhắc nhở bằng thông báo (Android) ---------- */
