@@ -3,15 +3,9 @@
 "us:Alcoholic beverage, rice (sake)": {
 "wiki": "en:Sake"
 },
-"us:Alfalfa seeds": {
-"q": "alfalfa sprouts"
-},
-"us:Amaranth leaves": {
-"q": "amaranth leaves vegetable"
-},
-"us:Arrowhead": {
-"q": "arrowhead tubers Sagittaria"
-},
+"us:Alfalfa seeds": null,
+"us:Amaranth leaves": null,
+"us:Arrowhead": null,
 "us:Arrowroot": {
 "q": "arrowroot rhizome"
 },
@@ -33,9 +27,7 @@
 },
 "us:Beverages, KELLOGG'S": null,
 "us:Beverages, KRAFT": null,
-"us:Beverages, Lemonade fruit juice drink light": {
-"q": "lemonade glass"
-},
+"us:Beverages, Lemonade fruit juice drink light": null,
 "us:Beverages, MINUTE MAID": {
 "q": "orange juice glass"
 },
@@ -53,36 +45,26 @@
 "us:Beverages, The COCA-COLA company": "File:Coca Cola Flasche - Original Taste.jpg",
 "us:Beverages, UNILEVER": null,
 "us:Beverages, WENDY'S": null,
-"us:Beverages, Water with added vitamins and minerals": {
-"q": "bottled water"
-},
-"us:Beverages, aloe vera juice drink": {
-"q": "aloe vera drink"
-},
+"us:Beverages, Water with added vitamins and minerals": null,
+"us:Beverages, aloe vera juice drink": null,
 "us:Beverages, carbonated": {
 "q": "soft drink glass ice"
 },
 "us:Beverages, chocolate malt": {
 "q": "chocolate milk glass"
 },
-"us:Beverages, chocolate-flavor beverage mix": {
-"q": "hot chocolate cup"
-},
+"us:Beverages, chocolate-flavor beverage mix": null,
 "us:Beverages, orange breakfast drink": {
 "q": "orange drink glass"
 },
-"us:Beverages, rich chocolate": {
-"q": "hot chocolate cup"
-},
+"us:Beverages, rich chocolate": null,
 "us:Beverages, shake": {
 "q": "milkshake glass"
 },
 "us:Beverages, water": {
 "q": "glass of water"
 },
-"us:Bison": {
-"q": "bison meat steak"
-},
+"us:Bison": null,
 "us:Bologna": {
 "wiki": "en:Bologna sausage"
 },
@@ -92,24 +74,18 @@
 "us:Bread stuffing": {
 "q": "bread stuffing dressing dish"
 },
-"us:Bread, italian": {
-"q": "Italian bread loaf"
-},
+"us:Bread, italian": null,
 "us:Bread, multi-grain": {
 "q": "multigrain bread slices"
 },
 "us:Bread, multi-grain (includes whole-grain)": {
 "q": "multigrain bread slices"
 },
-"us:Bread, oatmeal": {
-"q": "oatmeal bread loaf"
-},
+"us:Bread, oatmeal": null,
 "us:Bread, pita": {
 "q": "pita bread"
 },
-"us:Breakfast tart": {
-"q": "toaster pastry"
-},
+"us:Breakfast tart": null,
 "us:Broccoli": {
 "q": "broccoli florets"
 },
@@ -125,9 +101,7 @@
 "us:Butterbur": {
 "q": "fuki butterbur stalks"
 },
-"us:Cabbage": {
-"q": "cabbage head vegetable"
-},
+"us:Cabbage": null,
 "us:Cake, gingerbread": {
 "q": "gingerbread cake slice"
 },
@@ -135,9 +109,7 @@
 "q": "yellow cake slice"
 },
 "us:Campbell's Pork and Beans": null,
-"us:Canada Goose": {
-"q": "roast goose"
-},
+"us:Canada Goose": null,
 "us:Candies, ALMOND JOY Candy Bar": "File:Almond-joy-broken.jpg",
 "us:Candies, HERSHEY": null,
 "us:Candies, HERSHEY'S": "File:Hershey's 1920s.jpg",
@@ -167,9 +139,7 @@
 "us:Candies, YORK Peppermint Pattie": {
 "q": "peppermint patty"
 },
-"us:Candies, carob": {
-"q": "carob chips"
-},
+"us:Candies, carob": null,
 "us:Candies, divinity": {
 "q": "divinity candy"
 },
@@ -185,9 +155,7 @@
 "us:Cardoon": {
 "q": "cardoon stalks"
 },
-"us:Carob flour": {
-"q": "carob powder"
-},
+"us:Carob flour": null,
 "us:Celeriac": {
 "q": "celeriac root"
 },
@@ -223,15 +191,11 @@
 "us:Cereals, MALT-O-MEAL": {
 "q": "hot cereal porridge bowl"
 },
-"us:Cereals, Oat Bran": {
-"q": "oat bran"
-},
+"us:Cereals, Oat Bran": null,
 "us:Cereals, QUAKER": {
 "q": "oatmeal porridge bowl"
 },
-"us:Cereals, WHEATENA": {
-"q": "hot wheat cereal porridge"
-},
+"us:Cereals, WHEATENA": null,
 "us:Cereals, oats": {
 "q": "rolled oats"
 },
@@ -262,30 +226,18 @@
 "us:Chicken patty": {
 "q": "breaded chicken patty"
 },
-"us:Chicken spread": {
-"q": "chicken salad spread"
-},
+"us:Chicken spread": null,
 "us:Chickpeas (garbanzo beans": {
 "q": "chickpeas"
 },
-"us:Chicory": {
-"q": "chicory greens leaves"
-},
-"us:Chicory roots": {
-"q": "chicory root"
-},
+"us:Chicory": null,
+"us:Chicory roots": null,
 "us:Chili": {
 "q": "chili con carne bowl"
 },
-"us:Chrysanthemum": {
-"q": "shungiku chrysanthemum greens"
-},
-"us:Chrysanthemum leaves": {
-"q": "shungiku chrysanthemum greens"
-},
-"us:Cookies, sugar wafer": {
-"q": "sugar wafer cookies"
-},
+"us:Chrysanthemum": null,
+"us:Chrysanthemum leaves": null,
+"us:Cookies, sugar wafer": null,
 "us:Corn": {
 "q": "sweet corn cob"
 },
@@ -295,67 +247,35 @@
 "us:Corn flour": {
 "q": "corn flour"
 },
-"us:Corn grain": {
-"q": "dried corn kernels"
-},
-"us:Crabapples": {
-"q": "crabapple fruit"
-},
-"us:Cracker meal": {
-"q": "cracker crumbs"
-},
+"us:Corn grain": null,
+"us:Crabapples": null,
+"us:Cracker meal": null,
 "us:Crackers, crispbread": {
 "q": "crispbread"
 },
-"us:Crackers, matzo": {
-"q": "matzo"
-},
-"us:Cranberries": {
-"q": "cranberries fruit"
-},
+"us:Crackers, matzo": null,
+"us:Cranberries": null,
 "us:Cream, half and half": {
 "q": "half and half cream pitcher"
 },
-"us:Cress": {
-"q": "garden cress"
-},
-"us:Crustaceans, crab": {
-"q": "cooked crab"
-},
-"us:Crustaceans, crayfish": {
-"q": "boiled crayfish"
-},
-"us:Crustaceans, lobster": {
-"q": "cooked lobster"
-},
+"us:Cress": null,
+"us:Crustaceans, crab": null,
+"us:Crustaceans, crayfish": null,
+"us:Crustaceans, lobster": null,
 "us:Crustaceans, shrimp": {
 "q": "cooked shrimp"
 },
-"us:Crustaceans, spiny lobster": {
-"q": "cooked spiny lobster"
-},
+"us:Crustaceans, spiny lobster": null,
 "us:Currants": {
 "q": "red currants"
 },
-"us:Custard-apple": {
-"q": "custard apple fruit"
-},
-"us:Dandelion greens": {
-"q": "dandelion greens"
-},
-"us:Dock": {
-"q": "sorrel leaves"
-},
+"us:Custard-apple": null,
+"us:Dandelion greens": null,
+"us:Dock": null,
 "us:Dove": null,
-"us:Egg": {
-"q": "chicken eggs"
-},
-"us:Egg Mix": {
-"q": "powdered egg"
-},
-"us:Eggs": {
-"q": "chicken eggs"
-},
+"us:Egg": null,
+"us:Egg Mix": null,
+"us:Eggs": null,
 "us:Emu": null,
 "us:Eppaw": null,
 "us:Fat": {
@@ -379,36 +299,20 @@
 "us:Fish, bluefish": {
 "q": "bluefish fillet"
 },
-"us:Fish, carp": {
-"q": "carp fish fresh"
-},
-"us:Fish, catfish": {
-"q": "catfish fillet"
-},
-"us:Fish, cisco": {
-"q": "cisco fish"
-},
-"us:Fish, drum": {
-"q": "red drum fish"
-},
-"us:Fish, eel": {
-"q": "eel fish fresh"
-},
+"us:Fish, carp": null,
+"us:Fish, catfish": null,
+"us:Fish, cisco": null,
+"us:Fish, drum": null,
+"us:Fish, eel": null,
 "us:Fish, halibut": {
 "q": "halibut fillet"
 },
-"us:Fish, herring": {
-"q": "herring fish fresh"
-},
+"us:Fish, herring": null,
 "us:Fish, lingcod": {
 "q": "lingcod fish"
 },
-"us:Fish, ocean perch": {
-"q": "ocean perch fish fresh"
-},
-"us:Fish, pompano": {
-"q": "pompano fish"
-},
+"us:Fish, ocean perch": null,
+"us:Fish, pompano": null,
 "us:Fish, pout": null,
 "us:Fish, roughy": {
 "q": "orange roughy fillet"
@@ -431,18 +335,12 @@
 "us:Fish, sucker": {
 "q": "white sucker fish"
 },
-"us:Fish, tuna": {
-"q": "tuna steak raw"
-},
-"us:Fish, whiting": {
-"q": "whiting fish"
-},
+"us:Fish, tuna": null,
+"us:Fish, whiting": null,
 "us:Flan": {
 "q": "flan caramel custard"
 },
-"us:Fungi": {
-"q": "wood ear mushroom"
-},
+"us:Fungi": null,
 "us:Game meat, antelope": null,
 "us:Game meat, bear": null,
 "us:Game meat, beaver": null,
@@ -468,12 +366,8 @@
 "us:Ginger root": {
 "q": "ginger root rhizome"
 },
-"us:Goat": {
-"q": "goat meat raw"
-},
-"us:Gourd": {
-"q": "calabash bottle gourd vegetable"
-},
+"us:Goat": null,
+"us:Gourd": null,
 "us:Granola bar": {
 "q": "granola bar"
 },
@@ -486,13 +380,9 @@
 "us:Horseradish": {
 "q": "horseradish root"
 },
-"us:Hyacinth beans": {
-"q": "hyacinth bean pods"
-},
+"us:Hyacinth beans": null,
 "us:Ice creams, BREYERS": null,
-"us:Ice creams, regular": {
-"q": "vanilla ice cream scoop"
-},
+"us:Ice creams, regular": null,
 "us:Incaparina": null,
 "us:Jellyfish": {
 "q": "jellyfish salad"
@@ -503,15 +393,11 @@
 "us:Jujube": {
 "q": "jujube fruit"
 },
-"us:Jute": {
-"q": "jute leaves molokhia"
-},
+"us:Jute": null,
 "us:Kiwifruit": {
 "q": "kiwifruit cut"
 },
-"us:Leeks": {
-"q": "leeks vegetable"
-},
+"us:Leeks": null,
 "us:Lemon grass (citronella)": {
 "q": "lemongrass stalks"
 },
@@ -521,9 +407,7 @@
 "us:Lemons": {
 "q": "lemons fruit"
 },
-"us:Lettuce": {
-"q": "lettuce head"
-},
+"us:Lettuce": null,
 "us:Lime juice": {
 "q": "lime juice"
 },
@@ -533,21 +417,15 @@
 "us:Litchis": {
 "q": "lychee fruit"
 },
-"us:Loganberries": {
-"q": "loganberries"
-},
+"us:Loganberries": null,
 "us:Longans": {
 "q": "longan fruit"
 },
 "us:Lotus root": {
 "q": "lotus root sliced"
 },
-"us:Lupins": {
-"q": "lupini beans"
-},
-"us:Malt beverage": {
-"q": "malt drink"
-},
+"us:Lupins": null,
+"us:Malt beverage": null,
 "us:Mango nectar": {
 "q": "mango juice glass"
 },
@@ -560,27 +438,17 @@
 "us:Milk, canned": {
 "q": "condensed milk"
 },
-"us:Milk, sheep": {
-"q": "glass of milk"
-},
-"us:Milk, whole": {
-"q": "glass of milk"
-},
+"us:Milk, sheep": null,
+"us:Milk, whole": null,
 "us:Millet": {
 "q": "millet grains"
 },
-"us:Millet flour": {
-"q": "millet flour"
-},
+"us:Millet flour": null,
 "us:Mollusks, abalone": {
 "q": "abalone cooked"
 },
-"us:Mollusks, conch": {
-"q": "conch meat"
-},
-"us:Mollusks, cuttlefish": {
-"q": "cuttlefish cooked"
-},
+"us:Mollusks, conch": null,
+"us:Mollusks, cuttlefish": null,
 "us:Mollusks, octopus": {
 "q": "cooked octopus"
 },
@@ -590,18 +458,10 @@
 "us:Mollusks, squid": {
 "q": "calamari"
 },
-"us:Mulberries": {
-"q": "mulberries fruit"
-},
-"us:Mushroom": {
-"q": "white button mushrooms"
-},
-"us:Mushrooms": {
-"q": "white button mushrooms"
-},
-"us:Mustard greens": {
-"q": "mustard greens"
-},
+"us:Mulberries": null,
+"us:Mushroom": null,
+"us:Mushrooms": null,
+"us:Mustard greens": null,
 "us:Mustard spinach": {
 "q": "komatsuna"
 },
@@ -611,67 +471,39 @@
 "us:New zealand spinach": {
 "q": "New Zealand spinach"
 },
-"us:Noodles, chinese": {
-"q": "chow mein noodles"
-},
+"us:Noodles, chinese": null,
 "us:Noodles, egg": {
 "q": "egg noodles"
 },
-"us:Noodles, flat": {
-"q": "flat rice noodles"
-},
-"us:Nuts, acorn flour": {
-"q": "acorn flour"
-},
-"us:Nuts, acorns": {
-"q": "acorns"
-},
+"us:Noodles, flat": null,
+"us:Nuts, acorn flour": null,
+"us:Nuts, acorns": null,
 "us:Nuts, brazilnuts": {
 "q": "brazil nuts"
 },
-"us:Nuts, cashew nuts": {
-"q": "cashew nuts"
-},
-"us:Nuts, chestnuts": {
-"q": "roasted chestnuts"
-},
-"us:Nuts, ginkgo nuts": {
-"q": "ginkgo nuts"
-},
+"us:Nuts, cashew nuts": null,
+"us:Nuts, chestnuts": null,
+"us:Nuts, ginkgo nuts": null,
 "us:Nuts, macadamia nuts": {
 "q": "macadamia nuts"
 },
 "us:Nuts, pecans": {
 "q": "pecans"
 },
-"us:Oat bran": {
-"q": "oat bran"
-},
-"us:Oat flour": {
-"q": "oat flour"
-},
+"us:Oat bran": null,
+"us:Oat flour": null,
 "us:Oats": {
 "q": "rolled oats"
 },
-"us:Oil, almond": {
-"q": "almond oil"
-},
+"us:Oil, almond": null,
 "us:Oil, babassu": null,
-"us:Oil, hazelnut": {
-"q": "hazelnut oil"
-},
+"us:Oil, hazelnut": null,
 "us:Oil, mustard": {
 "q": "mustard oil bottle"
 },
-"us:Okra": {
-"q": "okra pods"
-},
-"us:Olives": {
-"q": "olives bowl"
-},
-"us:Orange-grapefruit juice": {
-"q": "grapefruit juice glass"
-},
+"us:Okra": null,
+"us:Olives": null,
+"us:Orange-grapefruit juice": null,
 "us:Ostrich": null,
 "us:Papaya": {
 "q": "papaya fruit cut"
@@ -679,27 +511,19 @@
 "us:Papayas": {
 "q": "papaya fruit cut"
 },
-"us:Parsnips": {
-"q": "parsnips"
-},
+"us:Parsnips": null,
 "us:Passion-fruit": {
 "q": "passion fruit cut"
 },
 "us:Pasta, cooked": {
 "q": "cooked spaghetti"
 },
-"us:Peanut flour": {
-"q": "peanut flour"
-},
+"us:Peanut flour": null,
 "us:Peas": {
 "q": "green peas"
 },
-"us:Pepper": {
-"q": "bell peppers"
-},
-"us:Peppers": {
-"q": "bell peppers"
-},
+"us:Pepper": null,
+"us:Peppers": null,
 "us:Pheasant": null,
 "us:Pickles": {
 "q": "pickles jar cucumber"
@@ -708,12 +532,8 @@
 "us:Pie, chocolate mousse": {
 "q": "chocolate mousse pie"
 },
-"us:Pigeon peas (red gram)": {
-"q": "pigeon peas"
-},
-"us:Pigeonpeas": {
-"q": "pigeon peas"
-},
+"us:Pigeon peas (red gram)": null,
+"us:Pigeonpeas": null,
 "us:Pork and turkey sausage": {
 "q": "breakfast sausage links"
 },
@@ -724,9 +544,7 @@
 "q": "potato soup bowl"
 },
 "us:Poultry": null,
-"us:Prickly pears": {
-"q": "prickly pear fruit"
-},
+"us:Prickly pears": null,
 "us:Protein supplement": {
 "q": "protein powder scoop"
 },
@@ -748,12 +566,8 @@
 "us:Quinces": {
 "q": "quince fruit"
 },
-"us:Quinoa": {
-"q": "quinoa seeds"
-},
-"us:Radish seeds": {
-"q": "radish sprouts"
-},
+"us:Quinoa": null,
+"us:Radish seeds": null,
 "us:Rolls": {
 "q": "dinner rolls"
 },
@@ -765,66 +579,40 @@
 "us:Rye flour": {
 "q": "rye flour"
 },
-"us:Rye grain": {
-"q": "rye grain"
-},
+"us:Rye grain": null,
 "us:Salmon": {
 "q": "salmon fillet"
 },
-"us:Salsify": {
-"q": "salsify root"
-},
+"us:Salsify": null,
 "us:Salt": {
 "q": "table salt"
 },
-"us:Sandwich spread": {
-"q": "sandwich spread jar"
-},
-"us:Sauce, barbecue": {
-"q": "barbecue sauce bowl"
-},
+"us:Sandwich spread": null,
+"us:Sauce, barbecue": null,
 "us:Sauce, enchilada": {
 "q": "enchilada sauce"
 },
-"us:Sauce, horseradish": {
-"q": "horseradish sauce"
-},
-"us:Sauce, pizza": {
-"q": "pizza sauce"
-},
+"us:Sauce, horseradish": null,
+"us:Sauce, pizza": null,
 "us:Sauce, sweet and sour": {
 "q": "sweet and sour sauce"
 },
-"us:Sauerkraut": {
-"q": "sauerkraut"
-},
+"us:Sauerkraut": null,
 "us:Seaweed": {
 "q": "wakame seaweed food"
 },
-"us:Seeds, flaxseed": {
-"q": "flax seeds"
-},
-"us:Seeds, hemp seed": {
-"q": "hulled hemp seeds"
-},
-"us:Seeds, sesame seeds": {
-"q": "sesame seeds"
-},
+"us:Seeds, flaxseed": null,
+"us:Seeds, hemp seed": null,
+"us:Seeds, sesame seeds": null,
 "us:Shake": {
 "q": "milkshake glass"
 },
 "us:Sherbet": {
 "q": "sherbet scoop"
 },
-"us:Shortening bread": {
-"q": "vegetable shortening"
-},
-"us:Shortening cake mix": {
-"q": "vegetable shortening"
-},
-"us:Snacks, bagel chips": {
-"q": "bagel chips"
-},
+"us:Shortening bread": null,
+"us:Shortening cake mix": null,
+"us:Snacks, bagel chips": null,
 "us:Snacks, beef sticks": {
 "q": "beef sticks snack"
 },
@@ -832,27 +620,19 @@
 "us:Snacks, corn cakes": {
 "q": "corn cakes puffed"
 },
-"us:Snacks, fruit leather": {
-"q": "fruit leather"
-},
+"us:Snacks, fruit leather": null,
 "us:Snacks, peas": {
 "q": "roasted pea snack"
 },
-"us:Snacks, pita chips": {
-"q": "pita chips"
-},
+"us:Snacks, pita chips": null,
 "us:Snacks, plantain chips": {
 "q": "plantain chips"
 },
-"us:Snacks, pork skins": {
-"q": "pork rinds chicharron"
-},
+"us:Snacks, pork skins": null,
 "us:Snacks, taro chips": {
 "q": "taro chips"
 },
-"us:Sorghum flour": {
-"q": "sorghum flour"
-},
+"us:Sorghum flour": null,
 "us:Sorghum grain": {
 "q": "sorghum grain"
 },
@@ -877,9 +657,7 @@
 "us:Soup, chicken mushroom chowder": {
 "q": "cream of mushroom soup"
 },
-"us:Soup, chunky beef": {
-"q": "beef stew soup"
-},
+"us:Soup, chunky beef": null,
 "us:Soup, chunky vegetable": {
 "q": "vegetable soup bowl"
 },
@@ -895,9 +673,7 @@
 "us:Soup, mushroom with beef stock": {
 "q": "mushroom soup bowl"
 },
-"us:Soup, stock": {
-"q": "soup stock broth"
-},
+"us:Soup, stock": null,
 "us:Soup, tomato bisque": {
 "q": "tomato bisque"
 },
@@ -907,12 +683,8 @@
 "us:Soup, turkey vegetable": {
 "q": "turkey vegetable soup"
 },
-"us:Soursop": {
-"q": "soursop fruit cut"
-},
-"us:Soy flour": {
-"q": "soy flour"
-},
+"us:Soursop": null,
+"us:Soy flour": null,
 "us:Soybean": {
 "q": "dry soybeans"
 },
@@ -922,30 +694,20 @@
 "us:Spaghetti with meat sauce": {
 "q": "spaghetti bolognese"
 },
-"us:Spelt": {
-"q": "spelt grains"
-},
+"us:Spelt": null,
 "us:Spices, allspice": {
 "q": "allspice berries"
 },
-"us:Spices, anise seed": {
-"q": "anise seeds"
-},
-"us:Spices, caraway seed": {
-"q": "caraway seeds"
-},
+"us:Spices, anise seed": null,
+"us:Spices, caraway seed": null,
 "us:Spices, celery seed": {
 "q": "celery seeds"
 },
 "us:Spices, cloves": {
 "q": "cloves spice"
 },
-"us:Spices, coriander leaf": {
-"q": "dried coriander leaves"
-},
-"us:Spices, fennel seed": {
-"q": "fennel seeds"
-},
+"us:Spices, coriander leaf": null,
+"us:Spices, fennel seed": null,
 "us:Spices, ginger": {
 "q": "ground ginger powder"
 },
@@ -980,37 +742,21 @@
 "us:Sweet Potatoes": {
 "q": "sweet potatoes"
 },
-"us:Sweet potato leaves": {
-"q": "sweet potato leaves"
-},
-"us:Tamarinds": {
-"q": "tamarind pods"
-},
-"us:Tangerine juice": {
-"q": "tangerine juice"
-},
+"us:Sweet potato leaves": null,
+"us:Tamarinds": null,
+"us:Tangerine juice": null,
 "us:Tangerines": {
 "q": "tangerines"
 },
-"us:Taro": {
-"q": "taro root"
-},
-"us:Teff": {
-"q": "teff grain"
-},
-"us:Topping": {
-"q": "ice cream topping sauce"
-},
-"us:Toppings": {
-"q": "ice cream topping sauce"
-},
+"us:Taro": null,
+"us:Teff": null,
+"us:Topping": null,
+"us:Toppings": null,
 "us:Tree fern": null,
 "us:Triticale": {
 "q": "triticale grain"
 },
-"us:Turkey sausage": {
-"q": "turkey sausage"
-},
+"us:Turkey sausage": null,
 "us:Turnip greens": {
 "q": "turnip greens"
 },
@@ -1019,12 +765,8 @@
 },
 "us:Turtle": null,
 "us:USDA Commodity": null,
-"us:Veal": {
-"q": "veal meat raw"
-},
-"us:Vegetables": {
-"q": "mixed vegetables"
-},
+"us:Veal": null,
+"us:Vegetables": null,
 "us:Vitasoy USA": null,
 "us:Vitasoy USA Azumaya": null,
 "us:Vitasoy USA Nasoya": null,
@@ -1037,33 +779,17 @@
 "us:Waxgourd": {
 "q": "winter melon wax gourd"
 },
-"us:Wheat": {
-"q": "wheat grains"
-},
-"us:Wheat germ": {
-"q": "wheat germ"
-},
-"us:Wild rice": {
-"q": "wild rice grains"
-},
-"us:Winged bean": {
-"q": "winged bean pods"
-},
+"us:Wheat": null,
+"us:Wheat germ": null,
+"us:Wild rice": null,
+"us:Winged bean": null,
 "us:Winged bean leaves": {
 "q": "winged bean leaves"
 },
-"us:Winged bean tuber": {
-"q": "winged bean pods"
-},
-"us:Winged beans": {
-"q": "winged bean pods"
-},
-"us:Wonton wrappers (includes egg roll wrappers)": {
-"q": "wonton wrappers"
-},
-"us:Yambean (jicama)": {
-"q": "jicama"
-},
+"us:Winged bean tuber": null,
+"us:Winged beans": null,
+"us:Wonton wrappers (includes egg roll wrappers)": null,
+"us:Yambean (jicama)": null,
 "us:Yardlong bean": {
 "q": "yardlong beans"
 },
@@ -1073,24 +799,12 @@
 "us:Yautia (tannier)": {
 "q": "malanga root"
 },
-"us:Yogurt, fruit": {
-"q": "fruit yogurt cup"
-},
-"us:Yogurt, vanilla": {
-"q": "vanilla yogurt"
-},
-"vn:Ba tê": {
-"q": "pâté gan"
-},
-"vn:Bánh bèo": {
-"q": "bánh bèo"
-},
-"vn:Bánh bột lọc": {
-"q": "bánh bột lọc"
-},
-"vn:Bánh cay": {
-"q": "bánh cay"
-},
+"us:Yogurt, fruit": null,
+"us:Yogurt, vanilla": null,
+"vn:Ba tê": null,
+"vn:Bánh bèo": null,
+"vn:Bánh bột lọc": null,
+"vn:Bánh cay": null,
 "vn:Bánh chay": {
 "q": "bánh chay"
 },
@@ -1112,12 +826,8 @@
 "vn:Bánh quẩy": {
 "q": "quẩy youtiao"
 },
-"vn:Bánh quế": {
-"q": "bánh quế"
-},
-"vn:Bánh trôi": {
-"q": "bánh trôi nước"
-},
+"vn:Bánh quế": null,
+"vn:Bánh trôi": null,
 "vn:Bánh tẻ": null,
 "vn:Bún": {
 "q": "bún tươi rice vermicelli"
@@ -1128,15 +838,11 @@
 "vn:Bơ": {
 "q": "butter block"
 },
-"vn:Bơ #phần": {
-"q": "avocado fruit halves"
-},
+"vn:Bơ #phần": null,
 "vn:Bầu": {
 "q": "calabash bottle gourd vegetable"
 },
-"vn:Bầu dục bò": {
-"q": "beef kidney raw"
-},
+"vn:Bầu dục bò": null,
 "vn:Bầu dục lợn": {
 "q": "pork kidney raw"
 },
@@ -1144,13 +850,9 @@
 "vn:Bột dong lọc": {
 "q": "arrowroot starch powder"
 },
-"vn:Canh bầu": {
-"q": "canh bầu"
-},
+"vn:Canh bầu": null,
 "vn:Canh kiểm": null,
-"vn:Canh mướp": {
-"q": "luffa soup"
-},
+"vn:Canh mướp": null,
 "vn:Chanh": {
 "q": "lime fruit"
 },
@@ -1181,12 +883,8 @@
 "q": "cooked mud crab"
 },
 "vn:Cua đồng": null,
-"vn:Cà chua": {
-"q": "tomatoes"
-},
-"vn:Cà pháo": {
-"q": "Thai eggplant small white"
-},
+"vn:Cà chua": null,
+"vn:Cà pháo": null,
 "vn:Cá dầu": null,
 "vn:Cá hồi": {
 "q": "salmon fillet"
@@ -1195,9 +893,7 @@
 "q": "fresh sardines"
 },
 "vn:Cá mối": null,
-"vn:Cá ngừ": {
-"q": "tuna steak raw"
-},
+"vn:Cá ngừ": null,
 "vn:Cá nạc": null,
 "vn:Cá thu": {
 "q": "Spanish mackerel fish"
@@ -1208,12 +904,8 @@
 "vn:Cá trê": null,
 "vn:Cá đối kho": null,
 "vn:Cá đồng tiền": null,
-"vn:Cóc": {
-"q": "ambarella fruit"
-},
-"vn:Cải cúc": {
-"q": "shungiku chrysanthemum greens"
-},
+"vn:Cóc": null,
+"vn:Cải cúc": null,
 "vn:Cải soong": {
 "q": "watercress"
 },
@@ -1232,18 +924,12 @@
 "vn:Củ sắn": {
 "en": true
 },
-"vn:Củ sắn dây": {
-"en": true
-},
+"vn:Củ sắn dây": null,
 "vn:Củ từ": {
 "en": true
 },
-"vn:Củ đậu": {
-"q": "jicama"
-},
-"vn:Dâu gia": {
-"en": true
-},
+"vn:Củ đậu": null,
+"vn:Dâu gia": null,
 "vn:Dầu cọ": {
 "q": "palm oil"
 },
@@ -1253,9 +939,7 @@
 "vn:Dầu đậu tương": {
 "q": "soybean oil"
 },
-"vn:Dứa hộp": {
-"q": "canned pineapple"
-},
+"vn:Dứa hộp": null,
 "vn:Dứa ta": {
 "q": "pineapple fruit cut"
 },
@@ -1268,30 +952,20 @@
 "vn:Ghẹ": {
 "q": "cooked blue swimming crab"
 },
-"vn:Gioi": {
-"q": "wax apple fruit"
-},
+"vn:Gioi": null,
 "vn:Giá đậu tương": {
 "q": "soybean sprouts"
 },
 "vn:Giá đậu xanh": {
 "q": "mung bean sprouts"
 },
-"vn:Hoa lý": {
-"q": "Telosma cordata flowers"
-},
-"vn:Hạt dẻ to": {
-"q": "roasted chestnuts"
-},
-"vn:Hạt đen": {
-"en": true
-},
+"vn:Hoa lý": null,
+"vn:Hạt dẻ to": null,
+"vn:Hạt đen": null,
 "vn:Hải sâm": {
 "q": "sea cucumber food"
 },
-"vn:Hến": {
-"q": "Corbicula clams"
-},
+"vn:Hến": null,
 "vn:Hồng xiêm": {
 "q": "sapodilla fruit cut"
 },
@@ -1307,12 +981,8 @@
 "vn:Khoai mì": {
 "q": "cassava root"
 },
-"vn:Khoai môn": {
-"q": "taro root"
-},
-"vn:Khoai nước": {
-"q": "taro root"
-},
+"vn:Khoai môn": null,
+"vn:Khoai nước": null,
 "vn:Kiệu muối": {
 "q": "pickled shallots"
 },
@@ -1322,9 +992,7 @@
 "vn:Kẹo dừa": {
 "q": "coconut candy Bến Tre"
 },
-"vn:Kẹo sữa": {
-"q": "milk candy"
-},
+"vn:Kẹo sữa": null,
 "vn:Lá me": {
 "q": "tamarind leaves"
 },
@@ -1358,9 +1026,7 @@
 "vn:Măng khô": {
 "q": "dried bamboo shoots"
 },
-"vn:Măng tre": {
-"q": "bamboo shoots"
-},
+"vn:Măng tre": null,
 "vn:Mơ": {
 "q": "apricot fruit"
 },
@@ -1380,21 +1046,15 @@
 "vn:Mứt cam có vỏ": {
 "q": "candied orange peel"
 },
-"vn:Mứt chuối": {
-"q": "candied banana"
-},
+"vn:Mứt chuối": null,
 "vn:Mứt dứa": {
 "q": "candied pineapple"
 },
-"vn:Mứt lạc": {
-"q": "peanut candy"
-},
+"vn:Mứt lạc": null,
 "vn:Ngải cứu": {
 "q": "mugwort leaves"
 },
-"vn:Nho Mỹ": {
-"q": "red grapes"
-},
+"vn:Nho Mỹ": null,
 "vn:Nhãn": {
 "q": "longan fruit"
 },
@@ -1407,16 +1067,12 @@
 "vn:Nhãn tiêu": {
 "q": "longan fruit"
 },
-"vn:Nhót": {
-"q": "Elaeagnus fruit"
-},
+"vn:Nhót": null,
 "vn:Nhút": null,
 "vn:Nước dừa non tươi": {
 "q": "coconut water drink"
 },
-"vn:Nước khoáng": {
-"q": "mineral water bottle"
-},
+"vn:Nước khoáng": null,
 "vn:Nước rau má": {
 "q": "pennywort juice"
 },
@@ -1426,19 +1082,13 @@
 "vn:Nấm hương tươi": {
 "q": "fresh shiitake mushrooms"
 },
-"vn:Nấm thường tươi": {
-"q": "white button mushrooms"
-},
+"vn:Nấm thường tươi": null,
 "vn:Phổi lợn": null,
 "vn:Quít": {
 "q": "mandarin orange fruit"
 },
-"vn:Quả bơ vỏ tím": {
-"q": "avocado fruit halves"
-},
-"vn:Quả bơ vỏ xanh": {
-"q": "avocado fruit halves"
-},
+"vn:Quả bơ vỏ tím": null,
+"vn:Quả bơ vỏ xanh": null,
 "vn:Quả cọ tươi": null,
 "vn:Quả dọc": null,
 "vn:Quả kiwi": {
@@ -1448,22 +1098,14 @@
 "q": "canistel fruit"
 },
 "vn:Quả đại hái tươi": null,
-"vn:Rau khoai lang": {
-"q": "sweet potato leaves"
-},
+"vn:Rau khoai lang": null,
 "vn:Riềng": {
 "q": "galangal root"
 },
 "vn:Sâm bổ lượng": null,
-"vn:Sò": {
-"q": "blood cockles"
-},
-"vn:Sơ ri": {
-"q": "acerola cherries"
-},
-"vn:Sắn khô": {
-"q": "dried cassava chips"
-},
+"vn:Sò": null,
+"vn:Sơ ri": null,
+"vn:Sắn khô": null,
 "vn:Sữa hộp Cô gái Hà lan": {
 "q": "evaporated milk can"
 },
@@ -1477,21 +1119,13 @@
 "vn:Thạch dừa": {
 "q": "nata de coco"
 },
-"vn:Thịt bò hộp": {
-"q": "canned corned beef"
-},
+"vn:Thịt bò hộp": null,
 "vn:Thịt bò khô": {
 "q": "beef jerky"
 },
-"vn:Thịt dê, nạc": {
-"q": "goat meat raw"
-},
-"vn:Thịt gà hộp": {
-"q": "canned chicken meat"
-},
-"vn:Thịt lợn hộp": {
-"q": "canned luncheon meat"
-},
+"vn:Thịt dê, nạc": null,
+"vn:Thịt gà hộp": null,
+"vn:Thịt lợn hộp": null,
 "vn:Thịt lợn mỡ": {
 "q": "pork fatback"
 },
@@ -1501,59 +1135,35 @@
 "vn:Thịt lợn nửa nạc, nửa mỡ": {
 "q": "raw pork belly"
 },
-"vn:Thịt lợn, thịt bò xay hộp": {
-"q": "ground meat raw"
-},
+"vn:Thịt lợn, thịt bò xay hộp": null,
 "vn:Thịt thỏ rừng": null,
-"vn:Thịt trâu": {
-"q": "water buffalo meat"
-},
-"vn:Thịt trâu bắp": {
-"q": "water buffalo meat"
-},
-"vn:Thịt trâu cổ": {
-"q": "water buffalo meat"
-},
-"vn:Thịt trâu thăn": {
-"q": "water buffalo meat"
-},
-"vn:Thịt trâu đùi": {
-"q": "water buffalo meat"
-},
-"vn:Tim bò": {
-"q": "beef heart raw"
-},
+"vn:Thịt trâu": null,
+"vn:Thịt trâu bắp": null,
+"vn:Thịt trâu cổ": null,
+"vn:Thịt trâu thăn": null,
+"vn:Thịt trâu đùi": null,
+"vn:Tim bò": null,
 "vn:Trai": {
 "q": "freshwater mussels"
 },
 "vn:Trứng chim cút": {
 "q": "quail eggs"
 },
-"vn:Trứng cá": {
-"q": "fish roe"
-},
+"vn:Trứng cá": null,
 "vn:Trứng cút": {
 "q": "quail eggs"
 },
-"vn:Trứng vịt": {
-"q": "duck eggs"
-},
+"vn:Trứng vịt": null,
 "vn:Táo tây": {
 "q": "apples fruit"
 },
-"vn:Tôm biển": {
-"q": "raw shrimp"
-},
-"vn:Tôm đồng": {
-"q": "river prawns"
-},
+"vn:Tôm biển": null,
+"vn:Tôm đồng": null,
 "vn:Tương ngô": null,
 "vn:Tỏi ta": {
 "q": "garlic bulbs"
 },
-"vn:Tỏi tây": {
-"q": "leeks vegetable"
-},
+"vn:Tỏi tây": null,
 "vn:Vú sữa": {
 "q": "star apple fruit cut"
 },
@@ -1566,15 +1176,11 @@
 "vn:Vải đóng hộp": {
 "q": "canned lychee"
 },
-"vn:Vừng": {
-"q": "sesame seeds"
-},
+"vn:Vừng": null,
 "vn:Xoài": {
 "q": "mango fruit"
 },
-"vn:Xôi đậu xanh": {
-"q": "xôi đậu xanh"
-},
+"vn:Xôi đậu xanh": null,
 "vn:Óc lợn": null,
 "vn:Đu đủ": {
 "q": "papaya fruit cut"
@@ -1582,9 +1188,7 @@
 "vn:Đào": {
 "q": "peach fruit"
 },
-"vn:Đường kính": {
-"q": "white granulated sugar"
-},
+"vn:Đường kính": null,
 "vn:Đậu cô ve": {
 "q": "green beans"
 },
@@ -1594,21 +1198,15 @@
 "vn:Đậu phụ nướng": {
 "q": "grilled tofu"
 },
-"vn:Đậu rồng": {
-"q": "winged bean pods"
-},
-"vn:Đậu trắng hạt": {
-"q": "white beans dry"
-},
+"vn:Đậu rồng": null,
+"vn:Đậu trắng hạt": null,
 "vn:Đậu trứng cuốc": {
 "q": "pinto beans"
 },
 "vn:Đậu tương": {
 "q": "dry soybeans"
 },
-"vn:Đậu xanh": {
-"q": "mung beans"
-},
+"vn:Đậu xanh": null,
 "vn:Đậu đen": {
 "q": "black beans dry"
 },
@@ -1621,13 +1219,7 @@
 "vn:Ốc vặn": {
 "q": "river snails food"
 },
-"vn:Ớt vàng to": {
-"q": "yellow bell pepper"
-},
-"vn:Ớt xanh to": {
-"q": "green bell pepper"
-},
-"vn:Ớt đỏ to": {
-"q": "red bell pepper"
-}
+"vn:Ớt vàng to": null,
+"vn:Ớt xanh to": null,
+"vn:Ớt đỏ to": null
 }
