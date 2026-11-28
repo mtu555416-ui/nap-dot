@@ -16,3 +16,4 @@ ios/DerivedData/
 www/sync.js
 www/firebase-config.js
 .DS_Store
+scripts/__pycache__/
