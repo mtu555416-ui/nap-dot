@@ -20,7 +20,9 @@ NATIVE = """(()=>{let st={on:true},loc=true,run=false,t0=0;window.Capacitor={isN
  Track:{status:async()=>({running:run,fine:loc,meters:run?1234:0,seconds:run?600:0,steps:run?1650:0,accuracy:6,start:t0}),perms:async()=>({fine:true}),start:async()=>{run=true;t0=Date.now();return {running:true,meters:0,seconds:0,steps:0,accuracy:-1}},stop:async()=>{run=false;return {running:false,meters:1500,seconds:900,steps:2100,accuracy:5,start:t0}}},
  LocalNotifications:{checkPermissions:async()=>({display:'granted'}),requestPermissions:async()=>({display:'granted'}),schedule:async(o)=>{window.__noti=o},cancel:async()=>{}},
  GDrive:{authorize:async()=>{throw Object.assign(new Error('App chưa được đăng ký với Google (cần tạo OAuth client Android)'),{code:'10'})}},
- Filesystem:{writeFile:async()=>({uri:'file:///x.json'})},Share:{share:async()=>({})}}};})()"""
+ Filesystem:{writeFile:async()=>({uri:'file:///x.json'})},Share:{share:async()=>({})},
+ Scan:{scan:async()=>({code:window.__scanCode||'8934563138165'})},
+ Health:{isAvailable:async()=>({available:true,platform:'android'}),requestAuthorization:async()=>({readAuthorized:['steps','weight'],readDenied:[]}),openHealthConnectSettings:async()=>{},queryAggregated:async(o)=>{const d=new Date();d.setHours(0,0,0,0);return {samples:[{startDate:d.toISOString(),value:12345}]}},readSamples:async()=>({samples:[{startDate:new Date().toISOString(),value:61.2,unit:'kilogram'}]})}}};})()"""
 AI = {'mode': 'ok', 'last': None, 'via': None}
 CORS = {'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'GET,POST,OPTIONS'}
 PLAN_REPLY = 'Chào bạn! Bạn đang thiếu đạm.\n- Thêm 1 quả trứng\n<<<PLAN {"type":"meals","meal":"d","items":[{"db":"Cơm trắng [1 chén vừa]","name":"Cơm trắng","servings":1},{"db":"Cá thu","name":"Cá thu kho","grams":120}]}>>>'
@@ -46,6 +48,12 @@ def gem_route(route):
     parts = body['contents'][-1]['parts']; t = ' '.join(p.get('text', '') for p in parts)
     out = reply_for(t, any('inline_data' in p for p in parts), bool((body.get('generationConfig') or {}).get('responseMimeType')))
     route.fulfill(status=200, content_type='application/json', headers=CORS, body=json.dumps({'candidates': [{'content': {'parts': [{'text': out}]}, 'finishReason': 'STOP'}]}))
+def off_route(route):
+    code = route.request.url.split('/product/')[1].split('.json')[0]
+    if code == '8934563138165':
+        body = {'status': 1, 'code': code, 'product': {'product_name': 'Mì Hảo Hảo tôm chua cay', 'brands': 'Acecook', 'serving_size': '1 gói (75 g)', 'serving_quantity': 75, 'nutriments': {'energy-kcal_100g': 460, 'proteins_100g': 8.5, 'fat_100g': 18.7, 'carbohydrates_100g': 64, 'sodium_100g': 1.9}}}
+    else: body = {'status': 0, 'code': code, 'status_verbose': 'product not found'}
+    route.fulfill(status=200, content_type='application/json', headers={'access-control-allow-origin': '*'}, body=json.dumps(body))
 issues = []
 def note(where, msg):
     issues.append(f'[{where}] {msg}'); print('  ✗', where, msg)
@@ -76,6 +84,7 @@ def run(native, vp, dark, tag):
         if native: pg.add_init_script(NATIVE)
         pg.route('https://mockai.test/**', app_route)
         pg.route('**/generativelanguage.googleapis.com/**', gem_route)
+        pg.route('**/world.openfoodfacts.org/**', off_route)
         pg.add_init_script("localStorage.setItem('nd-setup','1');localStorage.removeItem('nd-upd')")
         pg.goto(U); pg.wait_for_timeout(600)
         pg.evaluate("([d,p])=>{localStorage.setItem('dd-days',JSON.stringify(d));localStorage.setItem('dd-prof',JSON.stringify(p))}", [seed_days(), PROF])
@@ -241,13 +250,54 @@ def run(native, vp, dark, tag):
             pg.fill('#cf_kcal', '130'); pg.click('#cfOk'); pg.wait_for_timeout(500)
             if 'Món bạn tự thêm' not in pg.evaluate("(document.querySelector('#sheet')||{}).innerText||''"): note(tag, 'lưu món xong không mở nhãn món')
             kc = pg.evaluate("document.querySelector('#sheet .cal strong').textContent")
-            if not kc.startswith('72'): note(tag, f'món của tôi tính sai kcal/100 g: {kc} (đúng 72,2)')
+            if not kc.startswith('130'): note(tag, f'món của tôi 1 chai 180 g phải ra 130 kcal: {kc}')
             pg.evaluate("document.querySelector('#sx').click()"); pg.wait_for_timeout(200)
             pg.fill('#q', 'sua chua uong thu'); pg.wait_for_timeout(500)
             if pg.evaluate("(document.querySelector('#results .item b')||{}).textContent") != 'Sữa chua uống thử': note(tag, 'tìm không ra món của tôi')
             pg.fill('#q', 'zzmonlaqq'); pg.wait_for_timeout(400)
             if not pg.query_selector('#results [data-myadd][data-myname]'): note(tag, 'không gợi ý tự thêm khi tìm không ra')
             pg.fill('#q', ''); pg.wait_for_timeout(300)
+        # MÃ VẠCH
+        pg.evaluate("location.hash='#search'"); pg.wait_for_timeout(300); pg.fill('#q', ''); pg.wait_for_timeout(300)
+        pg.click('#qscan'); pg.wait_for_timeout(1500 if not native else 900)
+        if not native:
+            if not pg.query_selector('#scIn'): note(tag, 'không mở khung quét mã vạch web')
+            else:
+                shot('scan'); check(pg, tag + ' scan')
+                pg.fill('#scIn', '8934563138165'); pg.click('#scGo'); pg.wait_for_timeout(900)
+        if not pg.query_selector('#cf_bc'): note(tag, 'quét mã không mở form món')
+        else:
+            if pg.evaluate("document.querySelector('#cf_kcal').value") != '460' or 'Open Food Facts' not in pg.evaluate("document.querySelector('.cfw').innerText"): note(tag, 'mã vạch không điền từ Open Food Facts')
+            if pg.evaluate("document.querySelector('input[name=cfper]:checked').value") != '100': note(tag, 'số liệu OFF phải theo 100 g')
+            shot('barcode'); pg.click('#cfOk'); pg.wait_for_timeout(500)
+            kc = pg.evaluate("(document.querySelector('#sheet .cal strong')||{}).textContent||''")
+            if not kc.startswith('345'): note(tag, f'món quét: 1 gói 75 g phải ra 345 kcal, đang ra {kc}')
+            pg.evaluate("document.querySelector('#sx')&&document.querySelector('#sx').click()"); pg.wait_for_timeout(200)
+            pg.click('#qscan'); pg.wait_for_timeout(900)
+            if not native: pg.fill('#scIn', '8934563138165'); pg.click('#scGo'); pg.wait_for_timeout(700)
+            if 'Mì Hảo Hảo' not in pg.evaluate("(document.querySelector('#sheet')||{}).innerText||''"): note(tag, 'quét lại mã đã lưu không mở thẳng món')
+            pg.evaluate("document.querySelector('#sx')&&document.querySelector('#sx').click()"); pg.wait_for_timeout(200)
+        pg.evaluate("window.__scanCode='8930000000001'"); pg.click('#qscan'); pg.wait_for_timeout(900)
+        if not native and pg.query_selector('#scIn'): pg.fill('#scIn', '8930000000001'); pg.click('#scGo'); pg.wait_for_timeout(700)
+        if '8930000000001' not in pg.evaluate("(document.querySelector('.cfw')||{}).innerText||''"): note(tag, 'mã chưa có không mở form nhập kèm mã')
+        pg.evaluate("document.querySelectorAll('.lbx').forEach(b=>b.remove())")
+        # HEALTH CONNECT + VÒNG EO
+        pg.evaluate("location.hash='#diary'"); pg.wait_for_timeout(400)
+        if native:
+            if not pg.query_selector('#hcOn'): note(tag, 'không có nút kết nối Health Connect')
+            else:
+                pg.evaluate("(()=>{const d=JSON.parse(localStorage.getItem('dd-days'));const z=n=>String(n).padStart(2,'0'),t=new Date(),k=t.getFullYear()+'-'+z(t.getMonth()+1)+'-'+z(t.getDate());if(d[k]){delete d[k].wt;d[k].ss=4000;d[k].st=4000;d[k].sts='s'}localStorage.setItem('dd-days',JSON.stringify(d))})()")
+                pg.reload(); pg.wait_for_timeout(2200); pg.evaluate("location.hash='#diary'"); pg.wait_for_timeout(300)
+                pg.click('#hcOn'); pg.wait_for_timeout(900)
+                r = pg.evaluate("(()=>{const d=JSON.parse(localStorage.getItem('dd-days'));const k=Object.keys(d).sort().pop();return [d[k].st,d[k].sts,d[k].sh,d[k].wt,d[k].wts]})()")
+                if r[:3] != [12345, 'h', 12345] or r[3] != 61.2: note(tag, 'Health Connect ghi sai: ' + json.dumps(r))
+                if 'Health Connect' not in pg.evaluate("document.querySelector('.stepc').innerText"): note(tag, 'thẻ bước chân không báo nguồn Health Connect')
+                pg.evaluate("document.querySelector('.stepc').scrollIntoView()"); shot('hc'); check(pg, tag + ' hc')
+        pg.evaluate("window.scrollTo(0,0)")
+        pg.fill('#dWc', '85'); pg.press('#dWc', 'Tab'); pg.wait_for_timeout(400)
+        wi = pg.evaluate("(document.querySelector('.wcinfo')||{}).innerText||''")
+        if '0,5' not in wi: note(tag, 'vòng eo không tính tỉ lệ eo/chiều cao: ' + wi)
+        if 'Vòng eo' not in pg.evaluate("(document.querySelector('.prg')||{}).innerText||''"): note(tag, 'biểu đồ tiến trình thiếu vòng eo')
         # NƯỚC + CHẤT XƠ + BIỂU ĐỒ
         pg.evaluate("location.hash='#diary'"); pg.wait_for_timeout(400)
         pg.click('[data-wa="250"]'); pg.wait_for_timeout(200); pg.click('[data-wa="500"]'); pg.wait_for_timeout(200)

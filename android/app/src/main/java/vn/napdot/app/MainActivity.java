@@ -10,6 +10,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(StepsPlugin.class);
         registerPlugin(TrackPlugin.class);
         registerPlugin(GDrivePlugin.class);
+        registerPlugin(ScanPlugin.class);
         super.onCreate(savedInstanceState);
         applyTextZoom();
     }

@@ -4,4 +4,5 @@
     <string name="title_activity_main">Nạp Đốt</string>
     <string name="package_name">vn.napdot.app</string>
     <string name="custom_url_scheme">vn.napdot.app</string>
+    <string name="health_connect_privacy_policy_url">https://mtu555416-ui.github.io/nap-dot/privacy.html</string>
 </resources>
