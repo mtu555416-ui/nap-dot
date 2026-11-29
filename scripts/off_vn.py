@@ -6,20 +6,21 @@ CATS = ['instant-noodles', 'noodles', 'instant-soups', 'rice-noodles', 'vermicel
         'biscuits-and-cakes', 'sweet-snacks', 'salty-snacks', 'chips-and-fries', 'crisps', 'pastries', 'breads', 'candies', 'chocolates', 'rice-crackers', 'snacks', 'instant-porridges', 'porridges']
 F = 'code,product_name,product_name_vi,product_name_en,generic_name,brands,quantity,serving_size,serving_quantity,categories_tags,nutriments,countries_tags,completeness'
 out = {}
-for c in CATS:
-    for page in range(1, 6):
-        q = urllib.parse.urlencode({'countries_tags_en': 'vietnam', 'categories_tags_en': c, 'fields': F, 'page_size': 100, 'page': page})
-        for attempt in range(4):
-            try:
-                j = json.load(urllib.request.urlopen(urllib.request.Request('https://world.openfoodfacts.org/api/v2/search?' + q, headers=UA), timeout=60)); break
-            except Exception as e:
-                print('retry', c, page, e, file=sys.stderr); time.sleep(15)
-        else:
-            j = {'products': []}
-        ps = j.get('products', [])
-        for p in ps: out[p['code']] = p
-        print(c, page, len(ps), 'total', len(out), file=sys.stderr)
-        time.sleep(7)
-        if len(ps) < 100: break
+# Lấy toàn bộ sản phẩm gắn quốc gia Việt Nam (search API giới hạn ~10 lượt/phút → nghỉ 12 giây), lọc loại sau
+page = 1
+while True:
+    q = urllib.parse.urlencode({'countries_tags_en': 'vietnam', 'fields': F, 'page_size': 100, 'page': page, 'sort_by': 'code'})
+    j = None
+    for attempt in range(8):
+        try:
+            j = json.load(urllib.request.urlopen(urllib.request.Request('https://world.openfoodfacts.org/api/v2/search?' + q, headers=UA), timeout=90)); break
+        except Exception as e:
+            print('retry', page, e, file=sys.stderr); time.sleep(20 + attempt * 10)
+    if j is None: print('give up page', page, file=sys.stderr); page += 1; continue
+    ps = j.get('products', [])
+    for p in ps: out[p['code']] = p
+    print('page', page, len(ps), 'total', len(out), 'of', j.get('count'), file=sys.stderr)
+    if len(ps) < 100 or page >= 40: break
+    page += 1; time.sleep(12)
 json.dump(list(out.values()), open('off_raw.json', 'w'), ensure_ascii=False)
 print('saved', len(out))
