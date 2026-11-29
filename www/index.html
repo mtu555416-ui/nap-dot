@@ -185,6 +185,7 @@ h3{font-size:20px;font-weight:800;margin:8px 0 6px}
 .wi.ok{color:var(--p,#1d6b45);font-weight:600}.wi.mid{color:#b7791f;font-weight:600}.wi.hi{color:var(--f,#c0392b);font-weight:600}.wcinfo{margin:-4px 0 8px}
 #qscan{right:44px!important}.hbtns{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.hsec .hbtns button{margin:0;border:1px solid var(--line);border-radius:999px;padding:6px 10px;color:var(--ink);font-weight:600;font-size:13px}
 .scanv{position:relative;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:4/3}.scanv video{width:100%;height:100%;object-fit:cover;display:block}.scanv i{position:absolute;left:12%;right:12%;top:35%;bottom:35%;border:3px solid rgba(255,255,255,.9);border-radius:10px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
+.netbar{position:fixed;left:10px;right:10px;top:calc(8px + env(safe-area-inset-top));z-index:45;display:flex;align-items:center;gap:8px;background:#5c2b00;color:#fff;border-radius:12px;padding:8px 12px;font-size:13.5px;line-height:1.35;box-shadow:0 4px 16px rgba(0,0,0,.25)}.netbar span{flex:1}.netbar button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:999px;padding:6px 10px;font:inherit;font-weight:600;white-space:nowrap}
 .libc{border:1px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:4px}.libc b{font-size:14px;line-height:1.3}.libc .hint{font-size:12.5px;margin:0}.libc .cue{font-size:12.5px;flex:1}
 @media(max-width:420px){.exhead{grid-template-columns:96px minmax(0,1fr)}}
 .pics{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 8px;cursor:zoom-in}.pics figure{margin:0;position:relative}.pics img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;background:var(--panel);display:block}.pics figcaption{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;padding:1px 6px;border-radius:4px}
@@ -365,7 +366,7 @@ let rk={n:st.get('rkn',1),g:-1,m:'g'};
 
 const fmt=v=>v==null?'—':v>=100?Math.round(v).toLocaleString('vi-VN'):v>=10?(+v.toFixed(1)).toLocaleString('vi-VN'):(+v.toFixed(2)).toLocaleString('vi-VN');
 const unit=i=>N[i].unit==='kcal'?' kcal':' '+N[i].unit;
-const toast=(m,undo)=>{const t=$('#toast');t.innerHTML='';const sp=document.createElement('span');sp.textContent=m;t.appendChild(sp);if(undo){const b=document.createElement('button');b.textContent='Hoàn tác';b.onclick=()=>{undo();t.classList.remove('on')};t.appendChild(b)}t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),undo?4000:1600)};
+const toast=(m,undo,ms)=>{const t=$('#toast');t.innerHTML='';const sp=document.createElement('span');sp.textContent=m;t.appendChild(sp);if(undo){const b=document.createElement('button');b.textContent='Hoàn tác';b.onclick=()=>{undo();t.classList.remove('on')};t.appendChild(b)}t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),ms||(undo?4000:1600))};
 
 function gloss(name){
   const segs=name.toLowerCase().split(',').map(s=>s.replace(/\(.*?\)/g,'').trim());
@@ -855,6 +856,14 @@ document.addEventListener('change',e=>{if(e.target.id==='restAuto'){st.set('rest
 document.addEventListener('click',e=>{const r=e.target.closest('[data-restgo]');if(r)restStart(restDur(r.dataset.restgo))});
 
 
+/* ---------- Mạng: báo mất mạng, hướng dẫn bật dữ liệu cho app ---------- */
+function netErr(what){const e=new Error(navigator.onLine===false?'Máy đang mất mạng — bật Wi-Fi hoặc 4G rồi thử lại.':'Không kết nối được '+what+'. Kiểm tra Wi-Fi/4G; nếu mạng vẫn có, có thể Nạp Đốt đang bị chặn dữ liệu — bấm “Cài đặt mạng của app”.');e.net=true;return e}
+function netBar(){let b=$('#netBar');if(navigator.onLine!==false){if(b)b.remove();return}
+  if(!b){b=document.createElement('div');b.id='netBar';b.className='netbar';b.setAttribute('role','status');document.body.appendChild(b)}
+  b.innerHTML=`<span><b>Không có mạng.</b> Vẫn ghi món, tập, bước chân bình thường; AI, đồng bộ và sao lưu sẽ chạy khi có mạng.</span>${NP('Sys')?'<button data-netset="1">Cài đặt mạng</button>':''}`}
+window.addEventListener('online',()=>{netBar();toast('Đã có mạng trở lại')});window.addEventListener('offline',netBar);
+document.addEventListener('click',e=>{if(e.target.closest('[data-netset]')){const P=NP('Sys');if(P)P.openAppSettings().catch(()=>{})}});
+
 /* ---------- Quét mã vạch: Google Code Scanner (Android) / camera trình duyệt (web, iPhone) → Món của tôi → Open Food Facts ---------- */
 const bcNorm=c=>{c=String(c||'').replace(/\D/g,'');return c.length===12?'0'+c:c};
 async function scanBarcode(){const P=NP('Scan');
@@ -1329,7 +1338,7 @@ const aiCfg=()=>{try{return JSON.parse(localStorage.getItem(AIK)||'null')||{}}ca
 const aiSet=c=>{try{localStorage.setItem(AIK,JSON.stringify(c))}catch(e){}};
 /* Gemini — mỗi người dùng tự kết nối Gemini của chính mình bằng khoá miễn phí từ Google AI Studio.
    Đăng nhập tài khoản Nạp Đốt thì khoá đi theo tài khoản (mọi máy đăng nhập đều dùng được); không đăng nhập thì khoá chỉ ở máy này. */
-const GEM_MODELS=['gemini-flash-latest','gemini-3.6-flash','gemini-3.5-flash-lite'];
+const GEM_MODELS=['gemini-3.6-flash','gemini-3.5-flash-lite','gemini-flash-latest'];
 const ownKey=()=>{const c=aiCfg();return c.prov==='gemini'&&c.key?c:null};
 const aiReady=()=>!!ownKey();
 const acctWho=()=>{try{return window.MamSync&&window.MamSync.who?window.MamSync.who():''}catch(e){return ''}};
@@ -1338,19 +1347,25 @@ window.addEventListener('napai-sync',()=>{try{renderDiary()}catch(e){}});
 async function gemRest(c,sys,msgs,img,json,ms){
   const contents=msgs.map((x,i)=>({role:x.r==='u'?'user':'model',parts:i===msgs.length-1&&img&&x.r==='u'?[{inline_data:{mime_type:'image/jpeg',data:img}},{text:x.t}]:[{text:x.t}]}));
   const body={contents,systemInstruction:{parts:[{text:sys}]}};if(json)body.generationConfig={responseMimeType:'application/json'};
-  const list=c.model?[c.model]:[...new Set([c.auto,...GEM_MODELS].filter(Boolean))];let last;
+  const list=c.model?[c.model]:[...new Set([c.auto,...GEM_MODELS].filter(Boolean))];let last,busy=0;
+  const wait=t=>new Promise(r=>setTimeout(r,t)),t0=Date.now(),budget=ms||90000;
+  /* Gemini miễn phí hay báo 503 (quá tải) hoặc 429 (hết lượt phút) theo từng mô hình: thử lại 1 lần rồi chuyển mô hình khác */
   for(const model of list){
-    const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),ms||90000);
-    try{
-      const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json','x-goog-api-key':c.key},body:JSON.stringify(body)});
-      const j=await r.json().catch(()=>({}));
-      if(!r.ok){last=new Error(aiErr(r.status,j.error&&j.error.message));if(r.status===404&&!c.model)continue;throw last}
-      if(c.auto!==model&&!c.model){aiSet({...aiCfg(),auto:model})}
-      const cand=(j.candidates||[])[0];if(cand&&/SAFETY|PROHIBITED/.test(cand.finishReason||''))throw new Error('Gemini từ chối trả lời câu này');
-      return cand&&cand.content?(cand.content.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join(''):'';
-    }catch(e){if(e.name==='AbortError')throw new Error('Gemini phản hồi quá lâu, thử lại');if(e instanceof TypeError)throw new Error('Không kết nối được Gemini — kiểm tra mạng');throw e}
-    finally{clearTimeout(to)}
+    for(let attempt=0;attempt<(c.model?3:2);attempt++){
+      const left=budget-(Date.now()-t0);if(left<4000)break;
+      const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),left);let r,j;
+      try{r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json','x-goog-api-key':c.key},body:JSON.stringify(body)});j=await r.json().catch(()=>({}))}
+      catch(e){clearTimeout(to);if(e.name==='AbortError')throw new Error('Gemini phản hồi quá lâu, thử lại');throw netErr('Gemini')}
+      clearTimeout(to);
+      if(r.ok){if(c.auto!==model&&!c.model)aiSet({...aiCfg(),auto:model});
+        const cand=(j.candidates||[])[0];if(cand&&/SAFETY|PROHIBITED/.test(cand.finishReason||''))throw new Error('Gemini từ chối trả lời câu này');
+        return cand&&cand.content?(cand.content.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join(''):''}
+      const m=j.error&&j.error.message||'';last=new Error(aiErr(r.status,m));
+      if([500,502,503,504].includes(r.status)||r.status===429){busy++;last.busy=true;if(attempt===0&&r.status!==429){await wait(1200);continue}break}
+      if(r.status===404&&!c.model)break;
+      throw last}
   }
+  if(busy){const e=new Error('Gemini đang quá tải hoặc hết lượt miễn phí trong phút này (đã thử '+list.length+' mô hình). Đợi 1–2 phút rồi thử lại — khoá của bạn vẫn dùng được.');e.busy=true;throw e}
   throw last||new Error('Gemini không trả lời');
 }
 async function aiGen(sys,msgs,img,json,ms){
@@ -1359,7 +1374,7 @@ async function aiGen(sys,msgs,img,json,ms){
 }
 function aiJSON(t){if(!t)throw new Error('AI không trả lời');const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw new Error('AI trả lời sai định dạng');return JSON.parse(t.slice(a,b+1))}
 async function aiCall({sys,text,img,json,maxTok}){return aiGen(sys,[{r:'u',t:text}],img,json,60000)}
-function aiErr(s,m){m=m||'';return s===400&&/API key|API_KEY/i.test(m)||s===401||s===403&&/key|permission/i.test(m)?'Khoá Gemini không đúng hoặc chưa được bật':s===429?'Gemini của bạn đã dùng hết lượt miễn phí trong phút/ngày này — thử lại sau ít phút (lượt miễn phí tự làm mới mỗi ngày)':s===404?'Mô hình Gemini không có — để trống ô Mô hình':s===400&&/location|region|not supported/i.test(m)?'Gemini chưa hỗ trợ khu vực của bạn':'Lỗi Gemini ('+s+')'+(m?': '+m.slice(0,120):'')}
+function aiErr(s,m){m=m||'';return s===400&&/API key|API_KEY/i.test(m)||s===401||s===403&&/key|permission/i.test(m)?'Khoá Gemini không đúng hoặc chưa được bật':s===429?'Gemini của bạn đã dùng hết lượt miễn phí trong phút/ngày này — thử lại sau ít phút (lượt miễn phí tự làm mới mỗi ngày)':s===404?'Mô hình Gemini không có — để trống ô Mô hình':s===400&&/location|region|not supported/i.test(m)?'Gemini chưa hỗ trợ khu vực của bạn':(s>=500?'Gemini đang quá tải, thử lại sau ít phút':'Lỗi Gemini ('+s+')'+(m?': '+m.slice(0,120):''))}
 function modal(html,cls){const box=document.createElement('div');box.className='lbx';box.innerHTML=`<div class="lbin ${cls||''}" role="dialog"><button class="icon lbc" aria-label="Đóng">×</button>${html}</div>`;box.addEventListener('click',ev=>{if(ev.target===box||ev.target.closest('.lbc'))box.remove()});document.body.appendChild(box);return box}
 
 /* ---------- Cài đặt AI ---------- */
@@ -1383,7 +1398,7 @@ function openAiSettings(after){
     aiSet({prov:'gemini',key,model,u:Date.now(),acct,auto:old.key===key?old.auto:undefined,unlinkU:old.acct&&!acct?Date.now():undefined});
     $('#aiMsg').textContent='Đang thử kết nối Gemini…';$('#aiSave').disabled=true;
     try{const t=await aiCall({sys:'Trả lời ngắn.',text:'Trả lời đúng một chữ: OK',maxTok:20});if(!t)throw new Error('Gemini không trả lời');aiPush();box.remove();toast('Đã kết nối Gemini'+(acct?' · lưu theo tài khoản':''));renderDiary();if(after)after()}
-    catch(e){aiSet(old);$('#aiMsg').textContent=e.message;$('#aiSave').disabled=false}};
+    catch(e){if(e.net&&NP('Sys')){$('#aiMsg').innerHTML=esc(e.message)+' <button class="btn sm alt" data-netset="1">Cài đặt mạng của app</button>';$('#aiSave').disabled=false;aiSet(old);return}if(e.busy){aiPush();box.remove();toast('Đã lưu khoá. Gemini đang quá tải — thử lại sau 1–2 phút',null,6000);renderDiary();return}aiSet(old);$('#aiMsg').textContent=e.message;$('#aiSave').disabled=false}};
 }
 
 /* ---------- Chụp món ăn ---------- */
@@ -1621,7 +1636,7 @@ function openExpert(seed){
     const img=chatImg;chatImg=null;box.querySelector('#exPrev').innerHTML='';
     try{const t=await aiChat(EXPERT_SYS,hist,img,2500);const b=chatGet();b.push({r:'a',t:t||'(AI không trả lời)',ts:Date.now()});chatPut(b)}
     catch(e){const b=chatGet();b.push({r:'a',t:'⚠ '+e.message,ts:Date.now()});chatPut(b)}
-    go.disabled=false;draw();if(!aiReady()||/khoá|Khoá|hết lượt|quá tải|mô hình/.test((chatGet().slice(-1)[0]||{}).t||'')&&(chatGet().slice(-1)[0]||{}).t.startsWith('⚠')){log.insertAdjacentHTML('beforeend','<button class="btn sm" id="exKey" style="align-self:flex-start;flex:none">Kết nối Gemini</button>');box.querySelector('#exKey').onclick=()=>{box.remove();openAiSettings(()=>openExpert())}}};
+    go.disabled=false;draw();if(/Không kết nối được|mất mạng/.test((chatGet().slice(-1)[0]||{}).t||'')&&NP('Sys')){log.insertAdjacentHTML('beforeend','<button class="btn sm alt" data-netset="1" style="align-self:flex-start;flex:none">Cài đặt mạng của app</button>')}if(!aiReady()||/khoá|Khoá|hết lượt|mô hình/.test((chatGet().slice(-1)[0]||{}).t||'')&&(chatGet().slice(-1)[0]||{}).t.startsWith('⚠')){log.insertAdjacentHTML('beforeend','<button class="btn sm" id="exKey" style="align-self:flex-start;flex:none">Kết nối Gemini</button>');box.querySelector('#exKey').onclick=()=>{box.remove();openAiSettings(()=>openExpert())}}};
   box.querySelector('#exGo').onclick=()=>{const t=box.querySelector('#exT');const q=t.value;t.value='';send(q)};
   box.querySelector('#exT').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();box.querySelector('#exGo').click()}};
   box.querySelector('#exQ').onclick=e=>{const p=e.target.closest('[data-exq]');if(p)send(p.dataset.exq)};
@@ -1829,6 +1844,7 @@ function init(){
   if(NP('GDrive')){gdAuto();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')gdAuto()})}
   if(NotiP()){remSchedule();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')remSchedule()})}
   if(StepsP()){stepSync();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')stepSync()})}
+  netBar();
   if(HC()){setTimeout(()=>hcSync(false),1500);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')hcSync(false)})}
 }
 Promise.all([fetch('data.json').then(r=>r.json()),fetch('vn.json').then(r=>r.json()).catch(()=>null),fetch('fimg/map.json').then(r=>r.json()).catch(()=>({})),fetch('fimg/credits.json').then(r=>r.json()).catch(()=>({}))]).then(([j,v,m,c])=>{D=j;VN=v;FM=m||{};FC=c||{};init()}).catch(()=>{$('#count').textContent='Không tải được dữ liệu';$('#results').innerHTML='<li class="empty">Không tải được dữ liệu. Hãy tải lại trang.</li>'});

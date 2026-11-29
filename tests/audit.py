@@ -21,6 +21,7 @@ NATIVE = """(()=>{let st={on:true},loc=true,run=false,t0=0;window.Capacitor={isN
  LocalNotifications:{checkPermissions:async()=>({display:'granted'}),requestPermissions:async()=>({display:'granted'}),schedule:async(o)=>{window.__noti=o},cancel:async()=>{}},
  GDrive:{authorize:async()=>{throw Object.assign(new Error('App chưa được đăng ký với Google (cần tạo OAuth client Android)'),{code:'10'})}},
  Filesystem:{writeFile:async()=>({uri:'file:///x.json'})},Share:{share:async()=>({})},
+ Sys:{openAppSettings:async()=>{window.__netset=1}},
  Scan:{scan:async()=>({code:window.__scanCode||'8934563138165'})},
  Health:{isAvailable:async()=>({available:true,platform:'android'}),requestAuthorization:async()=>({readAuthorized:['steps','weight'],readDenied:[]}),openHealthConnectSettings:async()=>{},queryAggregated:async(o)=>{const d=new Date();d.setHours(0,0,0,0);return {samples:[{startDate:d.toISOString(),value:12345}]}},readSamples:async()=>({samples:[{startDate:new Date().toISOString(),value:61.2,unit:'kilogram'}]})}}};})()"""
 AI = {'mode': 'ok', 'last': None, 'via': None}
@@ -44,6 +45,7 @@ def gem_route(route):
     body = json.loads(rq.post_data or '{}'); AI['last'] = body; AI['via'] = rq.url; key = rq.headers.get('x-goog-api-key', '')
     if key != 'AIzaTEST123': return route.fulfill(status=400, content_type='application/json', headers=CORS, body=json.dumps({'error': {'code': 400, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'INVALID_ARGUMENT'}}))
     if AI['mode'] == 'quota': return route.fulfill(status=429, content_type='application/json', headers=CORS, body=json.dumps({'error': {'code': 429, 'message': 'Resource has been exhausted', 'status': 'RESOURCE_EXHAUSTED'}}))
+    if AI['mode'] == 'allbusy' or (AI['mode'] == 'busy1' and 'gemini-3.6-flash' in rq.url): return route.fulfill(status=503, content_type='application/json', headers=CORS, body=json.dumps({'error': {'code': 503, 'message': 'This model is currently experiencing high demand.', 'status': 'UNAVAILABLE'}}))
     if 'gemini-flash-latest' in rq.url and AI['mode'] == 'nolatest': return route.fulfill(status=404, content_type='application/json', headers=CORS, body=json.dumps({'error': {'code': 404, 'message': 'models/gemini-flash-latest is not found', 'status': 'NOT_FOUND'}}))
     parts = body['contents'][-1]['parts']; t = ' '.join(p.get('text', '') for p in parts)
     out = reply_for(t, any('inline_data' in p for p in parts), bool((body.get('generationConfig') or {}).get('responseMimeType')))
@@ -187,6 +189,14 @@ def run(native, vp, dark, tag):
             if not any('inline_data' in p for p in parts): note(tag, 'ảnh không gửi tới Gemini')
             if ((AI['last'] or {}).get('generationConfig') or {}).get('responseMimeType') != 'application/json': note(tag, 'thiếu chế độ JSON khi chụp món')
             pg.click('.snapw .lbc'); pg.wait_for_timeout(200)
+        pg.evaluate("(()=>{const c=JSON.parse(localStorage.getItem('nd-ai'));delete c.auto;localStorage.setItem('nd-ai',JSON.stringify(c))})()")
+        AI['mode'] = 'busy1'; pg.click('#coAsk'); pg.wait_for_timeout(300)
+        if pg.query_selector('#exT'):
+            pg.fill('#exT', 'Tối nay ăn gì?'); pg.click('#exGo'); pg.wait_for_timeout(3500)
+            if not pg.query_selector('[data-pladd]') and 'Chào bạn' not in pg.evaluate("document.querySelector('#exLog').innerText"): note(tag, 'Gemini 503 không tự chuyển mô hình khác')
+            AI['mode'] = 'allbusy'; pg.fill('#exT', 'hỏi'); pg.click('#exGo'); pg.wait_for_timeout(5000)
+            if 'quá tải' not in pg.evaluate("document.querySelector('#exLog').innerText"): note(tag, 'Gemini quá tải không báo tiếng Việt')
+            pg.click('.exw .lbc'); pg.wait_for_timeout(200)
         AI['mode'] = 'quota'; pg.click('#coAsk'); pg.wait_for_timeout(300)
         if pg.query_selector('#exT'):
             pg.fill('#exT', 'hỏi'); pg.click('#exGo'); pg.wait_for_timeout(700)
@@ -281,6 +291,15 @@ def run(native, vp, dark, tag):
         if not native and pg.query_selector('#scIn'): pg.fill('#scIn', '8930000000001'); pg.click('#scGo'); pg.wait_for_timeout(700)
         if '8930000000001' not in pg.evaluate("(document.querySelector('.cfw')||{}).innerText||''"): note(tag, 'mã chưa có không mở form nhập kèm mã')
         pg.evaluate("document.querySelectorAll('.lbx').forEach(b=>b.remove())")
+        # MẤT MẠNG
+        ctx.set_offline(True); pg.wait_for_timeout(300)
+        if not pg.query_selector('#netBar'): note(tag, 'mất mạng không báo')
+        else:
+            shot('offline')
+            if native: pg.click('#netBar [data-netset]'); pg.wait_for_timeout(200)
+            if native and not pg.evaluate("window.__netset"): note(tag, 'nút Cài đặt mạng không mở cài đặt app')
+        ctx.set_offline(False); pg.wait_for_timeout(400)
+        if pg.query_selector('#netBar'): note(tag, 'có mạng lại mà vẫn báo mất mạng')
         # HEALTH CONNECT + VÒNG EO
         pg.evaluate("location.hash='#diary'"); pg.wait_for_timeout(400)
         if native:
