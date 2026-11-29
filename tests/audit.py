@@ -21,11 +21,22 @@ NATIVE = """(()=>{let st={on:true},loc=true,run=false,t0=0;window.Capacitor={isN
  LocalNotifications:{checkPermissions:async()=>({display:'granted'}),requestPermissions:async()=>({display:'granted'}),schedule:async(o)=>{window.__noti=o},cancel:async()=>{}},
  GDrive:{authorize:async()=>{throw Object.assign(new Error('App chưa được đăng ký với Google (cần tạo OAuth client Android)'),{code:'10'})}},
  Filesystem:{writeFile:async()=>({uri:'file:///x.json'})},Share:{share:async()=>({})}}};})()"""
-AIMOCK = """window.__aiMode='ok';window.addEventListener('napai',()=>{const g=window.NapAI.generate;window.NapAI.generate=async(o)=>{window.__aiLast=o;const t=o.msgs[o.msgs.length-1].t;
- if(window.__aiMode==='down')throw new Error('AI của app chưa được bật trong Firebase (AI Logic)');
- if(t.includes('một chữ'))return 'OK';
- if(o.json)return JSON.stringify({food:true,items:[{db:'Phở bò tái [1 tô]',vi:'Phở bò tái',en:'beef pho',type:'dish',grams:600,grams_low:500,grams_high:700,count:1,unit:'tô',confidence:0.8},{db:'',vi:'Quẩy',en:'fried dough',grams:40,count:1,unit:'cái',confidence:0.5}],meal:'b'});
- return 'Nado đây! Bạn đang thiếu đạm.\\n- Thêm 1 quả trứng\\n<<<PLAN {"type":"meals","meal":"d","items":[{"db":"Cơm trắng [1 chén vừa]","name":"Cơm trắng","servings":1},{"db":"Cá thu","name":"Cá thu kho","grams":120}]}>>>'}})"""
+AI = {'mode': 'ok', 'last': None, 'n': 0}
+CORS = {'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'GET,POST,OPTIONS'}
+PLAN_REPLY = 'Chào bạn! Bạn đang thiếu đạm.\n- Thêm 1 quả trứng\n<<<PLAN {"type":"meals","meal":"d","items":[{"db":"Cơm trắng [1 chén vừa]","name":"Cơm trắng","servings":1},{"db":"Cá thu","name":"Cá thu kho","grams":120}]}>>>'
+SNAP_REPLY = json.dumps({'food': True, 'items': [{'db': 'Phở bò tái [1 tô]', 'vi': 'Phở bò tái', 'en': 'beef pho', 'type': 'dish', 'grams': 600, 'grams_low': 500, 'grams_high': 700, 'count': 1, 'unit': 'tô', 'confidence': 0.8}], 'meal': 'b'})
+def openai_route(route):
+    rq = route.request
+    if rq.method == 'OPTIONS': return route.fulfill(status=204, headers=CORS)
+    if rq.url.endswith('/v1/models'):
+        return route.fulfill(status=200, content_type='application/json', headers=CORS, body=json.dumps({'data': [{'id': 'gpt-4o-mini'}, {'id': 'gpt-6-luna'}, {'id': 'gpt-6.2-sol'}]}))
+    body = json.loads(rq.post_data or '{}'); AI['last'] = body; AI['n'] += 1
+    auth = rq.headers.get('authorization', '')
+    if AI['mode'] == 'quota': return route.fulfill(status=429, content_type='application/json', headers=CORS, body=json.dumps({'error': {'message': 'You exceeded your current quota', 'code': 'insufficient_quota'}}))
+    if auth != 'Bearer sk-test123': return route.fulfill(status=401, content_type='application/json', headers=CORS, body=json.dumps({'error': {'message': 'Incorrect API key', 'code': 'invalid_api_key'}}))
+    last = body['messages'][-1]['content']; t = last if isinstance(last, str) else ' '.join(x.get('text', '') for x in last)
+    out = 'OK' if 'một chữ' in t else SNAP_REPLY if body.get('response_format') or any(isinstance(m['content'], list) for m in body['messages']) else PLAN_REPLY
+    route.fulfill(status=200, content_type='application/json', headers=CORS, body=json.dumps({'choices': [{'message': {'role': 'assistant', 'content': out}, 'finish_reason': 'stop'}]}))
 issues = []
 def note(where, msg):
     issues.append(f'[{where}] {msg}'); print('  ✗', where, msg)
@@ -54,7 +65,7 @@ def run(native, vp, dark, tag):
         pg.route('**/*.googleapis.com/**', lambda r: r.abort())
         pg.route('**/api.github.com/**', lambda r: r.fulfill(status=200, content_type='application/json', headers={'access-control-allow-origin': '*'}, body='{"tag_name":"v1.0.99"}'))
         if native: pg.add_init_script(NATIVE)
-        pg.add_init_script(AIMOCK)
+        pg.route('**/api.openai.com/**', openai_route)
         pg.add_init_script("localStorage.setItem('nd-setup','1');localStorage.removeItem('nd-upd')")
         pg.goto(U); pg.wait_for_timeout(600)
         pg.evaluate("([d,p])=>{localStorage.setItem('dd-days',JSON.stringify(d));localStorage.setItem('dd-prof',JSON.stringify(p))}", [seed_days(), PROF])
@@ -104,20 +115,44 @@ def run(native, vp, dark, tag):
         # COACH + NADO + SNAP
         pg.evaluate("window.scrollTo(0,0)"); pg.click('#dNext') if not pg.evaluate("document.querySelector('#dNext').disabled") else None
         pg.evaluate("location.hash='#diary'"); pg.wait_for_timeout(300)
+        AI['mode'] = 'ok'
         pg.click('#coAsk'); pg.wait_for_timeout(300)
-        if not pg.query_selector('#exT'): note(tag, 'Nado không mở (thiếu AI)'); pg.keyboard.press('Escape')
+        if not pg.query_selector('#aiK'): note(tag, 'chưa có khoá mà không mở “Kết nối ChatGPT”')
         else:
-            pg.fill('#exT', 'Tối nay ăn gì?'); pg.click('#exGo'); pg.wait_for_timeout(700); check(pg, tag + ' nado'); shot('nado')
-            if not pg.query_selector('[data-pladd]'): note(tag, 'Nado: không hiện thẻ thực đơn')
-            pg.click('.exw .lbc'); pg.wait_for_timeout(200)
-        # AI down → must not dead-end
-        pg.evaluate("window.__aiMode='down'"); pg.click('#coAsk'); pg.wait_for_timeout(300)
-        if pg.query_selector('#exT'):
-            pg.fill('#exT', 'xin chào'); pg.click('#exGo'); pg.wait_for_timeout(600)
+            check(pg, tag + ' aikey'); shot('aikey')
+            pg.fill('#aiK', 'sk-wrong'); pg.click('#aiSave'); pg.wait_for_timeout(700)
+            m = pg.evaluate("document.querySelector('#aiMsg').textContent")
+            if 'không đúng' not in m: note(tag, 'khoá sai không báo đúng: ' + m)
+            pg.fill('#aiK', 'sk-test123'); pg.click('#aiSave'); pg.wait_for_timeout(900)
+            cfg = pg.evaluate("JSON.parse(localStorage.getItem('nd-ai')||'{}')")
+            if cfg.get('prov') != 'openai' or cfg.get('auto') != 'gpt-6-luna': note(tag, 'lưu cấu hình ChatGPT sai: ' + json.dumps(cfg))
+            if AI['last'] and AI['last'].get('model') != 'gpt-6-luna': note(tag, 'gọi sai mô hình ' + str(AI['last'].get('model')))
+        if not pg.query_selector('#exT'): note(tag, 'chuyên gia ChatGPT không mở sau khi nối'); pg.keyboard.press('Escape')
+        else:
+            pg.fill('#exT', 'Tối nay ăn gì?'); pg.click('#exGo'); pg.wait_for_timeout(900); check(pg, tag + ' chat'); shot('chat')
+            if not pg.query_selector('[data-pladd]'): note(tag, 'ChatGPT: không hiện thẻ thực đơn')
+            sm = AI['last']['messages'][0] if AI['last'] else {}
+            if sm.get('role') != 'system' or 'Nạp Đốt' not in sm.get('content', ''): note(tag, 'thiếu system prompt chuyên gia')
+            if 'DỮ LIỆU NGƯỜI DÙNG' not in json.dumps(AI['last'], ensure_ascii=False): note(tag, 'không gửi số liệu người dùng')
+            AI['mode'] = 'quota'; pg.fill('#exT', 'xin chào'); pg.click('#exGo'); pg.wait_for_timeout(800)
             txt = pg.evaluate("document.querySelector('#exLog').innerText")
-            if not pg.query_selector('#exKey'): note(tag, 'AI của app chưa bật → không có nút dùng khoá riêng')
-            pg.click('.exw .lbc'); pg.wait_for_timeout(200)
-        pg.evaluate("window.__aiMode='ok'")
+            if 'hết tiền' not in txt: note(tag, 'hết tiền OpenAI không báo rõ')
+            if not pg.query_selector('#exKey'): note(tag, 'lỗi khoá/tiền → không có nút Cài đặt ChatGPT')
+            AI['mode'] = 'ok'; pg.click('.exw .lbc'); pg.wait_for_timeout(200)
+        # snap via ChatGPT (image + JSON)
+        pg.evaluate("document.querySelector('#coach').scrollIntoView()")
+        with pg.expect_file_chooser() as fc: pg.click('#coPick')
+        fc.value.set_files('/home/claude/snap.jpg'); pg.wait_for_timeout(600)
+        if not pg.query_selector('#snGo'): note(tag, 'chọn ảnh không mở hộp phân tích')
+        else:
+            pg.click('#snGo'); pg.wait_for_timeout(1200); check(pg, tag + ' snap'); shot('snap')
+            if 'Phở' not in pg.evaluate("document.querySelector('#snOut').innerText"): note(tag, 'chụp món qua ChatGPT không ra kết quả: ' + pg.evaluate("document.querySelector('#snOut').innerText")[:120])
+            pg.click('.snapw .lbc'); pg.wait_for_timeout(200)
+        um = AI['last']['messages'][-1]['content'] if AI['last'] else ''
+        if not (isinstance(um, list) and um[0].get('type') == 'image_url' and um[0]['image_url']['url'].startswith('data:image/jpeg;base64,')): note(tag, 'ảnh không gửi đúng định dạng OpenAI')
+        if (AI['last'] or {}).get('response_format', {}).get('type') != 'json_object': note(tag, 'thiếu chế độ JSON khi chụp món')
+        pg.evaluate("location.hash='#diary'"); pg.wait_for_timeout(300)
+        if 'ChatGPT: đã nối' not in pg.evaluate("document.querySelector('#coAi').textContent"): note(tag, 'nút trạng thái ChatGPT sai')
         # BACKUP card
         pg.evaluate("document.querySelector('#bk').scrollIntoView()"); pg.wait_for_timeout(200); check(pg, tag + ' backup')
         if not native:

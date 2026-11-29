@@ -9,8 +9,6 @@ import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, onA
   createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, sendPasswordResetEmail,
   sendEmailVerification, deleteUser, EmailAuthProvider, reauthenticateWithCredential } from 'firebase/auth';
 import { getFirestore, doc, getDoc, setDoc, getDocs, collection, writeBatch, deleteDoc } from 'firebase/firestore';
-import { getAI, getGenerativeModel, GoogleAIBackend } from 'firebase/ai';
-import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'firebase/app-check';
 
 const CFG = window.NAPDOT_FIREBASE;
 const PRIVACY = window.NAPDOT_PRIVACY_URL || '';
@@ -181,30 +179,9 @@ function start() {
   try {
     const { recaptchaKey, aiModel, ...fb } = CFG;
     app = initializeApp(fb);
-    if (recaptchaKey) { try { initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(recaptchaKey), isTokenAutoRefreshEnabled: true }) } catch (e) {} }
     auth = initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence] });
     db = getFirestore(app);
   } catch (e) { setStatus('error', e.message); return }
-  /* AI riêng của app (Firebase AI Logic → Gemini Developer API): người dùng không cần khoá, chủ app quản lý trong Firebase */
-  try {
-    const ai = getAI(app, { backend: new GoogleAIBackend() });
-    window.NapAI = {
-      model: CFG.aiModel || 'gemini-flash-latest',
-      async generate({ sys, msgs, img, json }) {
-        const model = getGenerativeModel(ai, { model: window.NapAI.model, systemInstruction: sys, generationConfig: json ? { responseMimeType: 'application/json' } : {} });
-        const contents = msgs.map((m, i) => ({ role: m.r === 'u' ? 'user' : 'model', parts: i === msgs.length - 1 && img ? [{ inlineData: { mimeType: 'image/jpeg', data: img } }, { text: m.t }] : [{ text: m.t }] }));
-        try { const r = await model.generateContent({ contents }); return r.response.text() }
-        catch (e) {
-          const m = String(e && (e.code || '') + ' ' + (e.message || ''));
-          throw new Error(/app-check|AppCheck|401|403/i.test(m) ? 'AI của app bị chặn bởi App Check — chủ app cần cấu hình hoặc tạm tắt App Check cho AI Logic'
-            : /api-not-enabled|not been used|SERVICE_DISABLED/i.test(m) ? 'AI của app chưa được bật trong Firebase (AI Logic)'
-            : /429|quota|RESOURCE_EXHAUSTED/i.test(m) ? 'AI của app đang quá tải hoặc hết lượt miễn phí hôm nay, thử lại sau'
-            : /fetch|network|Failed to/i.test(m) ? 'Không kết nối được máy chủ AI — kiểm tra mạng' : 'Lỗi AI: ' + (e.message || m).slice(0, 140));
-        }
-      }
-    };
-    window.dispatchEvent(new Event('napai'));
-  } catch (e) {}
   onAuthStateChanged(auth, u => { user = u; dot(); renderPanel(); if (u) pull() });
   window.addEventListener('online', () => { if (user) { pushUser(); pushDays(); pushPhotos() } });
 }
