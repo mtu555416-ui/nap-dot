@@ -27,7 +27,7 @@ const dot = () => { const d = document.getElementById('acctDot'); if (d) d.class
 const setStatus = (s, e) => { status = s; lastErr = e || ''; dot(); renderPanel() };
 
 /* ---------- local change hooks (called by the app) ---------- */
-function userPayload() { return { prof: LS('dd-prof'), slots: LS('dd-slots'), rkn: LS('dd-rkn') } }
+function userPayload() { return { prof: LS('dd-prof'), slots: LS('dd-slots'), rkn: LS('dd-rkn'), cf: LS('dd-cf') } }
 function localChange(k, v) {
   const now = Date.now();
   if (k === 'days') {
@@ -37,7 +37,7 @@ function localChange(k, v) {
     }
     for (const dk of Object.keys(meta.days)) if (!(v || {})[dk] && meta.days[dk].h !== 'empty') meta.days[dk] = { h: 'empty', u: now, dirty: 1 };
     saveMeta(); debounce('days', pushDays);
-  } else if (k === 'prof' || k === 'slots' || k === 'rkn') {
+  } else if (k === 'prof' || k === 'slots' || k === 'rkn' || k === 'cf') {
     const h = hash(JSON.stringify(userPayload())); if (h !== meta.user.h) { meta.user = { h, u: now, dirty: 1 }; saveMeta(); debounce('user', pushUser) }
   }
 }
@@ -102,9 +102,12 @@ async function pull() {
       const r = us.data(); if (mergeAi(r)) changed = true;
       if ((r.u || 0) > (meta.user.u || 0)) {
         if (r.prof !== undefined && r.prof !== null) LSset('dd-prof', r.prof);
-        if (r.slots) LSset('dd-slots', r.slots); if (r.rkn !== undefined && r.rkn !== null) LSset('dd-rkn', r.rkn);
+        if (r.slots) LSset('dd-slots', r.slots); if (r.rkn !== undefined && r.rkn !== null) LSset('dd-rkn', r.rkn); 
         meta.user = { h: hash(JSON.stringify(userPayload())), u: r.u, dirty: 0 }; changed = true;
       } else if (meta.user.h || LS('dd-prof')) meta.user.dirty = 1;
+      if (Array.isArray(r.cf)) { const loc = LS('dd-cf') || [], m = new Map(); for (const x of [...r.cf, ...loc]) { const o = m.get(x.id); if (!o || (x.u || 0) > (o.u || 0)) m.set(x.id, x) }
+        const merged = [...m.values()].sort((a, b) => (b.u || 0) - (a.u || 0)); if (JSON.stringify(merged) !== JSON.stringify(loc)) { LSset('dd-cf', merged); changed = true }
+        if (JSON.stringify(merged) !== JSON.stringify(r.cf)) meta.user.dirty = 1 }
     } else { if (LS('dd-prof')) { meta.user = { h: hash(JSON.stringify(userPayload())), u: Date.now(), dirty: 1 } } if (aiLocal().acct) aiChanged() }
     const days = LS('dd-days') || {};
     const snap = await getDocs(collection(db, 'users', user.uid, 'days'));

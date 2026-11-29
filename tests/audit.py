@@ -26,7 +26,9 @@ CORS = {'access-control-allow-origin': '*', 'access-control-allow-headers': '*',
 PLAN_REPLY = 'Chào bạn! Bạn đang thiếu đạm.\n- Thêm 1 quả trứng\n<<<PLAN {"type":"meals","meal":"d","items":[{"db":"Cơm trắng [1 chén vừa]","name":"Cơm trắng","servings":1},{"db":"Cá thu","name":"Cá thu kho","grams":120}]}>>>'
 SNAP_REPLY = json.dumps({'food': True, 'items': [{'db': 'Phở bò tái [1 tô]', 'vi': 'Phở bò tái', 'en': 'beef pho', 'type': 'dish', 'grams': 600, 'grams_low': 500, 'grams_high': 700, 'count': 1, 'unit': 'tô', 'confidence': 0.8}], 'meal': 'b'})
 APPMOCK = """window.addEventListener('napai',()=>{window.NapAI.generate=async(o)=>{const r=await fetch('https://mockai.test/app',{method:'POST',body:JSON.stringify(o)});const j=await r.json();if(j.err)throw new Error(j.err);return j.t}})"""
+LABEL_REPLY = json.dumps({'ok': True, 'name': 'Sữa chua uống thử', 'brand': 'Hãng X', 'per': 'serv', 'unit': '1 chai', 'grams': 180, 'kcal': 130, 'p': 5, 'f': 3, 'c': 21, 'fib': None, 'sug': 18, 'na': 90})
 def reply_for(text, has_img, json_mode):
+    if 'bảng dinh dưỡng' in text: return LABEL_REPLY
     return 'OK' if 'một chữ' in text else SNAP_REPLY if (has_img or json_mode) else PLAN_REPLY
 def app_route(route):
     if route.request.method == 'OPTIONS': return route.fulfill(status=204, headers=CORS)
@@ -211,6 +213,50 @@ def run(native, vp, dark, tag):
         pg.click('.exc .pics'); pg.wait_for_timeout(300)
         if not pg.query_selector('.lbx .ytc'): note(tag, 'phóng to ảnh bài tập không có video')
         pg.keyboard.press('Escape'); pg.evaluate("document.querySelectorAll('.lbx').forEach(b=>b.remove())")
+        # ĐỒNG HỒ NGHỈ + GỢI Ý TĂNG TẠ (chỉ ngày hôm nay)
+        pg.evaluate("location.hash='#diary'"); pg.wait_for_timeout(200)
+        while not pg.evaluate("document.querySelector('#dNext').disabled"): pg.click('#dNext'); pg.wait_for_timeout(150)
+        pg.evaluate("location.hash='#gym'"); pg.wait_for_timeout(400)
+        if not pg.query_selector('.exc'): pg.select_option('#gTpl', index=1); pg.click('#gUseTpl'); pg.wait_for_timeout(300)
+        if not pg.query_selector('.exc .sug'): note(tag, 'không có gợi ý tăng tạ cho bài đã tập trước đó')
+        pg.fill('.exc input[data-gs$=",0,1"]', '11'); pg.press('.exc input[data-gs$=",0,1"]', 'Tab'); pg.wait_for_timeout(500)
+        if not pg.query_selector('#restBar'): note(tag, 'ghi xong hiệp không tự bấm giờ nghỉ')
+        else:
+            t1 = pg.evaluate("document.querySelector('#restTime').textContent"); shot('rest'); check(pg, tag + ' rest')
+            pg.click('#restBar [data-rest="30"]'); pg.wait_for_timeout(300)
+            pg.click('#restBar [data-rest="x"]'); pg.wait_for_timeout(200)
+            if pg.query_selector('#restBar'): note(tag, 'không tắt được đồng hồ nghỉ')
+            if t1 not in ('3:00', '2:59', '1:30', '1:29'): note(tag, 'thời gian nghỉ lạ: ' + t1)
+        # MÓN CỦA TÔI
+        pg.evaluate("location.hash='#search'"); pg.wait_for_timeout(300); pg.fill('#q', ''); pg.wait_for_timeout(300)
+        pg.click('#results [data-myadd]'); pg.wait_for_timeout(300)
+        if not pg.query_selector('#cf_name'): note(tag, 'không mở được Tự thêm món')
+        else:
+            check(pg, tag + ' myfood'); shot('myfood')
+            with pg.expect_file_chooser() as fc: pg.click('#cfSnap')
+            fc.value.set_files('/home/claude/snap.jpg'); pg.wait_for_timeout(1200)
+            if pg.evaluate("document.querySelector('#cf_kcal').value") != '130' or pg.evaluate("document.querySelector('#cf_grams').value") != '180': note(tag, 'Gemini đọc nhãn không điền form')
+            pg.fill('#cf_kcal', '300'); pg.click('#cfOk'); pg.wait_for_timeout(300)
+            if 'Kiểm tra lại' not in pg.evaluate("document.querySelector('#cfMsg').textContent"): note(tag, 'không cảnh báo kcal lệch với đạm/carb/béo')
+            pg.fill('#cf_kcal', '130'); pg.click('#cfOk'); pg.wait_for_timeout(500)
+            if 'Món bạn tự thêm' not in pg.evaluate("(document.querySelector('#sheet')||{}).innerText||''"): note(tag, 'lưu món xong không mở nhãn món')
+            kc = pg.evaluate("document.querySelector('#sheet .cal strong').textContent")
+            if not kc.startswith('72'): note(tag, f'món của tôi tính sai kcal/100 g: {kc} (đúng 72,2)')
+            pg.evaluate("document.querySelector('#sx').click()"); pg.wait_for_timeout(200)
+            pg.fill('#q', 'sua chua uong thu'); pg.wait_for_timeout(500)
+            if pg.evaluate("(document.querySelector('#results .item b')||{}).textContent") != 'Sữa chua uống thử': note(tag, 'tìm không ra món của tôi')
+            pg.fill('#q', 'zzmonlaqq'); pg.wait_for_timeout(400)
+            if not pg.query_selector('#results [data-myadd][data-myname]'): note(tag, 'không gợi ý tự thêm khi tìm không ra')
+            pg.fill('#q', ''); pg.wait_for_timeout(300)
+        # NƯỚC + CHẤT XƠ + BIỂU ĐỒ
+        pg.evaluate("location.hash='#diary'"); pg.wait_for_timeout(400)
+        pg.click('[data-wa="250"]'); pg.wait_for_timeout(200); pg.click('[data-wa="500"]'); pg.wait_for_timeout(200)
+        if pg.evaluate("(()=>{const d=JSON.parse(localStorage.getItem('dd-days'));const k=Object.keys(d).sort().pop();return d[k].wa})()") != 750: note(tag, 'nước uống lưu sai')
+        if 'Chất xơ' not in pg.evaluate("document.querySelector('#dsum').innerText"): note(tag, 'tổng ngày thiếu chất xơ')
+        nch = pg.evaluate("document.querySelectorAll('#dsum svg.chart').length")
+        if nch < 2: note(tag, f'biểu đồ tiến trình thiếu ({nch}/2)')
+        pg.evaluate("document.querySelector('.prg').scrollIntoView()"); pg.wait_for_timeout(200); check(pg, tag + ' progress'); shot('progress')
+        pg.evaluate("document.querySelector('.wac').scrollIntoView()"); shot('water')
         # UPDATE BAR (native only)
         if native and not pg.query_selector('.updbar'): note(tag, 'không hiện thanh cập nhật khi có bản mới')
         # account panel
