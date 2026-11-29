@@ -209,7 +209,7 @@ h3{font-size:20px;font-weight:800;margin:8px 0 6px}
 .sur{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.45;color:var(--mut)}.sur b{display:block;color:var(--ink);font-size:15px}.sur i{font-style:normal;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;background:var(--line);color:var(--ink);font-weight:800}.sur.ok i{background:var(--p);color:#fff}
 .trk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.trk div{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}.trk strong{display:block;font-size:30px;line-height:1.1}.trk span{font-size:13px;color:var(--mut)}
 .trrow{display:flex;align-items:center;gap:8px;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}.trrow span:first-child{flex:1}.trrow .x{background:none;border:0;font-size:20px;color:var(--mut);cursor:pointer}
-.aio{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-weight:400;line-height:1.4}.aio input{width:20px;height:20px;flex:none;margin-top:2px}.aiw>.lbc+b{display:block;min-height:40px;padding-right:52px}.warnc{display:block;color:var(--f)}html{overflow-x:clip}.pills .pill{white-space:normal;text-align:left;height:auto;min-height:36px;line-height:1.3}.plan .btn{white-space:normal;height:auto;min-height:40px;line-height:1.25;padding-top:6px;padding-bottom:6px}.bkl{font-size:14px;line-height:1.45;margin:8px 0 4px}.bkl b:first-child{display:block}
+.okc{background:color-mix(in srgb,var(--accent,#1d6b45) 12%,transparent);border-radius:10px;padding:8px 10px;margin:6px 0;font-size:14px}.aio{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-weight:400;line-height:1.4}.aio input{width:20px;height:20px;flex:none;margin-top:2px}.aiw>.lbc+b{display:block;min-height:40px;padding-right:52px}.warnc{display:block;color:var(--f)}html{overflow-x:clip}.pills .pill{white-space:normal;text-align:left;height:auto;min-height:36px;line-height:1.3}.plan .btn{white-space:normal;height:auto;min-height:40px;line-height:1.25;padding-top:6px;padding-bottom:6px}.bkl{font-size:14px;line-height:1.45;margin:8px 0 4px}.bkl b:first-child{display:block}
 .exw{max-width:640px;height:92vh;display:flex;flex-direction:column;padding-bottom:10px}.exh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-right:44px}.exh b{font-size:17px}.nado{display:inline-flex}.exh .hint{margin:0;flex:1;min-width:140px;font-size:12.5px}
 .exlog{flex:1;overflow:auto;padding:8px 0;display:flex;flex-direction:column;gap:8px;min-height:120px}.exlog>*{flex:none}
 .cu{align-self:flex-end;max-width:85%;background:var(--g);color:#fff;border-radius:14px 14px 4px 14px;padding:8px 12px;font-size:15px;line-height:1.45;white-space:pre-wrap}
@@ -1160,14 +1160,14 @@ function go(v){
 const AIK='nd-ai';
 const aiCfg=()=>{try{return JSON.parse(localStorage.getItem(AIK)||'null')||{}}catch(e){return {}}};
 const aiSet=c=>{try{localStorage.setItem(AIK,JSON.stringify(c))}catch(e){}};
-/* Gemini (Google) — miễn phí cho người dùng.
-   1) Mặc định: Gemini của app qua Firebase AI Logic (gói miễn phí của chủ app, người dùng không cần khoá).
-   2) Dự phòng: khoá Gemini riêng, miễn phí, lấy tại aistudio.google.com — dùng khi Gemini của app quá tải/chưa bật. */
+/* Gemini — mỗi người dùng tự kết nối Gemini của chính mình bằng khoá miễn phí từ Google AI Studio.
+   Đăng nhập tài khoản Nạp Đốt thì khoá đi theo tài khoản (mọi máy đăng nhập đều dùng được); không đăng nhập thì khoá chỉ ở máy này. */
 const GEM_MODELS=['gemini-flash-latest','gemini-3.6-flash','gemini-3.5-flash-lite'];
 const ownKey=()=>{const c=aiCfg();return c.prov==='gemini'&&c.key?c:null};
-const builtinAI=()=>!!window.NapAI&&!window.NapAI.down;
-const aiReady=()=>!!ownKey()||builtinAI();
-const aiDownCheck=e=>{if(window.NapAI&&/chưa được bật|App Check|PERMISSION|SERVICE_DISABLED/.test(String(e&&e.message))){window.NapAI.down=true;return true}return false};
+const aiReady=()=>!!ownKey();
+const acctWho=()=>{try{return window.MamSync&&window.MamSync.who?window.MamSync.who():''}catch(e){return ''}};
+const aiPush=()=>{try{window.MamSync&&window.MamSync.ai&&window.MamSync.ai()}catch(e){}};
+window.addEventListener('napai-sync',()=>{try{renderDiary()}catch(e){}});
 async function gemRest(c,sys,msgs,img,json,ms){
   const contents=msgs.map((x,i)=>({role:x.r==='u'?'user':'model',parts:i===msgs.length-1&&img&&x.r==='u'?[{inline_data:{mime_type:'image/jpeg',data:img}},{text:x.t}]:[{text:x.t}]}));
   const body={contents,systemInstruction:{parts:[{text:sys}]}};if(json)body.generationConfig={responseMimeType:'application/json'};
@@ -1187,43 +1187,35 @@ async function gemRest(c,sys,msgs,img,json,ms){
   throw last||new Error('Gemini không trả lời');
 }
 async function aiGen(sys,msgs,img,json,ms){
-  const c=ownKey();if(c)return gemRest(c,sys,msgs,img,json,ms);
-  if(!builtinAI())throw new Error('Gemini của app chưa sẵn sàng. Bấm “Cài đặt Gemini” để dùng khoá Gemini miễn phí của riêng bạn (mất khoảng 2 phút).');
-  try{return await window.NapAI.generate({sys,msgs,img,json})}
-  catch(e){if(aiDownCheck(e))throw new Error('Gemini của app đang tạm ngừng. Bấm “Cài đặt Gemini” để dùng khoá Gemini miễn phí của riêng bạn.');
-    if(/quá tải|hết lượt/.test(e.message))throw new Error(e.message+' Hoặc bấm “Cài đặt Gemini” để dùng khoá miễn phí riêng — không phải chờ.');throw e}
+  const c=ownKey();if(!c)throw new Error('Bạn chưa kết nối Gemini. Bấm “Kết nối Gemini” — miễn phí, mất khoảng 2 phút.');
+  return gemRest(c,sys,msgs,img,json,ms);
 }
 function aiJSON(t){if(!t)throw new Error('AI không trả lời');const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw new Error('AI trả lời sai định dạng');return JSON.parse(t.slice(a,b+1))}
-window.addEventListener('napai',()=>{const b=document.querySelector('#coAi');if(b&&!ownKey())b.textContent='Gemini: miễn phí'});
 async function aiCall({sys,text,img,json,maxTok}){return aiGen(sys,[{r:'u',t:text}],img,json,60000)}
-function aiErr(s,m){m=m||'';return s===400&&/API key|API_KEY/i.test(m)||s===401||s===403&&/key|permission/i.test(m)?'Khoá Gemini không đúng hoặc chưa được bật':s===429?'Khoá Gemini đã dùng hết lượt miễn phí trong phút/ngày này, thử lại sau':s===404?'Mô hình Gemini không có — để trống ô Mô hình':s===400&&/location|region|not supported/i.test(m)?'Gemini chưa hỗ trợ khu vực của bạn':'Lỗi Gemini ('+s+')'+(m?': '+m.slice(0,120):'')}
+function aiErr(s,m){m=m||'';return s===400&&/API key|API_KEY/i.test(m)||s===401||s===403&&/key|permission/i.test(m)?'Khoá Gemini không đúng hoặc chưa được bật':s===429?'Gemini của bạn đã dùng hết lượt miễn phí trong phút/ngày này — thử lại sau ít phút (lượt miễn phí tự làm mới mỗi ngày)':s===404?'Mô hình Gemini không có — để trống ô Mô hình':s===400&&/location|region|not supported/i.test(m)?'Gemini chưa hỗ trợ khu vực của bạn':'Lỗi Gemini ('+s+')'+(m?': '+m.slice(0,120):'')}
 function modal(html,cls){const box=document.createElement('div');box.className='lbx';box.innerHTML=`<div class="lbin ${cls||''}" role="dialog"><button class="icon lbc" aria-label="Đóng">×</button>${html}</div>`;box.addEventListener('click',ev=>{if(ev.target===box||ev.target.closest('.lbc'))box.remove()});document.body.appendChild(box);return box}
 
 /* ---------- Cài đặt AI ---------- */
 function openAiSettings(after){
-  const c=aiCfg(),own=ownKey(),hasB=builtinAI();
-  const box=modal(`<b>Gemini AI — miễn phí</b><p class="hint">App dùng Gemini của Google để nhận diện món ăn qua ảnh và làm chuyên gia dinh dưỡng – thể hình. Người dùng không mất phí.</p>
-  <label class="chk aio"><input type="radio" name="aiS" value="app" ${own?'':'checked'} ${hasB?'':'disabled'}><span><b>Gemini của app</b> — không cần khoá, dùng ngay.${hasB?'':' <em class="warnc">Hiện chưa sẵn sàng (chủ app đang bật).</em>'} Dùng chung lượt miễn phí của app nên giờ cao điểm có thể phải chờ.</span></label>
-  <label class="chk aio"><input type="radio" name="aiS" value="own" ${own||!hasB?'checked':''}><span><b>Khoá Gemini riêng</b> — cũng miễn phí, lượt dùng của riêng bạn, không phải chờ.</span></label>
-  <div id="aiOwn">
-  <details class="hint" ${own?'':'open'}><summary><b>Cách lấy khoá miễn phí (khoảng 2 phút)</b></summary><ol style="margin:6px 0 0;padding-left:18px">
-  <li>Vào <b>aistudio.google.com/apikey</b> và đăng nhập bằng tài khoản Google.</li>
+  const own=ownKey(),who=acctWho();
+  const box=modal(`<b>Kết nối Gemini của bạn</b><p class="hint">Mỗi người dùng kết nối Gemini bằng tài khoản Google của chính mình — miễn phí, lượt dùng riêng, không chung với ai. App dùng Gemini để nhận diện món ăn qua ảnh và làm chuyên gia dinh dưỡng – thể hình.</p>
+  ${own?`<p class="okc">Đang kết nối${own.acct&&who?` · theo tài khoản <b>${esc(who)}</b>`:' · chỉ trên máy này'}${own.auto||own.model?` · mô hình ${esc(own.model||own.auto)}`:''}</p>`:''}
+  <details class="hint" ${own?'':'open'}><summary><b>Lấy khoá miễn phí (khoảng 2 phút)</b></summary><ol style="margin:6px 0 0;padding-left:18px">
+  <li>Mở <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener"><b>aistudio.google.com/apikey</b></a> và đăng nhập bằng tài khoản Google của bạn.</li>
   <li>Bấm <b>Create API key</b> (Tạo khoá API). Không cần thẻ, không cần nạp tiền.</li>
-  <li>Sao chép khoá (thường bắt đầu bằng <b>AIza</b>), dán vào ô dưới đây.</li></ol></details>
+  <li>Bấm biểu tượng sao chép, quay lại đây và dán vào ô dưới.</li></ol></details>
   <label class="fl">Khoá Gemini API<input class="sel" id="aiK" type="password" autocomplete="off" spellcheck="false" value="${esc(own?own.key:'')}" placeholder="AIza…"></label>
-  <label class="fl">Mô hình (để trống = tự chọn)<input class="sel" id="aiM" type="text" list="aiML" autocomplete="off" spellcheck="false" value="${esc(own?own.model||'':'')}" placeholder="${esc((own&&own.auto)||GEM_MODELS[0])}"></label><datalist id="aiML">${GEM_MODELS.map(x=>`<option value="${x}">`).join('')}</datalist>
-  <p class="hint">Khoá chỉ lưu trên máy này, không đồng bộ, không nằm trong bản sao lưu.</p></div>
-  <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="aiSave" style="flex:1">Lưu và thử</button>${own?'<button class="btn alt" id="aiDel">Xoá khoá</button>':''}</div><p class="hint" id="aiMsg"></p>
-  <p class="hint">Ảnh món ăn và số liệu bạn hỏi được gửi tới Google Gemini để phân tích. Với gói miễn phí, Google có thể dùng nội dung này để cải thiện sản phẩm — đừng gửi ảnh có thông tin riêng tư.</p>`,'aiw');
-  const sync=()=>{$('#aiOwn').hidden=box.querySelector('input[name=aiS]:checked').value!=='own'};sync();box.querySelectorAll('input[name=aiS]').forEach(r=>r.onchange=sync);
-  const del=$('#aiDel');if(del)del.onclick=()=>{aiSet({});box.remove();toast(builtinAI()?'Đã xoá khoá — dùng Gemini của app':'Đã xoá khoá Gemini');renderDiary()};
-  $('#aiSave').onclick=async()=>{const mode=box.querySelector('input[name=aiS]:checked').value,old=aiCfg();
-    if(mode==='app'){aiSet({});}
-    else{const key=$('#aiK').value.trim().replace(/\s+/g,''),model=$('#aiM').value.trim();if(!key){$('#aiMsg').textContent='Chưa dán khoá.';return}
-      if(/^sk-/.test(key)){$('#aiMsg').textContent='Đây là khoá OpenAI (ChatGPT). App giờ dùng Gemini — hãy lấy khoá miễn phí tại aistudio.google.com/apikey.';return}
-      aiSet({prov:'gemini',key,model})}
+  ${who?`<label class="chk aio"><input type="checkbox" id="aiAcct" ${!own||own.acct?'checked':''}><span>Lưu khoá vào tài khoản <b>${esc(who)}</b> — đăng nhập máy khác là dùng được ngay. Chỉ bạn đọc được khoá này.</span></label>`:'<p class="hint">Mẹo: đăng nhập tài khoản Nạp Đốt (biểu tượng người ở góc trên) để khoá đi theo tài khoản, dùng được trên mọi máy.</p>'}
+  <details class="hint"><summary>Nâng cao: chọn mô hình</summary><label class="fl">Mô hình (để trống = tự chọn)<input class="sel" id="aiM" type="text" list="aiML" autocomplete="off" spellcheck="false" value="${esc(own?own.model||'':'')}" placeholder="${esc((own&&own.auto)||GEM_MODELS[0])}"></label><datalist id="aiML">${GEM_MODELS.map(x=>`<option value="${x}">`).join('')}</datalist></details>
+  <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="aiSave" style="flex:1">Lưu và thử</button>${own?'<button class="btn alt" id="aiDel">Ngắt kết nối</button>':''}</div><p class="hint" id="aiMsg"></p>
+  <p class="hint">Khoá không nằm trong file sao lưu. Ảnh món ăn và câu hỏi được gửi tới Google Gemini bằng khoá của bạn; với gói miễn phí, Google có thể dùng nội dung để cải thiện sản phẩm — đừng gửi ảnh có thông tin riêng tư.</p>`,'aiw');
+  const del=$('#aiDel');if(del)del.onclick=()=>{const c=ownKey();if(c&&c.acct&&acctWho()){aiSet({unlinkU:Date.now()});aiPush()}else aiSet({});box.remove();toast('Đã ngắt kết nối Gemini');renderDiary()};
+  $('#aiSave').onclick=async()=>{const key=$('#aiK').value.trim().replace(/\s+/g,''),model=$('#aiM').value.trim(),acct=!!($('#aiAcct')&&$('#aiAcct').checked),old=aiCfg();
+    if(!key){$('#aiMsg').textContent='Chưa dán khoá.';return}
+    if(/^sk-/.test(key)){$('#aiMsg').textContent='Đây là khoá OpenAI (ChatGPT). App dùng Gemini — lấy khoá miễn phí tại aistudio.google.com/apikey.';return}
+    aiSet({prov:'gemini',key,model,u:Date.now(),acct,auto:old.key===key?old.auto:undefined,unlinkU:old.acct&&!acct?Date.now():undefined});
     $('#aiMsg').textContent='Đang thử kết nối Gemini…';$('#aiSave').disabled=true;
-    try{const t=await aiCall({sys:'Trả lời ngắn.',text:'Trả lời đúng một chữ: OK',maxTok:20});if(!t)throw new Error('Gemini không trả lời');box.remove();toast(mode==='app'?'Đang dùng Gemini của app':'Đã kết nối khoá Gemini riêng');renderDiary();if(after)after()}
+    try{const t=await aiCall({sys:'Trả lời ngắn.',text:'Trả lời đúng một chữ: OK',maxTok:20});if(!t)throw new Error('Gemini không trả lời');aiPush();box.remove();toast('Đã kết nối Gemini'+(acct?' · lưu theo tài khoản':''));renderDiary();if(after)after()}
     catch(e){aiSet(old);$('#aiMsg').textContent=e.message;$('#aiSave').disabled=false}};
 }
 
@@ -1336,7 +1328,7 @@ function coachCard(){
   const M=prof?coach(day).slice(0,5):[];const rem=remCfg(),nat=!!NotiP();
   return `<div class="meal coach"><div class="mh"><b>${prof?'Trợ lý':'Chụp món ăn'}</b>${prof?'<button class="btn sm" id="coAsk">Hỏi Gemini</button>':''}</div>
   ${M.map(([l,t])=>`<p class="cm ${l}">${t}</p>`).join('')}
-  <div class="corow"><button class="btn sm alt" id="coSnap">Chụp món ăn</button><button class="btn sm alt" id="coPick">Chọn ảnh</button>${nat?`<button class="btn sm alt" id="coRem">${rem.on?'Nhắc: bật':'Bật nhắc nhở'}</button>`:''}<button class="btn sm alt" id="coAi">${ownKey()?'Gemini: khoá riêng':builtinAI()?'Gemini: miễn phí':'Cài đặt Gemini'}</button></div>
+  <div class="corow"><button class="btn sm alt" id="coSnap">Chụp món ăn</button><button class="btn sm alt" id="coPick">Chọn ảnh</button>${nat?`<button class="btn sm alt" id="coRem">${rem.on?'Nhắc: bật':'Bật nhắc nhở'}</button>`:''}<button class="btn sm alt" id="coAi">${ownKey()?'Gemini: đã kết nối':'Kết nối Gemini'}</button></div>
   ${prof?'':'<p class="hint" style="margin:6px 0 0">Nhập hồ sơ ở trên để trợ lý tính thiếu/thừa calo cho bạn.</p>'}${nat||!prof?'':'<p class="hint" style="margin:6px 0 0">Thông báo nhắc chỉ có trên app Android; bản web/iPhone xem trợ lý tại đây.</p>'}</div>`;
 }
 function bindCoach(){
@@ -1462,7 +1454,7 @@ function openExpert(seed){
     const img=chatImg;chatImg=null;box.querySelector('#exPrev').innerHTML='';
     try{const t=await aiChat(EXPERT_SYS,hist,img,2500);const b=chatGet();b.push({r:'a',t:t||'(AI không trả lời)',ts:Date.now()});chatPut(b)}
     catch(e){const b=chatGet();b.push({r:'a',t:'⚠ '+e.message,ts:Date.now()});chatPut(b)}
-    go.disabled=false;draw();if(!aiReady()||/khoá|Khoá|Gemini của app|hết lượt|quá tải|mô hình/.test((chatGet().slice(-1)[0]||{}).t||'')&&(chatGet().slice(-1)[0]||{}).t.startsWith('⚠')){log.insertAdjacentHTML('beforeend','<button class="btn sm" id="exKey" style="align-self:flex-start;flex:none">Cài đặt Gemini</button>');box.querySelector('#exKey').onclick=()=>{box.remove();openAiSettings(()=>openExpert())}}};
+    go.disabled=false;draw();if(!aiReady()||/khoá|Khoá|hết lượt|quá tải|mô hình/.test((chatGet().slice(-1)[0]||{}).t||'')&&(chatGet().slice(-1)[0]||{}).t.startsWith('⚠')){log.insertAdjacentHTML('beforeend','<button class="btn sm" id="exKey" style="align-self:flex-start;flex:none">Kết nối Gemini</button>');box.querySelector('#exKey').onclick=()=>{box.remove();openAiSettings(()=>openExpert())}}};
   box.querySelector('#exGo').onclick=()=>{const t=box.querySelector('#exT');const q=t.value;t.value='';send(q)};
   box.querySelector('#exT').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();box.querySelector('#exGo').click()}};
   box.querySelector('#exQ').onclick=e=>{const p=e.target.closest('[data-exq]');if(p)send(p.dataset.exq)};

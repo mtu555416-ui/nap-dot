@@ -9,7 +9,6 @@ import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, onA
   createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, sendPasswordResetEmail,
   sendEmailVerification, deleteUser, EmailAuthProvider, reauthenticateWithCredential } from 'firebase/auth';
 import { getFirestore, doc, getDoc, setDoc, getDocs, collection, writeBatch, deleteDoc } from 'firebase/firestore';
-import { getAI, getGenerativeModel, GoogleAIBackend } from 'firebase/ai';
 
 const CFG = window.NAPDOT_FIREBASE;
 const PRIVACY = window.NAPDOT_PRIVACY_URL || '';
@@ -44,6 +43,27 @@ function localChange(k, v) {
 }
 function localPhoto(id, url) { meta.photos[id] = { u: Date.now(), dirty: 1, del: !url }; saveMeta(); debounce('ph', pushPhotos, 800) }
 
+/* ---------- khoá Gemini riêng đi theo tài khoản (chỉ chủ tài khoản đọc được — quy tắc Firestore) ---------- */
+const AIK = 'nd-ai';
+function aiLocal() { return LS(AIK) || {} }
+async function pushAi() {
+  if (!user) return; const c = aiLocal();
+  if (!c.acct && !c.unlinkU) return;
+  const v = c.acct && c.key ? { key: c.key, model: c.model || '', u: c.u || Date.now() } : { key: '', model: '', u: c.unlinkU || Date.now() };
+  try { await setDoc(doc(db, 'users', user.uid), { ai: v }, { merge: true }); if (c.unlinkU) { const n = aiLocal(); delete n.unlinkU; LSset(AIK, n) } } catch (e) { setStatus('error', e.code || e.message) }
+}
+function aiChanged() { debounce('ai', pushAi, 300) }
+function mergeAi(r) {
+  const c = aiLocal(), a = r && r.ai; if (!a) { if (c.acct) aiChanged(); return false }
+  if ((a.u || 0) > (c.u || 0)) {
+    if (a.key) LSset(AIK, { prov: 'gemini', key: a.key, model: a.model || '', u: a.u, acct: true, auto: c.key === a.key ? c.auto : undefined });
+    else if (c.acct) localStorage.removeItem(AIK);
+    window.dispatchEvent(new Event('napai-sync')); return true;
+  }
+  if (c.acct && (c.u || 0) > (a.u || 0)) aiChanged();
+  return false;
+}
+
 /* ---------- push ---------- */
 async function pushDays() {
   if (!user) return; const days = LS('dd-days') || {}; const b = writeBatch(db); let n = 0;
@@ -56,7 +76,7 @@ async function pushDays() {
 }
 async function pushUser() {
   if (!user || !meta.user.dirty) return;
-  try { setStatus('saving'); await setDoc(doc(db, 'users', user.uid), { ...userPayload(), u: meta.user.u }); meta.user.dirty = 0; meta.last = Date.now(); saveMeta(); setStatus('ok') }
+  try { setStatus('saving'); await setDoc(doc(db, 'users', user.uid), { ...userPayload(), u: meta.user.u }, { merge: true }); meta.user.dirty = 0; meta.last = Date.now(); saveMeta(); setStatus('ok') }
   catch (e) { setStatus('error', e.code || e.message) }
 }
 async function pushPhotos() {
@@ -79,13 +99,13 @@ async function pull() {
   try {
     const us = await getDoc(doc(db, 'users', user.uid));
     if (us.exists()) {
-      const r = us.data();
+      const r = us.data(); if (mergeAi(r)) changed = true;
       if ((r.u || 0) > (meta.user.u || 0)) {
         if (r.prof !== undefined && r.prof !== null) LSset('dd-prof', r.prof);
         if (r.slots) LSset('dd-slots', r.slots); if (r.rkn !== undefined && r.rkn !== null) LSset('dd-rkn', r.rkn);
         meta.user = { h: hash(JSON.stringify(userPayload())), u: r.u, dirty: 0 }; changed = true;
       } else if (meta.user.h || LS('dd-prof')) meta.user.dirty = 1;
-    } else if (LS('dd-prof')) { meta.user = { h: hash(JSON.stringify(userPayload())), u: Date.now(), dirty: 1 } }
+    } else { if (LS('dd-prof')) { meta.user = { h: hash(JSON.stringify(userPayload())), u: Date.now(), dirty: 1 } } if (aiLocal().acct) aiChanged() }
     const days = LS('dd-days') || {};
     const snap = await getDocs(collection(db, 'users', user.uid, 'days'));
     const seen = new Set();
@@ -152,7 +172,7 @@ async function onClick(e) {
     if (act === 'in') { await signInWithEmailAndPassword(auth, v('acE').trim(), v('acP')); note = '' }
     if (act === 'reset') { const em = v('acE').trim(); if (!em) { note = 'Nhập email trước rồi bấm Quên mật khẩu.'; return renderPanel() } await sendPasswordResetEmail(auth, em); note = 'Đã gửi email đặt lại mật khẩu (nếu email có tài khoản).' }
     if (act === 'sync') { await pull() }
-    if (act === 'out') { await signOut(auth); note = 'Đã đăng xuất. Dữ liệu vẫn còn trên máy này.' }
+    if (act === 'out') { await signOut(auth); if (aiLocal().acct) { localStorage.removeItem(AIK); window.dispatchEvent(new Event('napai-sync')) } note = 'Đã đăng xuất. Dữ liệu vẫn còn trên máy này; khoá Gemini của tài khoản đã được gỡ khỏi máy.' }
     if (act === 'del') {
       if (!a.dataset.armed) { a.dataset.armed = '1'; a.textContent = 'Bấm lần nữa để xoá vĩnh viễn'; return }
       const pw = v('acDP'); if (!pw) { note = 'Nhập mật khẩu để xác nhận xoá.'; return renderPanel() }
@@ -183,36 +203,8 @@ function start() {
     auth = initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence] });
     db = getFirestore(app);
   } catch (e) { setStatus('error', e.message); return }
-  /* Gemini của app (Firebase AI Logic → Gemini Developer API, gói miễn phí): người dùng không cần khoá */
-  try {
-    const ai = getAI(app, { backend: new GoogleAIBackend() });
-    const MODELS = CFG.aiModel ? [CFG.aiModel] : ['gemini-flash-latest', 'gemini-3.6-flash', 'gemini-3.5-flash-lite'];
-    window.NapAI = {
-      model: MODELS[0],
-      async generate({ sys, msgs, img, json }) {
-        const contents = msgs.map((m, i) => ({ role: m.r === 'u' ? 'user' : 'model', parts: i === msgs.length - 1 && img && m.r === 'u' ? [{ inlineData: { mimeType: 'image/jpeg', data: img } }, { text: m.t }] : [{ text: m.t }] }));
-        const order = [window.NapAI.model, ...MODELS.filter(x => x !== window.NapAI.model)];
-        let last;
-        for (const name of order) {
-          const model = getGenerativeModel(ai, { model: name, systemInstruction: sys, generationConfig: json ? { responseMimeType: 'application/json' } : {} });
-          try { const r = await model.generateContent({ contents }); window.NapAI.model = name; return r.response.text() }
-          catch (e) {
-            const m = String(e && (e.code || '') + ' ' + (e.message || ''));
-            if (/404|not found|NOT_FOUND/i.test(m) && !/api-not-enabled|not been used/i.test(m)) { last = e; continue }
-            throw new Error(/app-check|AppCheck/i.test(m) ? 'Gemini của app bị chặn bởi App Check'
-              : /api-not-enabled|not been used|SERVICE_DISABLED|403|PERMISSION/i.test(m) ? 'Gemini của app chưa được bật (Firebase AI Logic)'
-              : /429|quota|RESOURCE_EXHAUSTED/i.test(m) ? 'Gemini của app đang quá tải hoặc hết lượt miễn phí hôm nay, thử lại sau.'
-              : /SAFETY|blocked/i.test(m) ? 'Gemini từ chối trả lời câu này'
-              : /fetch|network|Failed to/i.test(m) ? 'Không kết nối được Gemini — kiểm tra mạng' : 'Lỗi Gemini: ' + (e.message || m).slice(0, 140));
-          }
-        }
-        throw new Error('Lỗi Gemini: không tìm thấy mô hình' + (last ? ' (' + String(last.message || '').slice(0, 80) + ')' : ''));
-      }
-    };
-    window.dispatchEvent(new Event('napai'));
-  } catch (e) {}
   onAuthStateChanged(auth, u => { user = u; dot(); renderPanel(); if (u) pull() });
   window.addEventListener('online', () => { if (user) { pushUser(); pushDays(); pushPhotos() } });
 }
-window.MamSync = { local: localChange, photo: localPhoto, open, pull };
+window.MamSync = { local: localChange, photo: localPhoto, open, pull, ai: aiChanged, who: () => user ? (user.email || 'tài khoản') : '' };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
