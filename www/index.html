@@ -209,9 +209,9 @@ h3{font-size:20px;font-weight:800;margin:8px 0 6px}
 .sur{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.45;color:var(--mut)}.sur b{display:block;color:var(--ink);font-size:15px}.sur i{font-style:normal;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;background:var(--line);color:var(--ink);font-weight:800}.sur.ok i{background:var(--p);color:#fff}
 .trk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.trk div{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}.trk strong{display:block;font-size:30px;line-height:1.1}.trk span{font-size:13px;color:var(--mut)}
 .trrow{display:flex;align-items:center;gap:8px;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}.trrow span:first-child{flex:1}.trrow .x{background:none;border:0;font-size:20px;color:var(--mut);cursor:pointer}
-.aiw>.lbc+b{display:block;min-height:40px;padding-right:52px}.warnc{display:block;color:var(--f)}html{overflow-x:clip}.pills .pill{white-space:normal;text-align:left;height:auto;min-height:36px;line-height:1.3}.plan .btn{white-space:normal;height:auto;min-height:40px;line-height:1.25;padding-top:6px;padding-bottom:6px}.bkl{font-size:14px;line-height:1.45;margin:8px 0 4px}.bkl b:first-child{display:block}
+.aio{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-weight:400;line-height:1.4}.aio input{width:20px;height:20px;flex:none;margin-top:2px}.aiw>.lbc+b{display:block;min-height:40px;padding-right:52px}.warnc{display:block;color:var(--f)}html{overflow-x:clip}.pills .pill{white-space:normal;text-align:left;height:auto;min-height:36px;line-height:1.3}.plan .btn{white-space:normal;height:auto;min-height:40px;line-height:1.25;padding-top:6px;padding-bottom:6px}.bkl{font-size:14px;line-height:1.45;margin:8px 0 4px}.bkl b:first-child{display:block}
 .exw{max-width:640px;height:92vh;display:flex;flex-direction:column;padding-bottom:10px}.exh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-right:44px}.exh b{font-size:17px}.nado{display:inline-flex}.exh .hint{margin:0;flex:1;min-width:140px;font-size:12.5px}
-.exlog{flex:1;overflow:auto;padding:8px 0;display:flex;flex-direction:column;gap:8px;min-height:120px}
+.exlog{flex:1;overflow:auto;padding:8px 0;display:flex;flex-direction:column;gap:8px;min-height:120px}.exlog>*{flex:none}
 .cu{align-self:flex-end;max-width:85%;background:var(--g);color:#fff;border-radius:14px 14px 4px 14px;padding:8px 12px;font-size:15px;line-height:1.45;white-space:pre-wrap}
 .ca{align-self:flex-start;max-width:96%;background:var(--panel,#f4f5f3);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:8px 12px;font-size:15px;line-height:1.5}.ca p{margin:6px 0}.ca ul{margin:4px 0;padding-left:20px}.ca li{margin:3px 0}.ca.typing{color:var(--mut);font-style:italic}
 .plan{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0;background:var(--bg)}.plan .pi{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px}.plan .pi small{color:var(--mut)}.plan .pi.tot{font-weight:800;border-bottom:0}.plan .btn{width:100%;margin-top:6px}
@@ -303,7 +303,7 @@ b,strong,h1,h2,h3,.sec{font-weight:800}
 
   <section class="view" id="v-gym">
     <div class="dayhead"><button class="icon" id="gPrev" aria-label="Ngày trước">‹</button><h3 id="gTitle">Hôm nay</h3><button class="icon" id="gNext" aria-label="Ngày sau">›</button></div>
-    <button class="btn alt exbtn" data-expert="Buổi tập hôm nay nên tập gì? Dựa vào số hiệp từng nhóm cơ tuần này và sức mạnh của tôi.">Hỏi ChatGPT: hôm nay tập gì?</button>
+    <button class="btn alt exbtn" data-expert="Buổi tập hôm nay nên tập gì? Dựa vào số hiệp từng nhóm cơ tuần này và sức mạnh của tôi.">Hỏi Gemini: hôm nay tập gì?</button>
     <div id="gWeek"></div><div id="gStr"></div><div id="gCar"></div>
   </section>
 
@@ -422,7 +422,7 @@ function homeHTML(){
   const rec=(st.get('recent',[])||[]).map(id=>F.find(f=>f.id===id)).filter(Boolean).slice(0,8);
   const rq=(st.get('rq',[])||[]).slice(0,6);
   const row=f=>`<li class="item" data-id="${esc(f.id)}"><span class="thumb">${foodSvg(f,46)}</span><b>${esc(title(f))}</b><span class="kc">${fmt(f.v[0]*defG(f)/100)}<small>kcal · ${esc(f.su?'1 phần':fmt(defG(f))+' g')}</small></span><button class="qa" data-qa="${esc(f.id)}" aria-label="Thêm nhanh ${esc(title(f))}">+</button><span class="en">${f.su?esc(f.su)+' · ':''}${esc(GV[f.g])}</span></li>`;
-  card+=`<li><div class="snaprow"><button class="btn" data-snap="1"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg> Chụp món ăn để tính calo</button><button class="btn alt" data-snap="0" aria-label="Chọn ảnh có sẵn">Chọn ảnh</button></div>${prof?'<button class="btn alt exbtn" data-expert="1">Hỏi ChatGPT · dinh dưỡng & gym</button>':''}</li>`;
+  card+=`<li><div class="snaprow"><button class="btn" data-snap="1"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg> Chụp món ăn để tính calo</button><button class="btn alt" data-snap="0" aria-label="Chọn ảnh có sẵn">Chọn ảnh</button></div>${prof?'<button class="btn alt exbtn" data-expert="1">Hỏi Gemini · dinh dưỡng & gym</button>':''}</li>`;
   return card+(rec.length?`<li class="hsec">Món hay ăn<span class="hint" style="margin:0;font-weight:400">bấm + để thêm nhanh</span></li>${rec.map(row).join('')}`:'')
    +(rq.length?`<li class="hsec">Tìm gần đây<button data-clrq="1">Xoá</button></li><li><div class="pills">${rq.map(q=>`<button class="pill" data-pq="${esc(q)}">${esc(q)}</button>`).join('')}</div></li>`:'')
    +`<li class="hsec">Món Việt phổ biến</li><li><div class="pills">${POPQ.map(q=>`<button class="pill" data-pq="${esc(q)}">${esc(q)}</button>`).join('')}</div></li>
@@ -1160,58 +1160,71 @@ function go(v){
 const AIK='nd-ai';
 const aiCfg=()=>{try{return JSON.parse(localStorage.getItem(AIK)||'null')||{}}catch(e){return {}}};
 const aiSet=c=>{try{localStorage.setItem(AIK,JSON.stringify(c))}catch(e){}};
-const aiReady=()=>{const c=aiCfg();return c.prov==='openai'&&!!c.key};
-/* ChatGPT (OpenAI API). Mô hình mặc định tự chọn theo khoá: mới & rẻ nhất có sẵn trong tài khoản. */
-const GPT_PREF=['gpt-6-luna','gpt-6.2-sol','gpt-6-sol','gpt-5.6-luna','gpt-5.4-mini','gpt-5-mini','gpt-4.1-mini','gpt-4o-mini'];
-const GPT_DEF='gpt-6-luna';
-const gptReason=m=>/^(gpt-[5-9]|o\d)/.test(m)&&!/chat/.test(m);
-async function gptPick(key){try{const r=await fetch('https://api.openai.com/v1/models',{headers:{authorization:'Bearer '+key}});if(!r.ok)return '';const j=await r.json();const have=new Set((j.data||[]).map(x=>x.id));return GPT_PREF.find(m=>have.has(m))||''}catch(e){return ''}}
-async function gptCall(sys,msgs,img,json,maxTok,ms){
-  const c=aiCfg();if(c.prov!=='openai'||!c.key)throw new Error('Chưa kết nối ChatGPT');
-  const model=(c.model||'').trim()||c.auto||GPT_DEF;
-  const m=[{role:'system',content:sys}].concat(msgs.map((x,i)=>({role:x.r==='u'?'user':'assistant',content:i===msgs.length-1&&img&&x.r==='u'?[{type:'image_url',image_url:{url:'data:image/jpeg;base64,'+img,detail:'high'}},{type:'text',text:x.t}]:x.t})));
-  const body={model,messages:m,max_completion_tokens:(maxTok||2000)+(gptReason(model)?4000:0)};
-  if(gptReason(model))body.reasoning_effort='low';
-  if(json&&/json/i.test(sys+msgs.map(x=>x.t).join(' ')))body.response_format={type:'json_object'};
-  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),ms||90000);
-  try{
-    const r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json',authorization:'Bearer '+c.key},body:JSON.stringify(body)});
-    const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(aiErr(r.status,j.error&&j.error.message,j.error&&j.error.code));
-    const ch=(j.choices||[])[0]||{},msg=ch.message||{};
-    if(msg.refusal)throw new Error('ChatGPT từ chối trả lời câu này');
-    const t=typeof msg.content==='string'?msg.content:Array.isArray(msg.content)?msg.content.map(x=>x.text||'').join(''):'';
-    if(!t&&ch.finish_reason==='length')throw new Error('ChatGPT trả lời bị cắt, thử hỏi ngắn hơn');
-    return t;
-  }catch(e){if(e.name==='AbortError')throw new Error('ChatGPT phản hồi quá lâu, thử lại');if(e instanceof TypeError)throw new Error('Không kết nối được ChatGPT — kiểm tra mạng');throw e}
-  finally{clearTimeout(to)}
+/* Gemini (Google) — miễn phí cho người dùng.
+   1) Mặc định: Gemini của app qua Firebase AI Logic (gói miễn phí của chủ app, người dùng không cần khoá).
+   2) Dự phòng: khoá Gemini riêng, miễn phí, lấy tại aistudio.google.com — dùng khi Gemini của app quá tải/chưa bật. */
+const GEM_MODELS=['gemini-flash-latest','gemini-3.6-flash','gemini-3.5-flash-lite'];
+const ownKey=()=>{const c=aiCfg();return c.prov==='gemini'&&c.key?c:null};
+const builtinAI=()=>!!window.NapAI&&!window.NapAI.down;
+const aiReady=()=>!!ownKey()||builtinAI();
+const aiDownCheck=e=>{if(window.NapAI&&/chưa được bật|App Check|PERMISSION|SERVICE_DISABLED/.test(String(e&&e.message))){window.NapAI.down=true;return true}return false};
+async function gemRest(c,sys,msgs,img,json,ms){
+  const contents=msgs.map((x,i)=>({role:x.r==='u'?'user':'model',parts:i===msgs.length-1&&img&&x.r==='u'?[{inline_data:{mime_type:'image/jpeg',data:img}},{text:x.t}]:[{text:x.t}]}));
+  const body={contents,systemInstruction:{parts:[{text:sys}]}};if(json)body.generationConfig={responseMimeType:'application/json'};
+  const list=c.model?[c.model]:[...new Set([c.auto,...GEM_MODELS].filter(Boolean))];let last;
+  for(const model of list){
+    const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),ms||90000);
+    try{
+      const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json','x-goog-api-key':c.key},body:JSON.stringify(body)});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok){last=new Error(aiErr(r.status,j.error&&j.error.message));if(r.status===404&&!c.model)continue;throw last}
+      if(c.auto!==model&&!c.model){aiSet({...aiCfg(),auto:model})}
+      const cand=(j.candidates||[])[0];if(cand&&/SAFETY|PROHIBITED/.test(cand.finishReason||''))throw new Error('Gemini từ chối trả lời câu này');
+      return cand&&cand.content?(cand.content.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join(''):'';
+    }catch(e){if(e.name==='AbortError')throw new Error('Gemini phản hồi quá lâu, thử lại');if(e instanceof TypeError)throw new Error('Không kết nối được Gemini — kiểm tra mạng');throw e}
+    finally{clearTimeout(to)}
+  }
+  throw last||new Error('Gemini không trả lời');
+}
+async function aiGen(sys,msgs,img,json,ms){
+  const c=ownKey();if(c)return gemRest(c,sys,msgs,img,json,ms);
+  if(!builtinAI())throw new Error('Gemini của app chưa sẵn sàng. Bấm “Cài đặt Gemini” để dùng khoá Gemini miễn phí của riêng bạn (mất khoảng 2 phút).');
+  try{return await window.NapAI.generate({sys,msgs,img,json})}
+  catch(e){if(aiDownCheck(e))throw new Error('Gemini của app đang tạm ngừng. Bấm “Cài đặt Gemini” để dùng khoá Gemini miễn phí của riêng bạn.');
+    if(/quá tải|hết lượt/.test(e.message))throw new Error(e.message+' Hoặc bấm “Cài đặt Gemini” để dùng khoá miễn phí riêng — không phải chờ.');throw e}
 }
 function aiJSON(t){if(!t)throw new Error('AI không trả lời');const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw new Error('AI trả lời sai định dạng');return JSON.parse(t.slice(a,b+1))}
-async function aiCall({sys,text,img,json,maxTok}){return gptCall(sys,[{r:'u',t:text}],img,json,maxTok,60000)}
-function aiErr(s,m,code){m=m||'';return code==='insufficient_quota'||/quota|billing/i.test(m)?'Tài khoản OpenAI hết tiền hoặc chưa nạp tiền (vào platform.openai.com → Billing)':s===401?'Khoá ChatGPT không đúng hoặc đã bị xoá':s===403?'Khoá ChatGPT không có quyền dùng mô hình này':s===429?'ChatGPT đang quá tải hoặc vượt giới hạn phút này, thử lại sau':(s===404||s===400)&&/model/i.test(m)?'Tài khoản chưa dùng được mô hình này — để trống ô Mô hình':'Lỗi ChatGPT ('+s+')'+(m?': '+m.slice(0,120):'')}
+window.addEventListener('napai',()=>{const b=document.querySelector('#coAi');if(b&&!ownKey())b.textContent='Gemini: miễn phí'});
+async function aiCall({sys,text,img,json,maxTok}){return aiGen(sys,[{r:'u',t:text}],img,json,60000)}
+function aiErr(s,m){m=m||'';return s===400&&/API key|API_KEY/i.test(m)||s===401||s===403&&/key|permission/i.test(m)?'Khoá Gemini không đúng hoặc chưa được bật':s===429?'Khoá Gemini đã dùng hết lượt miễn phí trong phút/ngày này, thử lại sau':s===404?'Mô hình Gemini không có — để trống ô Mô hình':s===400&&/location|region|not supported/i.test(m)?'Gemini chưa hỗ trợ khu vực của bạn':'Lỗi Gemini ('+s+')'+(m?': '+m.slice(0,120):'')}
 function modal(html,cls){const box=document.createElement('div');box.className='lbx';box.innerHTML=`<div class="lbin ${cls||''}" role="dialog"><button class="icon lbc" aria-label="Đóng">×</button>${html}</div>`;box.addEventListener('click',ev=>{if(ev.target===box||ev.target.closest('.lbc'))box.remove()});document.body.appendChild(box);return box}
 
 /* ---------- Cài đặt AI ---------- */
 function openAiSettings(after){
-  const c=aiCfg(),ok=c.prov==='openai'&&c.key;
-  const box=modal(`<b>Kết nối ChatGPT</b><p class="hint">App dùng ChatGPT (OpenAI) để nhận diện món ăn qua ảnh và làm chuyên gia dinh dưỡng – thể hình. Mỗi người dùng khoá OpenAI của riêng mình; khoá chỉ lưu trên máy này, không đồng bộ, không sao lưu.</p>
-  <details class="hint" ${ok?'':'open'}><summary><b>Cách lấy khoá (khoảng 3 phút)</b></summary><ol style="margin:6px 0 0;padding-left:18px">
-  <li>Vào <b>platform.openai.com</b>, đăng nhập bằng tài khoản ChatGPT hoặc Google.</li>
-  <li><b>Settings → Billing</b>: nạp tối thiểu 5 USD (gói ChatGPT Plus không dùng được cho app).</li>
-  <li><b>API keys → Create new secret key</b> → sao chép khoá bắt đầu bằng <b>sk-</b>.</li>
-  <li>Dán vào ô dưới đây → <b>Lưu và thử</b>.</li></ol>
-  <p style="margin:6px 0 0">Chi phí ước tính: một lần chụp món hoặc một câu hỏi thường dưới 1 xu Mỹ (khoảng vài chục đồng) với mô hình mặc định.</p></details>
-  <label class="fl">Khoá OpenAI API<input class="sel" id="aiK" type="password" autocomplete="off" spellcheck="false" value="${esc(ok?c.key:'')}" placeholder="sk-…"></label>
-  <label class="fl">Mô hình (để trống = tự chọn)<input class="sel" id="aiM" type="text" list="aiML" autocomplete="off" spellcheck="false" value="${esc(c.prov==='openai'?c.model||'':'')}" placeholder="${esc(c.auto||GPT_DEF)}"></label><datalist id="aiML">${GPT_PREF.map(x=>`<option value="${x}">`).join('')}</datalist>
-  <p class="hint">Để trống: app tự chọn mô hình mới và rẻ nhất mà tài khoản dùng được. Muốn suy luận sâu hơn (đắt hơn): gõ <b>gpt-6.2-sol</b>.</p>
-  <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="aiSave" style="flex:1">Lưu và thử</button>${ok?'<button class="btn alt" id="aiDel">Ngắt kết nối</button>':''}</div><p class="hint" id="aiMsg"></p>
-  <p class="hint">Ảnh món ăn và số liệu bạn hỏi sẽ được gửi tới OpenAI để phân tích.</p>`,'aiw');
-  const del=$('#aiDel');if(del)del.onclick=()=>{aiSet({});box.remove();toast('Đã ngắt kết nối ChatGPT');renderDiary()};
-  $('#aiSave').onclick=async()=>{const key=$('#aiK').value.trim().replace(/\s+/g,''),model=$('#aiM').value.trim();if(!key){$('#aiMsg').textContent='Chưa dán khoá.';return}
-    if(!/^sk-/.test(key)){$('#aiMsg').textContent='Khoá OpenAI phải bắt đầu bằng “sk-”. Kiểm tra lại đã sao chép đủ chưa.';return}
-    const old=aiCfg();$('#aiMsg').textContent='Đang thử kết nối ChatGPT…';$('#aiSave').disabled=true;
-    const auto=model?'':await gptPick(key);aiSet({prov:'openai',key,model,auto});
-    try{const t=await aiCall({sys:'Trả lời ngắn.',text:'Trả lời đúng một chữ: OK',maxTok:20});if(!t)throw new Error('ChatGPT không trả lời');box.remove();toast('Đã kết nối ChatGPT'+(model||auto?' · '+(model||auto):''));renderDiary();if(after)after()}
-    catch(e){aiSet(old.prov==='openai'?old:{});$('#aiMsg').textContent=e.message;$('#aiSave').disabled=false}};
+  const c=aiCfg(),own=ownKey(),hasB=builtinAI();
+  const box=modal(`<b>Gemini AI — miễn phí</b><p class="hint">App dùng Gemini của Google để nhận diện món ăn qua ảnh và làm chuyên gia dinh dưỡng – thể hình. Người dùng không mất phí.</p>
+  <label class="chk aio"><input type="radio" name="aiS" value="app" ${own?'':'checked'} ${hasB?'':'disabled'}><span><b>Gemini của app</b> — không cần khoá, dùng ngay.${hasB?'':' <em class="warnc">Hiện chưa sẵn sàng (chủ app đang bật).</em>'} Dùng chung lượt miễn phí của app nên giờ cao điểm có thể phải chờ.</span></label>
+  <label class="chk aio"><input type="radio" name="aiS" value="own" ${own||!hasB?'checked':''}><span><b>Khoá Gemini riêng</b> — cũng miễn phí, lượt dùng của riêng bạn, không phải chờ.</span></label>
+  <div id="aiOwn">
+  <details class="hint" ${own?'':'open'}><summary><b>Cách lấy khoá miễn phí (khoảng 2 phút)</b></summary><ol style="margin:6px 0 0;padding-left:18px">
+  <li>Vào <b>aistudio.google.com/apikey</b> và đăng nhập bằng tài khoản Google.</li>
+  <li>Bấm <b>Create API key</b> (Tạo khoá API). Không cần thẻ, không cần nạp tiền.</li>
+  <li>Sao chép khoá (thường bắt đầu bằng <b>AIza</b>), dán vào ô dưới đây.</li></ol></details>
+  <label class="fl">Khoá Gemini API<input class="sel" id="aiK" type="password" autocomplete="off" spellcheck="false" value="${esc(own?own.key:'')}" placeholder="AIza…"></label>
+  <label class="fl">Mô hình (để trống = tự chọn)<input class="sel" id="aiM" type="text" list="aiML" autocomplete="off" spellcheck="false" value="${esc(own?own.model||'':'')}" placeholder="${esc((own&&own.auto)||GEM_MODELS[0])}"></label><datalist id="aiML">${GEM_MODELS.map(x=>`<option value="${x}">`).join('')}</datalist>
+  <p class="hint">Khoá chỉ lưu trên máy này, không đồng bộ, không nằm trong bản sao lưu.</p></div>
+  <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="aiSave" style="flex:1">Lưu và thử</button>${own?'<button class="btn alt" id="aiDel">Xoá khoá</button>':''}</div><p class="hint" id="aiMsg"></p>
+  <p class="hint">Ảnh món ăn và số liệu bạn hỏi được gửi tới Google Gemini để phân tích. Với gói miễn phí, Google có thể dùng nội dung này để cải thiện sản phẩm — đừng gửi ảnh có thông tin riêng tư.</p>`,'aiw');
+  const sync=()=>{$('#aiOwn').hidden=box.querySelector('input[name=aiS]:checked').value!=='own'};sync();box.querySelectorAll('input[name=aiS]').forEach(r=>r.onchange=sync);
+  const del=$('#aiDel');if(del)del.onclick=()=>{aiSet({});box.remove();toast(builtinAI()?'Đã xoá khoá — dùng Gemini của app':'Đã xoá khoá Gemini');renderDiary()};
+  $('#aiSave').onclick=async()=>{const mode=box.querySelector('input[name=aiS]:checked').value,old=aiCfg();
+    if(mode==='app'){aiSet({});}
+    else{const key=$('#aiK').value.trim().replace(/\s+/g,''),model=$('#aiM').value.trim();if(!key){$('#aiMsg').textContent='Chưa dán khoá.';return}
+      if(/^sk-/.test(key)){$('#aiMsg').textContent='Đây là khoá OpenAI (ChatGPT). App giờ dùng Gemini — hãy lấy khoá miễn phí tại aistudio.google.com/apikey.';return}
+      aiSet({prov:'gemini',key,model})}
+    $('#aiMsg').textContent='Đang thử kết nối Gemini…';$('#aiSave').disabled=true;
+    try{const t=await aiCall({sys:'Trả lời ngắn.',text:'Trả lời đúng một chữ: OK',maxTok:20});if(!t)throw new Error('Gemini không trả lời');box.remove();toast(mode==='app'?'Đang dùng Gemini của app':'Đã kết nối khoá Gemini riêng');renderDiary();if(after)after()}
+    catch(e){aiSet(old);$('#aiMsg').textContent=e.message;$('#aiSave').disabled=false}};
 }
 
 /* ---------- Chụp món ăn ---------- */
@@ -1321,9 +1334,9 @@ function coach(k){
 }
 function coachCard(){
   const M=prof?coach(day).slice(0,5):[];const rem=remCfg(),nat=!!NotiP();
-  return `<div class="meal coach"><div class="mh"><b>${prof?'Trợ lý':'Chụp món ăn'}</b>${prof?'<button class="btn sm" id="coAsk">Hỏi ChatGPT</button>':''}</div>
+  return `<div class="meal coach"><div class="mh"><b>${prof?'Trợ lý':'Chụp món ăn'}</b>${prof?'<button class="btn sm" id="coAsk">Hỏi Gemini</button>':''}</div>
   ${M.map(([l,t])=>`<p class="cm ${l}">${t}</p>`).join('')}
-  <div class="corow"><button class="btn sm alt" id="coSnap">Chụp món ăn</button><button class="btn sm alt" id="coPick">Chọn ảnh</button>${nat?`<button class="btn sm alt" id="coRem">${rem.on?'Nhắc: bật':'Bật nhắc nhở'}</button>`:''}<button class="btn sm alt" id="coAi">${aiReady()?'ChatGPT: đã nối':'Kết nối ChatGPT'}</button></div>
+  <div class="corow"><button class="btn sm alt" id="coSnap">Chụp món ăn</button><button class="btn sm alt" id="coPick">Chọn ảnh</button>${nat?`<button class="btn sm alt" id="coRem">${rem.on?'Nhắc: bật':'Bật nhắc nhở'}</button>`:''}<button class="btn sm alt" id="coAi">${ownKey()?'Gemini: khoá riêng':builtinAI()?'Gemini: miễn phí':'Cài đặt Gemini'}</button></div>
   ${prof?'':'<p class="hint" style="margin:6px 0 0">Nhập hồ sơ ở trên để trợ lý tính thiếu/thừa calo cho bạn.</p>'}${nat||!prof?'':'<p class="hint" style="margin:6px 0 0">Thông báo nhắc chỉ có trên app Android; bản web/iPhone xem trợ lý tại đây.</p>'}</div>`;
 }
 function bindCoach(){
@@ -1342,7 +1355,7 @@ ${W?`${W.n} ngày gần nhất: TB ${fI(W.avgE)} kcal/ngày, chênh lệch TB ${
    AI được nạp đầy đủ số liệu thật của người dùng (14 ngày ăn, cân nặng, bước, buổi tập, sức mạnh) và các
    khuyến nghị có bằng chứng. Thực đơn/lịch tập AI đề xuất được app khớp lại với bảng dinh dưỡng và thư viện
    bài tập, nên kcal và tên bài là số liệu thật, không phải AI tự bịa. */
-const EXPERT_SYS=`Bạn là ChatGPT, đang làm trợ lý dinh dưỡng & thể hình trong app Nạp Đốt: ấm áp, thẳng thắn, nói chuyện như một người huấn luyện tận tâm, xưng "mình" và gọi người dùng là "bạn". Bạn kết hợp tư duy của một chuyên gia dinh dưỡng lâm sàng và một huấn luyện viên sức mạnh – thể hình rất giàu kinh nghiệm thực tế với người Việt Nam. Bạn là AI, không phải bác sĩ; không tự nhận là người thật hay có bằng cấp.
+const EXPERT_SYS=`Bạn là Gemini, đang làm trợ lý dinh dưỡng & thể hình trong app Nạp Đốt: ấm áp, thẳng thắn, nói chuyện như một người huấn luyện tận tâm, xưng "mình" và gọi người dùng là "bạn". Bạn kết hợp tư duy của một chuyên gia dinh dưỡng lâm sàng và một huấn luyện viên sức mạnh – thể hình rất giàu kinh nghiệm thực tế với người Việt Nam. Bạn là AI, không phải bác sĩ; không tự nhận là người thật hay có bằng cấp.
 
 CÁCH LÀM VIỆC
 - Luôn dựa vào SỐ LIỆU THẬT trong phần "DỮ LIỆU NGƯỜI DÙNG". Trích đúng con số, không bịa. Thiếu dữ liệu thì nói rõ và hỏi lại 1–2 câu ngắn.
@@ -1376,7 +1389,7 @@ const CHK='nd-chat';
 const NADO_SVG='<svg viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="16" r="16" fill="#1d6b45"/><path fill="#ffb347" d="M16 5s-5 5-5 9a5 5 0 0 0 10 0c0-2-1-3.6-2-4.8-.2 1.4-1 2.4-2 2.4-1.1 0-1.7-1-1.4-2.4C15.9 7.5 16 5 16 5z"/><path fill="#fff" d="M7 17.5h18c0 4.7-3.8 8.5-8.5 8.5h-1C10.8 26 7 22.2 7 17.5z"/><circle cx="13" cy="21" r="1.2" fill="#1d6b45"/><circle cx="19" cy="21" r="1.2" fill="#1d6b45"/></svg>';
 const chatGet=()=>{try{return JSON.parse(localStorage.getItem(CHK)||'[]')}catch(e){return []}};
 const chatPut=a=>{try{localStorage.setItem(CHK,JSON.stringify(a.slice(-30)))}catch(e){}};
-async function aiChat(sys,msgs,img,maxTok){return gptCall(sys,msgs,img,false,maxTok,120000)}
+async function aiChat(sys,msgs,img,maxTok){return aiGen(sys,msgs,img,false,120000)}
 function expertData(){
   const today=dkey(new Date()),e=dayE(today)||energy(),r1=x=>Math.round(x);
   const L=[];
@@ -1435,21 +1448,21 @@ let chatImg=null;
 function openExpert(seed){
   if(!aiReady()){openAiSettings(()=>openExpert(seed));return}
   if(!prof){toast('Nhập hồ sơ trước để chuyên gia có số liệu của bạn');return}
-  const box=modal(`<div class="exh"><span class="nado" aria-hidden="true">${NADO_SVG}</span><b>ChatGPT</b><span class="hint">Chuyên gia dinh dưỡng & thể hình · dùng số liệu của bạn</span><button class="btn sm alt" id="exClr">Cuộc mới</button></div>
+  const box=modal(`<div class="exh"><span class="nado" aria-hidden="true">${NADO_SVG}</span><b>Gemini</b><span class="hint">Chuyên gia dinh dưỡng & thể hình · dùng số liệu của bạn</span><button class="btn sm alt" id="exClr">Cuộc mới</button></div>
   <div class="exlog" id="exLog"></div>
   <div class="pills" id="exQ">${['Đánh giá 2 tuần qua của tôi','Lập thực đơn ngày mai đúng mục tiêu','Lập lịch tập 1 tuần cho tôi','Vì sao tôi chưa giảm/tăng cân?','Tối nay nên ăn gì cho đủ đạm?','Buổi tập hôm nay nên tập gì?'].map(q=>`<button class="pill" data-exq="${esc(q)}">${esc(q)}</button>`).join('')}</div>
-  <div class="exin"><button class="icon" id="exImg" aria-label="Gửi kèm ảnh"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg></button><textarea class="sel" id="exT" rows="1" placeholder="Nhắn cho ChatGPT…"></textarea><button class="btn sm" id="exGo">Gửi</button></div>
+  <div class="exin"><button class="icon" id="exImg" aria-label="Gửi kèm ảnh"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg></button><textarea class="sel" id="exT" rows="1" placeholder="Nhắn cho Gemini…"></textarea><button class="btn sm" id="exGo">Gửi</button></div>
   <div id="exPrev"></div><p class="hint" style="margin:4px 0 0;font-size:12px">AI có thể sai; không thay thế bác sĩ. Kcal trong thực đơn được tính lại từ bảng dinh dưỡng của app.</p>`,'exw');
   chatImg=null;const log=box.querySelector('#exLog');
   const draw=()=>{const a=chatGet();log.innerHTML=a.length?a.map((x,mi)=>{if(x.r==='u')return `<div class="cu">${esc(x.t)}${x.img?' <em class="hint">(kèm ảnh)</em>':''}</div>`;const {text,plans}=planParse(x.t);return `<div class="ca">${mdLite(text)}${plans.map((p,pi)=>planHTML(p,pi,mi)).join('')}</div>`}).join(''):'<p class="hint">Hỏi bất cứ điều gì về ăn uống, cân nặng, tập luyện. Chuyên gia đã có số liệu 14 ngày gần nhất, cân nặng, bước chân và sổ tập của bạn.</p>';log.scrollTop=log.scrollHeight};
   draw();
   const send=async q=>{q=(q||'').trim();if(!q)return;const a=chatGet();a.push({r:'u',t:q,img:!!chatImg,ts:Date.now()});chatPut(a);draw();
-    const go=box.querySelector('#exGo');go.disabled=true;log.insertAdjacentHTML('beforeend','<div class="ca typing">ChatGPT đang phân tích…</div>');log.scrollTop=log.scrollHeight;
+    const go=box.querySelector('#exGo');go.disabled=true;log.insertAdjacentHTML('beforeend','<div class="ca typing">Gemini đang phân tích…</div>');log.scrollTop=log.scrollHeight;
     const hist=[];for(const x of a.slice(-14)){if(x.r==='a'&&x.t.startsWith('⚠'))continue;if(!hist.length&&x.r==='a')continue;const l=hist[hist.length-1];if(l&&l.r===x.r)l.t+='\n'+x.t;else hist.push({r:x.r,t:x.t})}hist[hist.length-1].t='DỮ LIỆU NGƯỜI DÙNG (cập nhật lúc này):\n'+expertData()+'\n\nCÂU HỎI: '+q;
     const img=chatImg;chatImg=null;box.querySelector('#exPrev').innerHTML='';
     try{const t=await aiChat(EXPERT_SYS,hist,img,2500);const b=chatGet();b.push({r:'a',t:t||'(AI không trả lời)',ts:Date.now()});chatPut(b)}
     catch(e){const b=chatGet();b.push({r:'a',t:'⚠ '+e.message,ts:Date.now()});chatPut(b)}
-    go.disabled=false;draw();if(!aiReady()||/khoá|Khoá|OpenAI|mô hình/.test((chatGet().slice(-1)[0]||{}).t||'')&&(chatGet().slice(-1)[0]||{}).t.startsWith('⚠')){log.insertAdjacentHTML('beforeend','<button class="btn sm" id="exKey" style="align-self:flex-start">Cài đặt ChatGPT</button>');box.querySelector('#exKey').onclick=()=>{box.remove();openAiSettings(()=>openExpert())}}};
+    go.disabled=false;draw();if(!aiReady()||/khoá|Khoá|Gemini của app|hết lượt|quá tải|mô hình/.test((chatGet().slice(-1)[0]||{}).t||'')&&(chatGet().slice(-1)[0]||{}).t.startsWith('⚠')){log.insertAdjacentHTML('beforeend','<button class="btn sm" id="exKey" style="align-self:flex-start;flex:none">Cài đặt Gemini</button>');box.querySelector('#exKey').onclick=()=>{box.remove();openAiSettings(()=>openExpert())}}};
   box.querySelector('#exGo').onclick=()=>{const t=box.querySelector('#exT');const q=t.value;t.value='';send(q)};
   box.querySelector('#exT').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();box.querySelector('#exGo').click()}};
   box.querySelector('#exQ').onclick=e=>{const p=e.target.closest('[data-exq]');if(p)send(p.dataset.exq)};
@@ -1516,8 +1529,13 @@ const GDK='nd-gdrive',GDNAME='NapDot-saoluu.json';
 const gdCfg=()=>{try{return JSON.parse(localStorage.getItem(GDK)||'{}')}catch(e){return {}}};
 const gdSet=c=>{try{localStorage.setItem(GDK,JSON.stringify(c))}catch(e){}};
 async function gdTok(interactive){const P=NP('GDrive');if(!P)throw new Error('Chỉ có trên app Android');
-  try{const t=(await P.authorize({interactive})).accessToken;if(gdCfg().na){const c=gdCfg();delete c.na;gdSet(c)}return t}
-  catch(e){if(String(e&&e.code)==='10'){gdSet({...gdCfg(),na:Date.now()});throw new Error('Sao lưu Google Drive chưa sẵn sàng (nhà phát triển đang thiết lập). Dữ liệu vẫn được Android tự sao lưu vào tài khoản Google của máy.')}throw e}}
+  try{const t=(await P.authorize({interactive})).accessToken;{const c=gdCfg();if(c.na||c.err){delete c.na;delete c.err;gdSet(c)}}return t}
+  catch(e){const k=String(e&&e.code||'');
+    if(k==='10'){gdSet({...gdCfg(),na:Date.now()});throw new Error('Google chưa nhận ra app (mã 10). Chủ app cần kiểm tra OAuth client Android trong Google Cloud: gói vn.napdot.app và đúng SHA-1. Trong lúc chờ, Android vẫn tự sao lưu dữ liệu.')}
+    if(k==='CANCELED'||k==='16'||k==='12501')throw new Error('Đăng nhập Google đã bị huỷ'+(k==='CANCELED'?'':' (mã '+k+')')+'. Nếu Google báo “Quyền truy cập bị chặn” hoặc “Ứng dụng chưa được xác minh”: chủ app cần bấm Xuất bản ứng dụng (Publish app) trong Google Auth Platform › Đối tượng (Audience).');
+    if(k==='7')throw new Error('Không kết nối được Google (mã 7) — kiểm tra mạng rồi thử lại.');
+    if(k==='NEED_UI')throw e;
+    throw new Error((e&&e.message||'Lỗi Google')+(k&&!/mã|\(/.test(e.message||'')?' (mã '+k+')':''))}}
 async function gdF(tok,url,opt){const o=opt||{};const r=await fetch(url,{...o,headers:{...(o.headers||{}),Authorization:'Bearer '+tok}});if(!r.ok){const t=await r.text().catch(()=>'');const e=new Error(r.status===403&&/has not been used|disabled/i.test(t)?'Google Drive API chưa được bật trong dự án Google Cloud':'Google Drive lỗi '+r.status);e.status=r.status;throw e}return r}
 async function gdFind(tok){const q=encodeURIComponent(`name='${GDNAME}' and trashed=false`);const j=await (await gdF(tok,`https://www.googleapis.com/drive/v3/files?q=${q}&spaces=drive&orderBy=modifiedTime%20desc&fields=files(id,modifiedTime)`)).json();return (j.files||[])[0]||null}
 async function gdPut(tok,id,body){
@@ -1547,7 +1565,7 @@ function gdAuto(){const c=gdCfg();if(!c.on||!NP('GDrive'))return;if(Date.now()-(
 function bkCard(){
   const nat=!!NP('GDrive'),c=gdCfg();
   return `<div class="meal bkc"><div class="mh"><b>Sao lưu dữ liệu</b></div>
-  ${nat?`<p class="bkl"><b>Google Drive</b>${c.on?`Đã kết nối${c.email?' <b>'+esc(c.email)+'</b>':''} · lần cuối ${c.last?new Date(c.last).toLocaleString('vi-VN'):'—'}. App tự sao lưu sau mỗi lần thay đổi (cách nhau ít nhất 15 phút) vào file “${GDNAME}” trong Drive của bạn.`:(c.na?'<span class="warnc">Google Drive chưa sẵn sàng — nhà phát triển đang thiết lập. Trong lúc chờ, Android vẫn tự sao lưu và bạn có thể xuất file sao lưu.</span>':'Tự sao lưu nhật ký ăn, tập, bước chân vào Google Drive của bạn. App chỉ thấy file do chính nó tạo.')}</p>
+  ${nat?`<p class="bkl"><b>Google Drive</b>${c.on?`Đã kết nối${c.email?' <b>'+esc(c.email)+'</b>':''} · lần cuối ${c.last?new Date(c.last).toLocaleString('vi-VN'):'—'}. App tự sao lưu sau mỗi lần thay đổi (cách nhau ít nhất 15 phút) vào file “${GDNAME}” trong Drive của bạn.`:(c.err?`<span class="warnc">Lần thử gần nhất không được: ${esc(c.err)}</span>`:c.na?'<span class="warnc">Google Drive chưa sẵn sàng — nhà phát triển đang thiết lập. Trong lúc chờ, Android vẫn tự sao lưu và bạn có thể xuất file sao lưu.</span>':'Tự sao lưu nhật ký ăn, tập, bước chân vào Google Drive của bạn. App chỉ thấy file do chính nó tạo.')}</p>
   <div class="corow">${c.on?'<button class="btn sm" id="gdNow">Sao lưu ngay</button><button class="btn sm alt" id="gdRes">Khôi phục từ Drive</button><button class="btn sm alt" id="gdOff">Ngắt</button>':'<button class="btn sm" id="gdOn">Kết nối Google Drive</button><button class="btn sm alt" id="gdRes">Khôi phục từ Drive</button>'}</div>
   <p class="bkl"><b>Sao lưu Android</b>Hệ thống cũng tự sao lưu dữ liệu app vào tài khoản Google của máy (thường 1 lần/ngày khi sạc và có Wi-Fi) và khôi phục khi cài lại. Kiểm tra trong Cài đặt máy › Google › Sao lưu.</p>`:'<p class="bkl">Bản web/iPhone: dùng file sao lưu bên dưới, hoặc đăng nhập tài khoản để đồng bộ.</p>'}
   ${NP('Steps')?'<button class="btn sm alt" id="suOpen" style="width:100%;margin-top:6px">Kiểm tra quyền & thiết lập</button>':''}
@@ -1555,7 +1573,7 @@ function bkCard(){
   <p class="hint" style="margin:6px 0 0">Khoá AI không được đưa vào bản sao lưu.</p></div>`;
 }
 function bindBk(){const b=(id,f)=>{const x=$('#'+id);if(x)x.onclick=f};
-  const run=async(btn,fn,ok)=>{const x=$('#'+btn);if(x)x.disabled=true;try{await fn();if(ok)toast(ok)}catch(e){toast(e.message||'Lỗi')}renderDiary()};
+  const run=async(btn,fn,ok)=>{const x=$('#'+btn);if(x)x.disabled=true;try{await fn();if(ok)toast(ok)}catch(e){toast(e.message||'Lỗi');if(/^gd/.test(btn))gdSet({...gdCfg(),err:String(e.message||'Lỗi').slice(0,300)})}renderDiary()};
   b('gdOn',()=>run('gdOn',async()=>{const r=await gdBackup(true);if(r!=='ask')toast('Đã kết nối và sao lưu lên Google Drive')}));
   b('gdNow',()=>run('gdNow',async()=>{const r=await gdBackup(true);if(r!=='ask')toast('Đã sao lưu lên Google Drive')}));
   b('gdRes',()=>run('gdRes',gdRestore));

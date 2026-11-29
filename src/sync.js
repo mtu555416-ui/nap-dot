@@ -9,6 +9,7 @@ import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, onA
   createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, sendPasswordResetEmail,
   sendEmailVerification, deleteUser, EmailAuthProvider, reauthenticateWithCredential } from 'firebase/auth';
 import { getFirestore, doc, getDoc, setDoc, getDocs, collection, writeBatch, deleteDoc } from 'firebase/firestore';
+import { getAI, getGenerativeModel, GoogleAIBackend } from 'firebase/ai';
 
 const CFG = window.NAPDOT_FIREBASE;
 const PRIVACY = window.NAPDOT_PRIVACY_URL || '';
@@ -182,6 +183,34 @@ function start() {
     auth = initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence] });
     db = getFirestore(app);
   } catch (e) { setStatus('error', e.message); return }
+  /* Gemini của app (Firebase AI Logic → Gemini Developer API, gói miễn phí): người dùng không cần khoá */
+  try {
+    const ai = getAI(app, { backend: new GoogleAIBackend() });
+    const MODELS = CFG.aiModel ? [CFG.aiModel] : ['gemini-flash-latest', 'gemini-3.6-flash', 'gemini-3.5-flash-lite'];
+    window.NapAI = {
+      model: MODELS[0],
+      async generate({ sys, msgs, img, json }) {
+        const contents = msgs.map((m, i) => ({ role: m.r === 'u' ? 'user' : 'model', parts: i === msgs.length - 1 && img && m.r === 'u' ? [{ inlineData: { mimeType: 'image/jpeg', data: img } }, { text: m.t }] : [{ text: m.t }] }));
+        const order = [window.NapAI.model, ...MODELS.filter(x => x !== window.NapAI.model)];
+        let last;
+        for (const name of order) {
+          const model = getGenerativeModel(ai, { model: name, systemInstruction: sys, generationConfig: json ? { responseMimeType: 'application/json' } : {} });
+          try { const r = await model.generateContent({ contents }); window.NapAI.model = name; return r.response.text() }
+          catch (e) {
+            const m = String(e && (e.code || '') + ' ' + (e.message || ''));
+            if (/404|not found|NOT_FOUND/i.test(m) && !/api-not-enabled|not been used/i.test(m)) { last = e; continue }
+            throw new Error(/app-check|AppCheck/i.test(m) ? 'Gemini của app bị chặn bởi App Check'
+              : /api-not-enabled|not been used|SERVICE_DISABLED|403|PERMISSION/i.test(m) ? 'Gemini của app chưa được bật (Firebase AI Logic)'
+              : /429|quota|RESOURCE_EXHAUSTED/i.test(m) ? 'Gemini của app đang quá tải hoặc hết lượt miễn phí hôm nay, thử lại sau.'
+              : /SAFETY|blocked/i.test(m) ? 'Gemini từ chối trả lời câu này'
+              : /fetch|network|Failed to/i.test(m) ? 'Không kết nối được Gemini — kiểm tra mạng' : 'Lỗi Gemini: ' + (e.message || m).slice(0, 140));
+          }
+        }
+        throw new Error('Lỗi Gemini: không tìm thấy mô hình' + (last ? ' (' + String(last.message || '').slice(0, 80) + ')' : ''));
+      }
+    };
+    window.dispatchEvent(new Event('napai'));
+  } catch (e) {}
   onAuthStateChanged(auth, u => { user = u; dot(); renderPanel(); if (u) pull() });
   window.addEventListener('online', () => { if (user) { pushUser(); pushDays(); pushPhotos() } });
 }

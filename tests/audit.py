@@ -21,22 +21,29 @@ NATIVE = """(()=>{let st={on:true},loc=true,run=false,t0=0;window.Capacitor={isN
  LocalNotifications:{checkPermissions:async()=>({display:'granted'}),requestPermissions:async()=>({display:'granted'}),schedule:async(o)=>{window.__noti=o},cancel:async()=>{}},
  GDrive:{authorize:async()=>{throw Object.assign(new Error('App chưa được đăng ký với Google (cần tạo OAuth client Android)'),{code:'10'})}},
  Filesystem:{writeFile:async()=>({uri:'file:///x.json'})},Share:{share:async()=>({})}}};})()"""
-AI = {'mode': 'ok', 'last': None, 'n': 0}
+AI = {'mode': 'ok', 'last': None, 'via': None}
 CORS = {'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'GET,POST,OPTIONS'}
 PLAN_REPLY = 'Chào bạn! Bạn đang thiếu đạm.\n- Thêm 1 quả trứng\n<<<PLAN {"type":"meals","meal":"d","items":[{"db":"Cơm trắng [1 chén vừa]","name":"Cơm trắng","servings":1},{"db":"Cá thu","name":"Cá thu kho","grams":120}]}>>>'
 SNAP_REPLY = json.dumps({'food': True, 'items': [{'db': 'Phở bò tái [1 tô]', 'vi': 'Phở bò tái', 'en': 'beef pho', 'type': 'dish', 'grams': 600, 'grams_low': 500, 'grams_high': 700, 'count': 1, 'unit': 'tô', 'confidence': 0.8}], 'meal': 'b'})
-def openai_route(route):
+APPMOCK = """window.addEventListener('napai',()=>{window.NapAI.generate=async(o)=>{const r=await fetch('https://mockai.test/app',{method:'POST',body:JSON.stringify(o)});const j=await r.json();if(j.err)throw new Error(j.err);return j.t}})"""
+def reply_for(text, has_img, json_mode):
+    return 'OK' if 'một chữ' in text else SNAP_REPLY if (has_img or json_mode) else PLAN_REPLY
+def app_route(route):
+    if route.request.method == 'OPTIONS': return route.fulfill(status=204, headers=CORS)
+    o = json.loads(route.request.post_data or '{}'); AI['last'] = o; AI['via'] = 'app'
+    if AI['mode'] == 'down': return route.fulfill(status=200, content_type='application/json', headers=CORS, body=json.dumps({'err': 'Gemini của app chưa được bật (Firebase AI Logic)'}))
+    t = o['msgs'][-1]['t']
+    route.fulfill(status=200, content_type='application/json', headers=CORS, body=json.dumps({'t': reply_for(t, bool(o.get('img')), bool(o.get('json')))}))
+def gem_route(route):
     rq = route.request
     if rq.method == 'OPTIONS': return route.fulfill(status=204, headers=CORS)
-    if rq.url.endswith('/v1/models'):
-        return route.fulfill(status=200, content_type='application/json', headers=CORS, body=json.dumps({'data': [{'id': 'gpt-4o-mini'}, {'id': 'gpt-6-luna'}, {'id': 'gpt-6.2-sol'}]}))
-    body = json.loads(rq.post_data or '{}'); AI['last'] = body; AI['n'] += 1
-    auth = rq.headers.get('authorization', '')
-    if AI['mode'] == 'quota': return route.fulfill(status=429, content_type='application/json', headers=CORS, body=json.dumps({'error': {'message': 'You exceeded your current quota', 'code': 'insufficient_quota'}}))
-    if auth != 'Bearer sk-test123': return route.fulfill(status=401, content_type='application/json', headers=CORS, body=json.dumps({'error': {'message': 'Incorrect API key', 'code': 'invalid_api_key'}}))
-    last = body['messages'][-1]['content']; t = last if isinstance(last, str) else ' '.join(x.get('text', '') for x in last)
-    out = 'OK' if 'một chữ' in t else SNAP_REPLY if body.get('response_format') or any(isinstance(m['content'], list) for m in body['messages']) else PLAN_REPLY
-    route.fulfill(status=200, content_type='application/json', headers=CORS, body=json.dumps({'choices': [{'message': {'role': 'assistant', 'content': out}, 'finish_reason': 'stop'}]}))
+    body = json.loads(rq.post_data or '{}'); AI['last'] = body; AI['via'] = rq.url; key = rq.headers.get('x-goog-api-key', '')
+    if key != 'AIzaTEST123': return route.fulfill(status=400, content_type='application/json', headers=CORS, body=json.dumps({'error': {'code': 400, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'INVALID_ARGUMENT'}}))
+    if AI['mode'] == 'quota': return route.fulfill(status=429, content_type='application/json', headers=CORS, body=json.dumps({'error': {'code': 429, 'message': 'Resource has been exhausted', 'status': 'RESOURCE_EXHAUSTED'}}))
+    if 'gemini-flash-latest' in rq.url and AI['mode'] == 'nolatest': return route.fulfill(status=404, content_type='application/json', headers=CORS, body=json.dumps({'error': {'code': 404, 'message': 'models/gemini-flash-latest is not found', 'status': 'NOT_FOUND'}}))
+    parts = body['contents'][-1]['parts']; t = ' '.join(p.get('text', '') for p in parts)
+    out = reply_for(t, any('inline_data' in p for p in parts), bool((body.get('generationConfig') or {}).get('responseMimeType')))
+    route.fulfill(status=200, content_type='application/json', headers=CORS, body=json.dumps({'candidates': [{'content': {'parts': [{'text': out}]}, 'finishReason': 'STOP'}]}))
 issues = []
 def note(where, msg):
     issues.append(f'[{where}] {msg}'); print('  ✗', where, msg)
@@ -65,14 +72,16 @@ def run(native, vp, dark, tag):
         pg.route('**/*.googleapis.com/**', lambda r: r.abort())
         pg.route('**/api.github.com/**', lambda r: r.fulfill(status=200, content_type='application/json', headers={'access-control-allow-origin': '*'}, body='{"tag_name":"v1.0.99"}'))
         if native: pg.add_init_script(NATIVE)
-        pg.route('**/api.openai.com/**', openai_route)
+        pg.route('https://mockai.test/**', app_route)
+        pg.route('**/generativelanguage.googleapis.com/**', gem_route)
+        pg.add_init_script(APPMOCK)
         pg.add_init_script("localStorage.setItem('nd-setup','1');localStorage.removeItem('nd-upd')")
         pg.goto(U); pg.wait_for_timeout(600)
         pg.evaluate("([d,p])=>{localStorage.setItem('dd-days',JSON.stringify(d));localStorage.setItem('dd-prof',JSON.stringify(p))}", [seed_days(), PROF])
         pg.reload(); pg.wait_for_timeout(1800)
         _c=pg.click
         def clk(sel,**k):
-            print('    click',sel,flush=True);return _c(sel,timeout=6000,**k)
+            print("    click",sel,flush=True);return _c(sel,timeout=6000,**k)
         pg.click=clk
         shot = lambda n: pg.screenshot(path=f'{OUT}/{tag}_{n}.png')
         # HOME
@@ -116,45 +125,61 @@ def run(native, vp, dark, tag):
         pg.evaluate("window.scrollTo(0,0)"); pg.click('#dNext') if not pg.evaluate("document.querySelector('#dNext').disabled") else None
         pg.evaluate("location.hash='#diary'"); pg.wait_for_timeout(300)
         AI['mode'] = 'ok'
+        if 'Gemini: miễn phí' not in pg.evaluate("document.querySelector('#coAi').textContent"): note(tag, 'nút AI không báo Gemini miễn phí của app')
         pg.click('#coAsk'); pg.wait_for_timeout(300)
-        if not pg.query_selector('#aiK'): note(tag, 'chưa có khoá mà không mở “Kết nối ChatGPT”')
-        else:
-            check(pg, tag + ' aikey'); shot('aikey')
-            pg.fill('#aiK', 'sk-wrong'); pg.click('#aiSave'); pg.wait_for_timeout(700)
-            m = pg.evaluate("document.querySelector('#aiMsg').textContent")
-            if 'không đúng' not in m: note(tag, 'khoá sai không báo đúng: ' + m)
-            pg.fill('#aiK', 'sk-test123'); pg.click('#aiSave'); pg.wait_for_timeout(900)
-            cfg = pg.evaluate("JSON.parse(localStorage.getItem('nd-ai')||'{}')")
-            if cfg.get('prov') != 'openai' or cfg.get('auto') != 'gpt-6-luna': note(tag, 'lưu cấu hình ChatGPT sai: ' + json.dumps(cfg))
-            if AI['last'] and AI['last'].get('model') != 'gpt-6-luna': note(tag, 'gọi sai mô hình ' + str(AI['last'].get('model')))
-        if not pg.query_selector('#exT'): note(tag, 'chuyên gia ChatGPT không mở sau khi nối'); pg.keyboard.press('Escape')
+        if not pg.query_selector('#exT'): note(tag, 'Gemini của app không mở chuyên gia'); pg.keyboard.press('Escape')
         else:
             pg.fill('#exT', 'Tối nay ăn gì?'); pg.click('#exGo'); pg.wait_for_timeout(900); check(pg, tag + ' chat'); shot('chat')
-            if not pg.query_selector('[data-pladd]'): note(tag, 'ChatGPT: không hiện thẻ thực đơn')
-            sm = AI['last']['messages'][0] if AI['last'] else {}
-            if sm.get('role') != 'system' or 'Nạp Đốt' not in sm.get('content', ''): note(tag, 'thiếu system prompt chuyên gia')
+            if AI['via'] != 'app': note(tag, 'không dùng Gemini của app')
+            if not pg.query_selector('[data-pladd]'): note(tag, 'Gemini: không hiện thẻ thực đơn')
+            if 'Nạp Đốt' not in (AI['last'] or {}).get('sys', ''): note(tag, 'thiếu system prompt chuyên gia')
             if 'DỮ LIỆU NGƯỜI DÙNG' not in json.dumps(AI['last'], ensure_ascii=False): note(tag, 'không gửi số liệu người dùng')
-            AI['mode'] = 'quota'; pg.fill('#exT', 'xin chào'); pg.click('#exGo'); pg.wait_for_timeout(800)
-            txt = pg.evaluate("document.querySelector('#exLog').innerText")
-            if 'hết tiền' not in txt: note(tag, 'hết tiền OpenAI không báo rõ')
-            if not pg.query_selector('#exKey'): note(tag, 'lỗi khoá/tiền → không có nút Cài đặt ChatGPT')
-            AI['mode'] = 'ok'; pg.click('.exw .lbc'); pg.wait_for_timeout(200)
-        # snap via ChatGPT (image + JSON)
+            AI['mode'] = 'down'; pg.fill('#exT', 'xin chào'); pg.click('#exGo'); pg.wait_for_timeout(800)
+            shot('exkey'); print('    exkey', pg.evaluate("[...document.querySelectorAll('#exKey')].map(b=>{const r=b.getBoundingClientRect();return [r.x,r.y,r.width,r.height,getComputedStyle(b).visibility]})"))
+            if not pg.query_selector('#exKey'): note(tag, 'Gemini của app tắt → không có nút Cài đặt Gemini')
+            else:
+                pg.click('#exKey'); pg.wait_for_timeout(300)
+                if not pg.query_selector('#aiK'): note(tag, 'nút Cài đặt Gemini không mở cài đặt')
+                else:
+                    check(pg, tag + ' aikey'); shot('aikey')
+                    if not pg.evaluate("document.querySelector('input[name=aiS][value=own]').checked"): note(tag, 'Gemini app tắt mà không chọn sẵn khoá riêng')
+                    pg.fill('#aiK', 'sk-abc'); pg.click('#aiSave'); pg.wait_for_timeout(300)
+                    if 'OpenAI' not in pg.evaluate("document.querySelector('#aiMsg').textContent"): note(tag, 'dán khoá OpenAI không báo')
+                    pg.fill('#aiK', 'AIzaWRONG'); pg.click('#aiSave'); pg.wait_for_timeout(700)
+                    m = pg.evaluate("document.querySelector('#aiMsg').textContent")
+                    if 'không đúng' not in m: note(tag, 'khoá Gemini sai không báo đúng: ' + m)
+                    AI['mode'] = 'nolatest'
+                    pg.fill('#aiK', 'AIzaTEST123'); pg.click('#aiSave'); pg.wait_for_timeout(900)
+                    cfg = pg.evaluate("JSON.parse(localStorage.getItem('nd-ai')||'{}')")
+                    if cfg.get('prov') != 'gemini' or cfg.get('auto') != 'gemini-3.6-flash': note(tag, 'lưu khoá Gemini/tự chọn mô hình sai: ' + json.dumps({k: v for k, v in cfg.items() if k != 'key'}))
+                    AI['mode'] = 'ok'
+            pg.evaluate("document.querySelectorAll('.lbx').forEach(b=>b.remove())")
+        pg.evaluate("location.hash='#diary'"); pg.wait_for_timeout(300)
+        if 'Gemini: khoá riêng' not in pg.evaluate("document.querySelector('#coAi').textContent"): note(tag, 'nút trạng thái khoá riêng sai')
         pg.evaluate("document.querySelector('#coach').scrollIntoView()")
         with pg.expect_file_chooser() as fc: pg.click('#coPick')
         fc.value.set_files('/home/claude/snap.jpg'); pg.wait_for_timeout(600)
         if not pg.query_selector('#snGo'): note(tag, 'chọn ảnh không mở hộp phân tích')
         else:
             pg.click('#snGo'); pg.wait_for_timeout(1200); check(pg, tag + ' snap'); shot('snap')
-            if 'Phở' not in pg.evaluate("document.querySelector('#snOut').innerText"): note(tag, 'chụp món qua ChatGPT không ra kết quả: ' + pg.evaluate("document.querySelector('#snOut').innerText")[:120])
+            if 'Phở' not in pg.evaluate("document.querySelector('#snOut').innerText"): note(tag, 'chụp món qua Gemini không ra kết quả: ' + pg.evaluate("document.querySelector('#snOut').innerText")[:120])
+            parts = (AI['last'] or {}).get('contents', [{}])[-1].get('parts', [])
+            if not any('inline_data' in p for p in parts): note(tag, 'ảnh không gửi tới Gemini')
+            if ((AI['last'] or {}).get('generationConfig') or {}).get('responseMimeType') != 'application/json': note(tag, 'thiếu chế độ JSON khi chụp món')
             pg.click('.snapw .lbc'); pg.wait_for_timeout(200)
-        um = AI['last']['messages'][-1]['content'] if AI['last'] else ''
-        if not (isinstance(um, list) and um[0].get('type') == 'image_url' and um[0]['image_url']['url'].startswith('data:image/jpeg;base64,')): note(tag, 'ảnh không gửi đúng định dạng OpenAI')
-        if (AI['last'] or {}).get('response_format', {}).get('type') != 'json_object': note(tag, 'thiếu chế độ JSON khi chụp món')
-        pg.evaluate("location.hash='#diary'"); pg.wait_for_timeout(300)
-        if 'ChatGPT: đã nối' not in pg.evaluate("document.querySelector('#coAi').textContent"): note(tag, 'nút trạng thái ChatGPT sai')
+        AI['mode'] = 'quota'; pg.click('#coAsk'); pg.wait_for_timeout(300)
+        if pg.query_selector('#exT'):
+            pg.fill('#exT', 'hỏi'); pg.click('#exGo'); pg.wait_for_timeout(700)
+            if 'hết lượt' not in pg.evaluate("document.querySelector('#exLog').innerText"): note(tag, 'khoá hết lượt không báo rõ')
+            pg.click('.exw .lbc'); pg.wait_for_timeout(200)
+        AI['mode'] = 'ok'
         # BACKUP card
         pg.evaluate("document.querySelector('#bk').scrollIntoView()"); pg.wait_for_timeout(200); check(pg, tag + ' backup')
+        if native:
+            pg.click('#gdOn'); pg.wait_for_timeout(600)
+            t = pg.evaluate("document.querySelector('#bk').innerText")
+            if 'mã 10' not in t or 'vn.napdot.app' not in t: note(tag, 'lỗi Google Drive không hiện rõ trên thẻ sao lưu: ' + t[:160])
+            pg.evaluate("document.querySelector('#bk').scrollIntoView()"); shot('gdriveerr')
         if not native:
             with pg.expect_download() as dl: pg.click('#bkEx')
             path = dl.value.path(); o = json.load(open(path))
@@ -188,6 +213,6 @@ CF=[(True, (390, 844), False, 'and390'), (True, (320, 640), False, 'and320'), (T
 for native, vp, dark, tag in [c for c in CF if not _o.environ.get('ONLY') or c[3] in _o.environ['ONLY'].split(',')]:
     print('==', tag)
     try: run(native, vp, dark, tag)
-    except Exception as ex: note(tag, 'TEST CRASH: ' + str(ex).split('\n')[0][:200])
+    except Exception as ex: note(tag, 'TEST CRASH: ' + ' | '.join(l for l in str(ex).split('\n') if 'intercept' in l or 'Timeout' in l or 'waiting for' in l)[:600])
 print('\nTOTAL', len(issues))
 json.dump(issues, open(OUT + '/issues.json', 'w'), ensure_ascii=False, indent=1)
