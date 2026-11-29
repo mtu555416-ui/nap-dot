@@ -1,0 +1,13 @@
+name: yt-check
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          while read -r id; do [ -z "$id" ] && continue
+            r=$(curl -s -w '\n%{http_code}' "https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=$id")
+            code=$(echo "$r" | tail -1); body=$(echo "$r" | head -n -1)
+            if [ "$code" = 200 ]; then echo "$body" | python3 -c "import sys,json;j=json.load(sys.stdin);print('OK|$id|'+j['author_name']+'|'+j['title'])"; else echo "BAD|$id|$code"; fi
+          done < scripts/yt_ids.txt
