@@ -22,7 +22,7 @@ NATIVE = """(()=>{let st={on:true},loc=true,run=false,t0=0;window.Capacitor={isN
  GDrive:{authorize:async()=>{throw Object.assign(new Error('App chưa được đăng ký với Google (cần tạo OAuth client Android)'),{code:'10'})}},
  Filesystem:{writeFile:async()=>({uri:'file:///x.json'})},Share:{share:async()=>({})},
  Sys:{openAppSettings:async()=>{window.__netset=1}},
- Scan:{scan:async()=>({code:window.__scanCode||'8934563138165'})},
+ Scan:{scan:async()=>({code:window.__scanCode||'8930000000002'})},
  Health:{isAvailable:async()=>({available:true,platform:'android'}),requestAuthorization:async()=>({readAuthorized:['steps','weight'],readDenied:[]}),openHealthConnectSettings:async()=>{},queryAggregated:async(o)=>{const d=new Date();d.setHours(0,0,0,0);return {samples:[{startDate:d.toISOString(),value:12345}]}},readSamples:async()=>({samples:[{startDate:new Date().toISOString(),value:61.2,unit:'kilogram'}]})}}};})()"""
 AI = {'mode': 'ok', 'last': None, 'via': None}
 CORS = {'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'GET,POST,OPTIONS'}
@@ -52,7 +52,7 @@ def gem_route(route):
     route.fulfill(status=200, content_type='application/json', headers=CORS, body=json.dumps({'candidates': [{'content': {'parts': [{'text': out}]}, 'finishReason': 'STOP'}]}))
 def off_route(route):
     code = route.request.url.split('/product/')[1].split('.json')[0]
-    if code == '8934563138165':
+    if code == '8930000000002':
         body = {'status': 1, 'code': code, 'product': {'product_name': 'Mì Hảo Hảo tôm chua cay', 'brands': 'Acecook', 'serving_size': '1 gói (75 g)', 'serving_quantity': 75, 'nutriments': {'energy-kcal_100g': 460, 'proteins_100g': 8.5, 'fat_100g': 18.7, 'carbohydrates_100g': 64, 'sodium_100g': 1.9}}}
     else: body = {'status': 0, 'code': code, 'status_verbose': 'product not found'}
     route.fulfill(status=200, content_type='application/json', headers={'access-control-allow-origin': '*'}, body=json.dumps(body))
@@ -274,7 +274,7 @@ def run(native, vp, dark, tag):
             if not pg.query_selector('#scIn'): note(tag, 'không mở khung quét mã vạch web')
             else:
                 shot('scan'); check(pg, tag + ' scan')
-                pg.fill('#scIn', '8934563138165'); pg.click('#scGo'); pg.wait_for_timeout(900)
+                pg.fill('#scIn', '8930000000002'); pg.click('#scGo'); pg.wait_for_timeout(900)
         if not pg.query_selector('#cf_bc'): note(tag, 'quét mã không mở form món')
         else:
             if pg.evaluate("document.querySelector('#cf_kcal').value") != '460' or 'Open Food Facts' not in pg.evaluate("document.querySelector('.cfw').innerText"): note(tag, 'mã vạch không điền từ Open Food Facts')
@@ -284,7 +284,7 @@ def run(native, vp, dark, tag):
             if not kc.startswith('345'): note(tag, f'món quét: 1 gói 75 g phải ra 345 kcal, đang ra {kc}')
             pg.evaluate("document.querySelector('#sx')&&document.querySelector('#sx').click()"); pg.wait_for_timeout(200)
             pg.click('#qscan'); pg.wait_for_timeout(900)
-            if not native: pg.fill('#scIn', '8934563138165'); pg.click('#scGo'); pg.wait_for_timeout(700)
+            if not native: pg.fill('#scIn', '8930000000002'); pg.click('#scGo'); pg.wait_for_timeout(700)
             if 'Mì Hảo Hảo' not in pg.evaluate("(document.querySelector('#sheet')||{}).innerText||''"): note(tag, 'quét lại mã đã lưu không mở thẳng món')
             pg.evaluate("document.querySelector('#sx')&&document.querySelector('#sx').click()"); pg.wait_for_timeout(200)
         pg.evaluate("window.__scanCode='8930000000001'"); pg.click('#qscan'); pg.wait_for_timeout(900)
@@ -300,6 +300,22 @@ def run(native, vp, dark, tag):
             if native and not pg.evaluate("window.__netset"): note(tag, 'nút Cài đặt mạng không mở cài đặt app')
         ctx.set_offline(False); pg.wait_for_timeout(400)
         if pg.query_selector('#netBar'): note(tag, 'có mạng lại mà vẫn báo mất mạng')
+        # DỮ LIỆU MỚI: món 3 miền + đồ đóng gói
+        pg.evaluate("location.hash='#search'"); pg.wait_for_timeout(300)
+        for q, want in [('bun thang', 'Bún thang'), ('cao lau', 'Cao lầu'), ('banh tam bi', 'Bánh tằm bì'), ('hao hao', 'Mì Hảo Hảo'), ('choco pie', 'Bánh Choco Pie'), ('pho de nhat', 'Phở Đệ Nhất')]:
+            pg.fill('#q', q); pg.wait_for_timeout(450)
+            top = pg.evaluate("[...document.querySelectorAll('#results .item b')].slice(0,5).map(b=>b.textContent).join(' | ')")
+            if want not in top: note(tag, f'tìm "{q}" không ra {want}: {top[:120]}')
+        pg.fill('#q', 'bun thang'); pg.wait_for_timeout(400); pg.click('#results .item >> nth=0'); pg.wait_for_timeout(400)
+        lab = pg.evaluate("document.querySelector('#sheet').innerText")
+        if 'công thức chuẩn' not in lab or '390' not in pg.evaluate("document.querySelector('#sheet .cal strong').textContent"): note(tag, 'nhãn bún thang thiếu nguồn hoặc sai kcal')
+        pg.evaluate("document.querySelector('#sx').click()"); pg.wait_for_timeout(200)
+        pg.evaluate("window.__scanCode='8934563138165'"); pg.fill('#q', ''); pg.wait_for_timeout(200); pg.click('#qscan'); pg.wait_for_timeout(900)
+        if not native and pg.query_selector('#scIn'): pg.fill('#scIn', '8934563138165'); pg.click('#scGo'); pg.wait_for_timeout(700)
+        if 'Hảo Hảo' not in pg.evaluate("(document.querySelector('#sheet')||{}).innerText||''"): note(tag, 'quét mã Hảo Hảo không mở món có sẵn')
+        pg.evaluate("document.querySelector('#sx')&&document.querySelector('#sx').click()"); pg.evaluate("window.__scanCode=null")
+        n = pg.evaluate("document.querySelectorAll('#chips .chip').length")
+        if 'Món miền Bắc' not in pg.evaluate("document.querySelector('#chips').innerText"): note(tag, 'thiếu nhóm Món miền Bắc')
         # HEALTH CONNECT + VÒNG EO
         pg.evaluate("location.hash='#diary'"); pg.wait_for_timeout(400)
         if native:

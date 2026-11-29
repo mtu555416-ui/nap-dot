@@ -8,6 +8,6 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/crawl_brands.py acecookvietnam.vn masanconsumer.com vifon.com.vn uniben.com.vn asiafoods.vn orion.vn bibica.com.vn richy.com.vn phuhuong.com.vn hanoifood.com.vn kinhdofood.com.vn
+      - run: python3 scripts/off_vn.py
       - run: |
-          mkdir -p /tmp/o && mv raw /tmp/o/ && cd /tmp/o && git init -q && git checkout -q -b tmp-data && git add . && git -c user.name=bot -c user.email=bot@x commit -qm data && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" tmp-data
+          mkdir -p /tmp/o && mv off_raw.json /tmp/o/ && cd /tmp/o && git init -q && git checkout -q -b tmp-data && git add . && git -c user.name=bot -c user.email=bot@x commit -qm data && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" tmp-data
