@@ -1,0 +1,12 @@
+name: net-check
+on: workflow_dispatch
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          UA='NapDot/1.0 (github.com/mtu555416-ui/nap-dot)'
+          echo "== CORS"; curl -s -D - -o /dev/null -H 'Origin: https://localhost' -A "$UA" "https://world.openfoodfacts.org/api/v2/product/737628064502.json?fields=code" | grep -i "^HTTP\|access-control"
+          echo "== sample"; curl -s -A "$UA" "https://world.openfoodfacts.org/api/v2/product/737628064502.json?fields=code,product_name,brands,serving_size,serving_quantity,nutriments" | head -c 900; echo
+          echo "== VN count"; curl -s -A "$UA" "https://world.openfoodfacts.org/api/v2/search?countries_tags_en=vietnam&fields=code,product_name,brands&page_size=5" | head -c 900; echo
+          echo "== VN with nutrition"; curl -s -A "$UA" "https://world.openfoodfacts.org/api/v2/search?countries_tags_en=vietnam&states_tags=en:nutrition-facts-completed&fields=code&page_size=1" | head -c 300; echo
