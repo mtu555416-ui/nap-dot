@@ -2,7 +2,7 @@
 // - Trang, mã và dữ liệu (html/js/json/css): ưu tiên mạng, mất mạng thì dùng bản đã lưu.
 // - Ảnh, phông chữ, biểu tượng: ưu tiên bản đã lưu (ít khi đổi, tiết kiệm dữ liệu).
 const APP = 'napdot-app-v5', MEDIA = 'napdot-media-v1';
-const CORE = ['./', 'index.html', 'data.json', 'vn.json', 'sync.js', 'firebase-config.js', 'manifest.webmanifest', 'fonts/fonts.css', 'fimg/map.json', 'fimg/credits.json'];
+const CORE = ['./', 'index.html', 'data.json', 'vn.json', 'vn2.json', 'sync.js', 'firebase-config.js', 'manifest.webmanifest', 'fonts/fonts.css', 'fimg/map.json', 'fimg/credits.json'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(APP).then(c => c.addAll(CORE)).catch(() => {}).then(() => self.skipWaiting())) });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== APP && k !== MEDIA).map(k => caches.delete(k)))).then(() => self.clients.claim())) });
 const isMedia = p => /\/(fimg|ex|fonts)\/.+\.(jpg|jpeg|png|webp|svg|woff2?)$/.test(p);

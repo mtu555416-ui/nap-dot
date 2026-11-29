@@ -526,7 +526,7 @@ function drawLabel(){
   const PD=pDV();const row=i=>{const d=PD[i]&&v[i]!=null?v[i]/PD[i]*100:null;return `<div class="nr${v[i]==null?' na':''}"><span>${lab(i)}</span><span class="v">${fmt(v[i])}${v[i]==null?'':unit(i)}</span><span class="d">${d==null?'':Math.round(d)+'%'}</span>${d!=null?`<span class="bar"><i style="width:${Math.min(d,100)}%"></i></span>`:''}</div>`};
   $('#sheet').innerHTML=`<div class="shead wrap" style="max-width:760px"><button class="icon" id="sx" aria-label="Đóng">‹</button><span class="hint" style="margin:0">${f.src==='vn'?'<em class="vnb">VN</em>':''}${esc(GV[f.g])}</span>${f.src==='my'?`<button class="btn sm alt" data-myedit="${esc(f.id)}" style="margin-left:auto">Sửa món</button>`:''}</div>
   <div class="label">${photo(f)?`<img class="fph" src="${photo(f)}" alt="Ảnh ${esc(title(f))}">`:''}${!PH.get(f.id)&&FC[FM[f.id]]?(c=>`<div class="credit">Ảnh minh hoạ loại thực phẩm · ${esc(c[1])} · ${esc(c[2])} · <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(c[0].replace(/ /g,'_'))}" target="_blank" rel="noopener">Wikimedia Commons</a></div>`)(FC[FM[f.id]]):''}<div class="hero">${photo(f)?'':foodSvg(f,92)}<h2>${esc(title(f))}</h2></div>
-  <div class="phrow"><label class="btn sm alt" for="phIn">${PH.get(f.id)?'Đổi ảnh':libPh(f)?'Dùng ảnh của bạn':'+ Thêm ảnh thật của món'}</label><input id="phIn" type="file" accept="image/*" hidden>${PH.get(f.id)?'<button class="btn sm alt" id="phRm">Xoá ảnh</button>':''}<span class="hint" style="margin:0">${PH.get(f.id)?'Ảnh của bạn, lưu trên máy này':libPh(f)?'Ảnh thể hiện loại thực phẩm, có thể khác cách chế biến':'Chưa có ảnh thật — đang dùng hình vẽ minh hoạ'}</span></div><div class="en">${f.src==='my'?'Món bạn tự thêm'+(f.n?' · '+esc(f.n):'')+(f.su?' · 1 phần = '+esc(f.su):f.w.length?' · 1 '+esc(f.w[0][1].replace(/^1 /,''))+' = '+fmt(f.w[0][2])+' g':'')+' · số liệu theo nhãn bạn nhập':f.su?'1 phần = '+esc(f.su)+' · mã '+esc(f.id):vn?(f.n?esc(f.n)+' · ':'')+'mã '+esc(f.id.slice(2)):esc(f.n)+' · mã USDA '+esc(f.id)}</div>${vn&&f.rf>0?`<div class="en">Thải bỏ ${fmt(f.rf)}% khi sơ chế — số liệu tính trên phần ăn được</div>`:''}
+  <div class="phrow"><label class="btn sm alt" for="phIn">${PH.get(f.id)?'Đổi ảnh':libPh(f)?'Dùng ảnh của bạn':'+ Thêm ảnh thật của món'}</label><input id="phIn" type="file" accept="image/*" hidden>${PH.get(f.id)?'<button class="btn sm alt" id="phRm">Xoá ảnh</button>':''}<span class="hint" style="margin:0">${PH.get(f.id)?'Ảnh của bạn, lưu trên máy này':libPh(f)?'Ảnh thể hiện loại thực phẩm, có thể khác cách chế biến':'Chưa có ảnh thật — đang dùng hình vẽ minh hoạ'}</span></div><div class="en">${f.note?esc(f.note)+(f.su?' · 1 phần = '+esc(f.su):f.w.length?' · 1 '+esc(f.w[0][1])+' = '+fmt(f.w[0][2])+' g':''):f.src==='my'?'Món bạn tự thêm'+(f.n?' · '+esc(f.n):'')+(f.su?' · 1 phần = '+esc(f.su):f.w.length?' · 1 '+esc(f.w[0][1].replace(/^1 /,''))+' = '+fmt(f.w[0][2])+' g':'')+' · số liệu theo nhãn bạn nhập':f.su?'1 phần = '+esc(f.su)+' · mã '+esc(f.id):vn?(f.n?esc(f.n)+' · ':'')+'mã '+esc(f.id.slice(2)):esc(f.n)+' · mã USDA '+esc(f.id)}</div>${vn&&f.rf>0?`<div class="en">Thải bỏ ${fmt(f.rf)}% khi sơ chế — số liệu tính trên phần ăn được</div>`:''}
   <div class="mealpick" role="group" aria-label="Thêm vào bữa">${MEALS.map(([m,n])=>`<button data-mp="${m}" class="${(selMeal||addMeal||autoMeal())===m?'on':''}">${n.replace('Bữa ','').replace(/^./,c=>c.toUpperCase())}</button>`).join('')}</div>
   <div class="r1"></div><div class="portion"><select id="ps" aria-label="Khẩu phần">${opts.join('')}</select><input id="pg" type="number" inputmode="decimal" min="${f.su?0.1:1}" step="${f.su?0.5:1}" value="${f.su?+(grams/100).toFixed(2):+grams.toFixed(1)}" aria-label="${f.su?'Số phần':'Số gam'}"></div>
   <div class="r8"></div><div class="cal"><b>Năng lượng</b><strong>${fmt(v[0])}<span style="font-size:18px;font-weight:600"> kcal</span></strong></div>
@@ -941,6 +941,7 @@ function webScan(){
   if(window.NapScan)go();else{const sc=document.createElement('script');sc.src='scan.js';sc.onload=go;sc.onerror=()=>{box.querySelector('#scMsg').textContent='Không tải được trình quét (cần mạng). Gõ dãy số bên dưới.'};document.head.appendChild(sc)}}
 async function bcLookup(raw){const code=bcNorm(raw);if(!code)return;
   const mine=cfList().find(y=>!y.del&&y.bc&&bcNorm(y.bc)===code);if(mine){go('search');openFood(mine.id);toast('Món của bạn: '+mine.name);return}
+  const loc=F.find(f=>f.bc&&bcNorm(f.bc)===code);if(loc){go('search');openFood(loc.id);toast('Có sẵn trong Nạp Đốt: '+loc.vn);return}
   toast('Đang tra mã '+code+'…');let p=null;
   try{const r=await fetch('https://world.openfoodfacts.org/api/v2/product/'+code+'.json?fields=code,product_name,product_name_vi,product_name_en,generic_name,brands,quantity,serving_size,serving_quantity,nutriments',{headers:{Accept:'application/json'}});const j=await r.json().catch(()=>({}));if(j&&j.status===1&&j.product)p=j.product}
   catch(e){toast('Không có mạng — nhập số liệu từ bao bì');}
@@ -1224,7 +1225,7 @@ function foodIcon(f){
   if(!ic&&GROUPICON[f.g]!=null)ic=GROUPICON[f.g];
   return f._ic=ic||'dish';
 }
-let FM={},FC={};const libPh=f=>FM[f.id]?'fimg/'+FM[f.id]+'.jpg':null,photo=f=>PH.get(f.id)||libPh(f);
+let FM={},FC={},VN2=null,XG=[];const libPh=f=>FM[f.id]?'fimg/'+FM[f.id]+'.jpg':null,photo=f=>PH.get(f.id)||libPh(f);
 const foodSvg=(f,size=44)=>photo(f)?`<img class="fic fimg" src="${photo(f)}" width="${size}" height="${size}" alt="" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">`:`<svg class="fic" viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true">${FI[foodIcon(f)]}</svg>`;
 
 /* ---------- Hình động bài tập: người mẫu theo khớp (forward kinematics), 2 tư thế ---------- */
@@ -1876,9 +1877,13 @@ function init(){
   if(VN){const base=GV.length;VN.groups.forEach(g=>GV.push(g));
     const vf=VN.foods.map(([id,vn,en,g,v,rf,dish,su])=>({id,n:en,vn,g:base+g,v,w:[],lc:en.toLowerCase(),vlc:' '+strip(vn).replace(/[(),]/g,' ').replace(/hu tiu/g,'hu tiu hu tieu'),src:'vn',rf,dish:dish===1,su:su||null}));
     nVN=vf.length;F=vf.concat(F);DISHG=base+VN.groups.length-2;SERVG=base+VN.groups.length-1}
+  /* Bổ sung: món 3 miền (tính theo công thức chuẩn từ bảng thành phần VN) + đồ đóng gói (theo nhãn của hãng) */
+  if(VN2&&VN2.foods){const b2=GV.length;VN2.groups.forEach(g=>GV.push(g));XG=VN2.groups.map((g,i)=>[g,b2+i]);
+    const xf=VN2.foods.map(o=>({id:o.id,n:o.en||'',vn:o.vn,g:b2+o.g,v:o.v,w:o.w||[],lc:(o.en||'').toLowerCase(),vlc:' '+strip(o.vn+' '+(o.brand||'')).replace(/[(),·\-–]/g,' ').replace(/hu tiu/g,'hu tiu hu tieu'),src:'vn',dish:!!o.su,su:o.su||null,bc:o.bc||null,note:o.note||'',brand:o.brand||''}));
+    nVN+=xf.length;F=xf.concat(F)}
   MYG=GV.push('Món của tôi')-1;cfApply();
   $('#count').textContent=(F.length-nVN).toLocaleString('vi-VN')+' USDA + '+nVN+' Việt Nam';
-  $('#chips').innerHTML=`<button class="chip on" data-g="-1">Tất cả</button>`+(nVN?`<button class="chip" data-g="${SERVG}">Món theo khẩu phần</button><button class="chip" data-g="${DISHG}">Món Việt / 100 g</button><button class="chip" data-g="-2">Thực phẩm Việt Nam</button>`:'')+`<button class="chip" data-g="${MYG}">Món của tôi</button>`+GV.map((g,i)=>[g,i]).filter(([,i])=>![2,23].includes(i)&&i<25).map(([g,i])=>`<button class="chip" data-g="${i}">${g}</button>`).join('');
+  $('#chips').innerHTML=`<button class="chip on" data-g="-1">Tất cả</button>`+(nVN?`<button class="chip" data-g="${SERVG}">Món theo khẩu phần</button><button class="chip" data-g="${DISHG}">Món Việt / 100 g</button><button class="chip" data-g="-2">Thực phẩm Việt Nam</button>`:'')+XG.map(([g,i])=>`<button class="chip" data-g="${i}">${esc(g)}</button>`).join('')+`<button class="chip" data-g="${MYG}">Món của tôi</button>`+GV.map((g,i)=>[g,i]).filter(([,i])=>![2,23].includes(i)&&i<25).map(([g,i])=>`<button class="chip" data-g="${i}">${g}</button>`).join('');
   $('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;gsel=+b.dataset.g;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));renderResults()};
   let h;$('#q').oninput=()=>{clearTimeout(h);h=setTimeout(renderResults,140)};
   $('#qx').onclick=()=>{$('#q').value='';renderResults();$('#q').focus()};
@@ -1908,7 +1913,7 @@ function init(){
   netBar();
   if(HC()){setTimeout(()=>hcSync(false),1500);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')hcSync(false)})}
 }
-Promise.all([fetch('data.json').then(r=>r.json()),fetch('vn.json').then(r=>r.json()).catch(()=>null),fetch('fimg/map.json').then(r=>r.json()).catch(()=>({})),fetch('fimg/credits.json').then(r=>r.json()).catch(()=>({}))]).then(([j,v,m,c])=>{D=j;VN=v;FM=m||{};FC=c||{};init()}).catch(()=>{$('#count').textContent='Không tải được dữ liệu';$('#results').innerHTML='<li class="empty">Không tải được dữ liệu. Hãy tải lại trang.</li>'});
+Promise.all([fetch('data.json').then(r=>r.json()),fetch('vn.json').then(r=>r.json()).catch(()=>null),fetch('fimg/map.json').then(r=>r.json()).catch(()=>({})),fetch('fimg/credits.json').then(r=>r.json()).catch(()=>({})),fetch('vn2.json').then(r=>r.json()).catch(()=>null).then(x=>{VN2=x})]).then(([j,v,m,c])=>{D=j;VN=v;FM=m||{};FC=c||{};init()}).catch(()=>{$('#count').textContent='Không tải được dữ liệu';$('#results').innerHTML='<li class="empty">Không tải được dữ liệu. Hãy tải lại trang.</li>'});
 }
 </script>
 <script>
