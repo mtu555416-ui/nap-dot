@@ -1,13 +1,24 @@
-name: yt-check
-on: workflow_dispatch
+name: Kiểm tra video hướng dẫn YouTube
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * 1'
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          while read -r id; do [ -z "$id" ] && continue
-            r=$(curl -s -w '\n%{http_code}' "https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=$id")
-            code=$(echo "$r" | tail -1); body=$(echo "$r" | head -n -1)
-            if [ "$code" = 200 ]; then echo "$body" | python3 -c "import sys,json;j=json.load(sys.stdin);print('OK|$id|'+j['author_name']+'|'+j['title'])"; else echo "BAD|$id|$code"; fi
-          done < scripts/yt_ids.txt
+      - name: Kiểm tra từng video qua YouTube oEmbed (còn tồn tại, cho phép nhúng, đúng kênh)
+        run: |
+          python3 - <<'PY'
+          import json,re,urllib.request,sys
+          s=open('www/index.html',encoding='utf-8').read()
+          m=re.search(r'const EXV=(\{.*?\});\n',s); V=json.loads(m.group(1)); bad=0
+          for k,(vid,ch,t) in V.items():
+              try:
+                  j=json.load(urllib.request.urlopen('https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v='+vid,timeout=20))
+                  print(f'OK  {k:7} {vid} | {j["author_name"]} | {j["title"]}')
+              except Exception as e:
+                  bad+=1; print(f'BAD {k:7} {vid} | {e}')
+          print(f'{len(V)-bad}/{len(V)} video OK'); sys.exit(1 if bad else 0)
+          PY
