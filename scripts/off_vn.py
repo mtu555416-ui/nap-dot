@@ -20,7 +20,7 @@ while True:
     ps = j.get('products', [])
     for p in ps: out[p['code']] = p
     print('page', page, len(ps), 'total', len(out), 'of', j.get('count'), file=sys.stderr)
-    if len(ps) < 100 or page >= 40: break
+    if not ps or page * 100 >= (j.get('count') or 0) or page >= 40: break
     page += 1; time.sleep(12)
 json.dump(list(out.values()), open('off_raw.json', 'w'), ensure_ascii=False)
 print('saved', len(out))
