@@ -3,16 +3,16 @@
   "appName": "Nạp Đốt",
   "webDir": "www",
   "android": {
-    "backgroundColor": "#1d6b45"
+    "backgroundColor": "#110f17"
   },
   "ios": {
-    "backgroundColor": "#1d6b45",
+    "backgroundColor": "#110f17",
     "contentInset": "never"
   },
   "plugins": {
     "LocalNotifications": {
       "smallIcon": "ic_stat_napdot",
-      "iconColor": "#1d6b45"
+      "iconColor": "#7c3aed"
     }
   }
 }
