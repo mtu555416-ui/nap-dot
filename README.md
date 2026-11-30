@@ -2,6 +2,21 @@
 
 *Nạp vào – đốt ra.* Tra dinh dưỡng hơn 10.000 thực phẩm và món Việt, tính calo còn lại trong ngày, sổ tập gym.
 
+## Trung tâm sức khỏe (nhánh tính năng mới)
+
+Từ màn **Hôm nay** hoặc **Tập luyện**, chọn **Trung tâm sức khỏe** để mở `health.html`. Module mới gồm:
+- Check-in giấc ngủ, stress, năng lượng, đau cơ và cảnh báo red flags.
+- Giáo án tham khảo 2–4 buổi/tuần, tick hoàn thành kế hoạch (không tự ghi vào sổ set).
+- Sở thích ăn uống, gợi ý bữa ăn mẫu có cảnh báo dị ứng, thói quen và báo cáo tuần.
+- Bộ quy tắc offline để giải thích phục hồi; công thức RMR/TDEE/MET và kiểm thử riêng.
+- Cài đặt nhóm cần tư vấn chuyên môn: giảm/tăng calo tự động trong màn chính sẽ được tạm ngừng.
+
+**Giới hạn:** Dữ liệu mở rộng nằm trong `localStorage('dd-health')`, hiện **chưa đồng bộ Firebase**. Thực đơn mẫu chưa tính đủ calo/giá/dị ứng; PT portal và AI form camera là backlog. Xem [PRD 19 chương](docs/PRD_NUTRITION_FITNESS.md) và [bảng trạng thái triển khai](docs/FEATURE_MATRIX.md).
+
+Chạy kiểm thử: `npm test`. Giao diện module: `www/health.html`.
+
+---
+
 **Dữ liệu món ăn** (`scripts/`, gộp vào `www/vn2.json` bằng `python3 scripts/build_vn2.py`):
 - `build_regional.py`, `build_dishes.py`: món 3 miền và ~170 món thường ngày (cơm nhà, rau, canh, bún/phở/cơm quán, ăn sáng, chè, đồ uống pha chế, eat clean) — tính theo công thức chuẩn, cộng từng nguyên liệu theo Bảng thành phần thực phẩm Việt Nam (thiếu thì USDA). Mỗi món lưu danh sách nguyên liệu để người dùng tự chỉnh công thức trong app.
 - `build_chains.py`: đồ ăn nhanh KFC, McDonald's, Burger King, Popeyes, Pizza Hut, Domino's, Subway — số đo của USDA tại Mỹ (các chuỗi ở Việt Nam chưa công bố bảng dinh dưỡng).
