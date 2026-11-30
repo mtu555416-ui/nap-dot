@@ -1,0 +1,36 @@
+/* Nạp Đốt — Trung tâm sức khỏe. Thiết kế tách biệt, kế thừa biến màu hiện hữu. */
+.ndw-entry{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:16px;margin:16px 0}
+.ndw-entry>b{font-size:18px}.ndw-entry p{color:var(--mut);font-size:13px;margin:4px 0 12px}
+.ndw-entry-row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:13px}
+.ndw-entry-row button,.ndw-primary{background:var(--g);border:0;color:#fff;font-weight:700;border-radius:10px;padding:11px 16px}
+.ndw-warn{color:#d97706!important}
+.ndw-open{overflow:hidden}
+.ndw-overlay[hidden]{display:none!important}
+.ndw-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;display:flex;align-items:center;justify-content:center;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.ndw-dialog{background:var(--bg);color:var(--ink);width:min(100%,760px);height:min(100%,940px);display:flex;flex-direction:column;box-shadow:0 14px 50px #0006;overflow:hidden}
+.ndw-header{padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}
+.ndw-header strong{display:block;font-size:21px}.ndw-header small{display:block;font-size:12px;color:var(--mut)}
+.ndw-close{width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:26px}
+.ndw-tabs{display:flex;gap:6px;padding:10px 12px;overflow-x:auto;flex-shrink:0;border-bottom:1px solid var(--line)}
+.ndw-tabs button{flex:none;white-space:nowrap;border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:9px 12px;font-size:13px}
+.ndw-tabs button.on{background:var(--g);color:#fff;border-color:var(--g);font-weight:700}
+.ndw-body{overflow-y:auto;flex:1;padding:14px 16px 34px}
+.ndw-body h3{font-size:17px;margin:20px 0 8px}
+.ndw-body h3:first-child{margin-top:4px}
+.ndw-note{font-size:13px;color:var(--mut);line-height:1.55}
+.ndw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.ndw-grid article{border:1px solid var(--line);border-radius:13px;background:var(--panel);padding:12px;min-width:0}
+.ndw-grid small{font-size:12px;color:var(--mut);display:block}.ndw-grid strong{font-size:20px;display:block;overflow-wrap:anywhere}
+.ndw-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ndw-fields label{font-size:13px;font-weight:600;display:flex;flex-direction:column;gap:5px}
+.ndw-fields label:has(textarea){grid-column:1/-1}
+.ndw-fields input,.ndw-fields select,.ndw-fields textarea,.ndw-inline select{width:100%;min-height:44px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px;border-radius:9px;font:inherit;font-size:14px}
+.ndw-fields textarea{resize:vertical}
+.ndw-check{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:10px 0;cursor:pointer}
+.ndw-check input{width:19px;height:19px;flex:none;accent-color:var(--g)}
+.ndw-primary,.ndw-secondary{display:block;width:100%;min-height:44px;margin:14px 0 5px;font-size:14px}
+.ndw-secondary{border:1px solid var(--line);color:var(--ink);background:var(--panel);border-radius:10px;font-weight:600}
+.ndw-alert{border:1px solid #d97706;border-radius:12px;padding:12px 14px;margin:10px 0;color:var(--ink);background:var(--panel)}
+.ndw-alert p{font-size:13px;margin:5px 0}.ndw-status{min-height:20px;font-size:12px;text-align:center;color:var(--mut)}
+.ndw-inline{display:flex;align-items:center;gap:10px}.ndw-inline select{width:auto}
+@media(min-width:700px){.ndw-dialog{border-radius:18px;height:min(92vh,900px)}}@media(max-width:480px){.ndw-fields{grid-template-columns:1fr}.ndw-grid strong{font-size:17px}}
