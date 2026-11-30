@@ -74,8 +74,12 @@ function renderCheckin(){
     +card('Đánh giá hiện tại','<strong class="'+(r.level==='stop'?'danger':r.level==='normal'?'safe':'caution')+'">'+esc(r.title)+'</strong><p>'+esc(r.detail)+'</p><p class="note">Các dấu hiệu nguy hiểm cần xử trí phù hợp ngay, không chờ kết quả AI.</p>');
 }
 function renderTraining(){
+  const status=readiness(currentCheckin());
+  if(status.level==='stop')return dateNav()+card('Dừng đề xuất tập luyện','<p class="danger"><strong>'+esc(status.title)+'</strong></p><p>'+esc(status.detail)+'</p><p class="note">Giáo án tạm ẩn đến khi tình trạng được đánh giá và giải quyết.</p>');
   const opt=state.training,plan=trainingPlan(opt),done=state.trainingDone[currentDate]||{};
-  let html=card('Thiết kế giáo án cơ bản','<form id="trainingForm" class="stack"><div class="fields"><label class="field">Số buổi/tuần<select name="days">'+[2,3,4].map(x=>'<option value="'+x+'" '+(Number(opt.days)===x?'selected':'')+'>'+x+' buổi</option>').join('')+'</select></label>'
+  let html=(status.level==='caution'?'<p class="error">Có chấn thương hoặc đau mới: nên được chuyên gia đánh giá trước khi áp dụng giáo án.</p>':'')+
+    (status.level==='unknown'?'<p class="note">Chưa check-in phục hồi hôm nay; hãy đánh giá thể trạng trước buổi tập.</p>':'')+
+    card('Thiết kế giáo án cơ bản','<form id="trainingForm" class="stack"><div class="fields"><label class="field">Số buổi/tuần<select name="days">'+[2,3,4].map(x=>'<option value="'+x+'" '+(Number(opt.days)===x?'selected':'')+'>'+x+' buổi</option>').join('')+'</select></label>'
     +'<label class="field">Thiết bị<select name="equipment"><option value="gym" '+(opt.equipment==='gym'?'selected':'')+'>Phòng gym</option><option value="home" '+(opt.equipment==='home'?'selected':'')+'>Tại nhà</option></select></label>'
     +'<label class="field wide">Kinh nghiệm<select name="level"><option value="beginner" '+(opt.level==='beginner'?'selected':'')+'>Người mới</option><option value="intermediate" '+(opt.level==='intermediate'?'selected':'')+'>Đã tập đều</option></select></label></div><button class="btn" type="submit">Tạo / cập nhật giáo án</button></form><p class="note">Không thay thế đánh giá chấn thương, chuyển động hoặc tư vấn trực tiếp với PT.</p>');
   html+='<h2 class="section-title">Lịch tập tham khảo</h2>';
