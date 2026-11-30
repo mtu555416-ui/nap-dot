@@ -1,0 +1,27 @@
+name: Nutrition & Fitness wellness checks
+on:
+  pull_request:
+    paths:
+      - 'www/index.html'
+      - 'www/wellness.js'
+      - 'www/wellness.css'
+      - 'tests/wellness-integration.test.mjs'
+      - '.github/workflows/wellness-check.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'www/index.html'
+      - 'www/wellness.js'
+      - 'www/wellness.css'
+      - 'tests/wellness-integration.test.mjs'
+jobs:
+  wellness:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/wellness-integration.test.mjs
