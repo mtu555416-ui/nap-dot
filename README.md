@@ -1,6 +1,13 @@
 # Nạp Đốt — Calo món Việt & Gym
 
-*Nạp vào – đốt ra.* Tra dinh dưỡng 9.700 thực phẩm và món Việt, tính calo còn lại trong ngày, sổ tập gym.
+*Nạp vào – đốt ra.* Tra dinh dưỡng hơn 10.000 thực phẩm và món Việt, tính calo còn lại trong ngày, sổ tập gym.
+
+**Dữ liệu món ăn** (`scripts/`, gộp vào `www/vn2.json` bằng `python3 scripts/build_vn2.py`):
+- `build_regional.py`, `build_dishes.py`: món 3 miền và ~170 món thường ngày (cơm nhà, rau, canh, bún/phở/cơm quán, ăn sáng, chè, đồ uống pha chế, eat clean) — tính theo công thức chuẩn, cộng từng nguyên liệu theo Bảng thành phần thực phẩm Việt Nam (thiếu thì USDA). Mỗi món lưu danh sách nguyên liệu để người dùng tự chỉnh công thức trong app.
+- `build_chains.py`: đồ ăn nhanh KFC, McDonald's, Burger King, Popeyes, Pizza Hut, Domino's, Subway — số đo của USDA tại Mỹ (các chuỗi ở Việt Nam chưa công bố bảng dinh dưỡng).
+- `build_packaged.py`, `build_nutsmilk.py`: đồ đóng gói theo số liệu hãng / Open Food Facts; hạt, ngũ cốc, sữa bò.
+
+**Tuỳ biến**: chế độ sáng / tối / theo máy, 6 màu chủ đạo, cỡ chữ, tab mở đầu, chỉ hiện món Việt (nút bảng màu trên thanh đầu); món yêu thích ★; tuỳ chỉnh công thức từng món (sửa gam nguyên liệu, giảm dầu / đường) hoặc ghép món mới từ nguyên liệu.
 
 App Android và iOS (Capacitor 8), chạy được cả khi không có mạng. Có tài khoản để đồng bộ dữ liệu qua Firebase.
 

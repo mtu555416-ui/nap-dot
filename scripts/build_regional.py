@@ -78,6 +78,6 @@ for code, name, reg, su, items in R:
     for c, _ in items: assert c == 'water' or c in ING, (code, c)
     v, mass = calc(items)
     gi = {'Bắc': 0, 'Trung': 1, 'Nam': 2}[reg]
-    foods.append([code, name, '', gi, v, 0, 1, f'{su} · ~{mass} g'])
+    foods.append([code, name, '', gi, v, 0, 1, f'{su} · ~{mass} g', [['water' if c == 'water' else 'VN' + c, g] for c, g in items]])
     print(f'{code} {name:40s} {v[0]:6.0f} kcal  P{v[1]:5.1f} F{v[2]:5.1f} C{v[3]:6.1f}  {mass} g')
 json.dump({'groups': regions, 'foods': foods, 'note': 'recipe'}, open('scripts/regional.json', 'w'), ensure_ascii=False)
