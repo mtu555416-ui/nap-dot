@@ -725,18 +725,21 @@ function energy(){
   if(!prof)return null;const {sex,age,h,w,pal}=prof;const gym=!!prof.gym,bf=gym&&prof.bf>0?prof.bf:null;
   const lbm=bf?w*(1-bf/100):null;
   const bmr=bf?370+21.6*lbm:10*w+6.25*h-5*age+(sex==='m'?5:-161);
-  const goal=gym?Math.round((prof.rate||0)/100*w*7700/7):prof.goal;
+  const healthScreen=prof.wellness&&prof.wellness.screen||{};
+  const safetyPause=age<18||Object.values(healthScreen).some(Boolean);
+  const rawGoal=gym?Math.round((prof.rate||0)/100*w*7700/7):prof.goal;
+  const goal=safetyPause?0:rawGoal;
   const D_=D0(),stp=D_.st,useS=!!(prof.stepE&&stp!=null),trs=D_.tr||[];
   // đi bộ GPS đã nằm trong số bước; buổi chạy tính riêng theo quãng đường (chi phí gấp đôi đi bộ) và trừ bước chạy khỏi bước đi
   const sk=useS?stepK(Math.max(0,stp-runSteps(D_)),w)+trs.filter(t=>t.m==='run').reduce((s,t)=>s+trK(t,w),0):0;
   const life=useS?bmr*0.2+sk:bmr*pal-bmr,ex=D_.x.reduce((s,x)=>s+exK(x,w),0)+gymK(D_,w)+(useS?0:trs.reduce((s,t)=>s+trK(t,w),0));
   const M=measured(),useM=!!(prof.useM&&M.ok);
   const tdee=useM?M.tdee:bmr*(useS?1.2:pal)+sk+ex;
-  const floor=Math.max(bmr,sex==='m'?1500:1200);let target=tdee+goal,clamped=false;
+  const floor=Math.max(bmr,sex==='m'?1500:1200);let target=tdee+goal,clamped=false; // giới hạn kỹ thuật, không phải ngưỡng an toàn y khoa
   if(goal<0&&target<floor){target=floor;clamped=true}
   const cut=goal<0;
   const prot=gym?(cut?(lbm?[2.3*lbm,3.1*lbm]:[2.3*w,3.1*w]):[1.4*w,2.0*w]):null;
-  return {bmr,life,ex,tdee,goal,target,clamped,bmi:w/((h/100)**2),gym,bf,lbm,cut,prot,M,useM,w,useS,sk,stp};
+  return {bmr,life,ex,tdee,goal,target,clamped,safetyPause,bmi:w/((h/100)**2),gym,bf,lbm,cut,prot,M,useM,w,useS,sk,stp};
 }
 function totals(list){const t=new Array(N.length).fill(0),miss=new Array(N.length).fill(0);for(const e of list){const f=F.find(x=>x.id===e.id);if(!f)continue;f.v.forEach((x,i)=>{if(x!=null)t[i]+=x*e.g/100;else miss[i]++})}return [t,miss]}
 
@@ -774,8 +777,9 @@ function renderDiary(){
     ${goalCard(e)}<div class="r4"></div>
     ${e.useM?row('Tiêu hao đo từ cân nặng ('+e.M.n+' ngày)',fmt(e.tdee)+' kcal',1)+'<p class="hint" style="margin:4px 0">Số đo thực tế đã gồm cả tập luyện trung bình, nên không cộng thêm buổi tập hôm nay.</p>':row(e.bf?'Chuyển hoá cơ bản (Katch-McArdle, nạc '+fmt(e.lbm)+' kg)':'Chuyển hoá cơ bản (Mifflin-St Jeor)',fmt(e.bmr)+' kcal')+(e.useS?row('Sinh hoạt cơ bản (BMR × 1,2)','+ '+fmt(e.bmr*0.2)+' kcal')+row('Đi bộ/chạy '+fI(e.stp)+' bước','+ '+fmt(e.sk)+' kcal'):row('Sinh hoạt hằng ngày'+(prof.stepE?' (ngày này chưa có số bước)':''),'+ '+fmt(e.life)+' kcal'))+row('Tập luyện hôm nay','+ '+fmt(e.ex)+' kcal')+row('Tổng tiêu hao',fmt(e.tdee)+' kcal',1)}
     ${row(e.gym?RATES.find(r=>r[0]===(prof.rate??0))[1].split(':')[0]+(e.goal?' ('+(e.goal<0?'−':'+')+fmt(Math.abs(prof.rate/100*e.w))+' kg/tuần)':''):GOALS.find(g=>g[0]===e.goal)[1],(e.goal<0?'− ':'+ ')+fmt(Math.abs(e.goal))+' kcal')}${row('Mục tiêu nạp vào',fmt(e.target)+' kcal',1)}
-    ${e.clamped?'<p class="warn">Mục tiêu đã được giữ ở mức tối thiểu an toàn ('+fmt(e.target)+' kcal, không thấp hơn BMR). Ăn thấp hơn mức này dễ mất cơ và thiếu vi chất.</p>':''}
-    <p class="hint" style="margin:8px 0 0">${day===dkey(new Date())?'Nếu dừng ăn ở đây':'Cả ngày'}: ăn ${fmt(t[0])} − tiêu hao ${fmt(e.tdee)} = <b>${bal>=0?'+':'−'}${fmt(Math.abs(bal))} kcal</b> (khoảng ${fmt(Math.abs(bal)/7.7)} g mỡ ${bal>=0?'dư ra':'thiếu hụt'}; 1 kg mỡ khoảng 7.700 kcal).</p>
+    ${e.safetyPause?'<p class="warn">Đã tạm dừng mục tiêu tăng/giảm năng lượng tự động theo thông tin sàng lọc. Hãy hỏi chuyên gia phù hợp trước khi điều chỉnh.</p>':''}
+    ${e.clamped?'<p class="warn">Mục tiêu đã được giới hạn theo quy tắc kỹ thuật của ứng dụng; đây không phải xác nhận mức ăn an toàn cho mọi người.</p>':''}
+    <p class="hint" style="margin:8px 0 0">${day===dkey(new Date())?'Tính đến hiện tại':'Theo nhật ký'}: ghi nhận ${fmt(t[0])} kcal; tiêu hao ước tính ${fmt(e.tdee)} kcal. Chênh lệch ước tính: <b>${bal>=0?'+':'−'}${fmt(Math.abs(bal))} kcal</b>. Không quy đổi trực tiếp chênh lệch một ngày thành lượng mỡ tăng/giảm.</p>
     <div class="sec">Đa lượng so với khuyến nghị (KN)</div><p class="hint" style="margin:2px 0 4px">${e.gym?(e.cut?(e.lbm?'Siết mỡ: đạm 2,3–3,1 g/kg khối nạc (Helms 2014)':'Siết mỡ: đạm 2,3–3,1 g/kg (ISSN 2017)'):'Đạm 1,4–2,0 g/kg (ISSN 2017)')+`; béo ${prof.fat||25}% năng lượng; bột đường = phần còn lại`:'Đạm 13–20%, béo 20–25%, bột đường 55–65% năng lượng mục tiêu'}; natri dưới 2.000 mg (WHO).</p>
     ${e.gym?gymMac(e,t):mac(1,.13,.20,'Chất đạm')+mac(2,.20,.25,'Chất béo')+mac(3,.55,.65,'Bột đường')}
     <div class="nr wd"><span>Natri</span><span class="v">${t[17]===0&&miss[17]?'chưa rõ':fmt(t[17])+' mg'}</span><span class="d ${t[17]>2000?'ov':''}">KN &lt; 2.000 mg</span><span class="bar"><i style="width:${Math.min(t[17]/2000*100,100)}%;${t[17]>2000?'background:var(--f)':''}"></i></span></div>${(()=>{const ft=e.target*14/1000;return `<div class="nr wd"><span>Chất xơ</span><span class="v">${t[4]===0&&miss[4]?'chưa rõ':fmt(t[4])+' g'}</span><span class="d">KN ≥ ${fmt(ft)} g</span><span class="bar"><i style="width:${Math.min(t[4]/ft*100,100)}%"></i></span></div>`})()}
@@ -1162,7 +1166,7 @@ function progressCard(e){
     const tr=[];let ew=null;for(const [i,v] of W){ew=ew==null?v:ew+0.25*(v-ew);tr.push([i,ew])}
     const n=W.length,mx=W.reduce((s,x)=>s+x[0],0)/n,my=W.reduce((s,x)=>s+x[1],0)/n,sxx=W.reduce((s,x)=>s+(x[0]-mx)**2,0),slope=sxx?W.reduce((s,x)=>s+(x[0]-mx)*(x[1]-my),0)/sxx:0,span=W[n-1][0]-W[0][0];
     const wk=slope*7,txt=span>=7?`Xu hướng ${wk>0.05?'tăng':wk<-0.05?'giảm':'giữ'} ${fmt(Math.abs(wk))} kg/tuần (${n} lần cân)`:`Cần cân ít nhất 7 ngày để tính xu hướng (${n} lần cân)`;
-    const goal=prof&&prof.tw?`${wk!==0&&span>=7&&Math.sign(prof.tw-tr[tr.length-1][1])===Math.sign(wk)?' · dự kiến tới '+fmt(prof.tw)+' kg sau ~'+Math.ceil(Math.abs((prof.tw-tr[tr.length-1][1])/wk))+' tuần':''}`:'';
+    const goal=prof&&prof.tw?' · mục tiêu tham khảo '+fmt(prof.tw)+' kg (không dự đoán thời điểm bằng ngoại suy tuyến tính)':'';
     out+=`<div class="sec">Cân nặng</div><svg class="chart" viewBox="0 0 320 112" role="img" aria-label="Biểu đồ cân nặng 30 ngày. ${txt}"><text x="2" y="10" class="ct">${fmt(hi-0.5)} kg</text><text x="2" y="108" class="ct">${fmt(lo+0.5)} kg</text>
       ${W.map(([i,v])=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="2.6" class="cdot"/>`).join('')}<polyline class="ctr" points="${tr.map(([i,v])=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}"/></svg>
       <p class="hint" style="margin:2px 0 6px"><b>${txt}</b>${goal}. Đường liền là xu hướng đã làm mượt — cân lên xuống 0,5–1 kg mỗi ngày do nước và muối là bình thường.</p>`}
@@ -1859,7 +1863,7 @@ async function remSchedule(){
   else if(!has('l')&&!has('b'))add(11,t1,'Chưa ghi bữa sáng/trưa','Ghi lại để biết hôm nay còn được ăn bao nhiêu.');
   else if(eat<e.target*0.3)add(11,t1,'Mới nạp '+fI(eat)+' kcal','Mục tiêu hôm nay '+fI(e.target)+' kcal — đừng để quá đói rồi ăn bù buổi tối.');
   if(!D.e.length)add(12,t2,'Hôm nay chưa có bữa nào được ghi','Ghi bữa ăn để giữ đúng mục tiêu '+fI(e.target)+' kcal.');
-  else if(left<-150)add(12,t2,'Đã vượt '+fI(-left)+' kcal','Đi bộ thêm khoảng '+fI(stepsFor(-left,e.w))+' bước hoặc bớt '+fI(-left/3)+' kcal/ngày trong 3 ngày tới.');
+  else if(left<-150)add(12,t2,'Nhật ký vượt mục tiêu hôm nay','Một ngày không quyết định xu hướng. Tiếp tục ăn uống và vận động bình thường; không cần tập bù.');
   else if(left>300){const[t]=totals(D.e);add(12,t2,'Còn thiếu '+fI(left)+' kcal','Đã ăn '+fI(eat)+'/'+fI(e.target)+' kcal'+(e.prot&&t[1]<e.prot[0]?' · đạm còn thiếu '+fI(e.prot[0]-t[1])+' g':'')+'. Mở app để xem gợi ý món vừa đủ.')}
   if(c.am&&D.e.length){const W=weekStats(dkey(atTime(now,'08:00',1)));add(13,atTime(now,'08:00',1),left<0?'Hôm qua vượt '+fI(-left)+' kcal':'Hôm qua '+(left>300?'thiếu '+fI(left)+' kcal':'đúng mục tiêu'),'Nạp '+fI(eat)+'/'+fI(e.target)+' kcal'+(W&&W.n>=3?' · '+W.n+' ngày qua ước '+(W.kgWk>=0?'+':'−')+Math.abs(W.kgWk).toLocaleString('vi-VN',{maximumFractionDigits:2})+' kg/tuần':'')+'.')}
   add(14,atTime(now,c.t1,1),'Nhớ ghi bữa ăn','Chụp món ăn để app tự tính kcal.');add(15,atTime(now,c.t2,1),'Kiểm tra calo hôm nay','Mở Nạp Đốt để xem còn thiếu hay đã thừa.');
