@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#110f17">
+<meta name="color-scheme" content="dark light">
+<title>Trung tâm sức khỏe · Nạp Đốt</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./fonts/fonts.css">
+<link rel="stylesheet" href="./health.css">
+</head>
+<body>
+<header class="app-head">
+  <div class="head-inner">
+    <a class="back" href="./index.html#diary" aria-label="Về nhật ký hôm nay">←</a>
+    <div><small>NẠP ĐỐT</small><h1>Trung tâm sức khỏe</h1></div>
+    <button class="plain" id="privacyBtn" type="button" title="Quyền riêng tư">⚙</button>
+  </div>
+</header>
+<main class="container" id="healthApp">
+  <div class="notice" role="note"><strong>Chuyên gia đồng hành, không thay thế khám bệnh.</strong> Các con số là ước tính; nhật ký mở rộng lưu trên thiết bị này. Giữ nút quay lại để vào nhật ký ăn và sổ gym gốc.</div>
+  <nav class="segments" aria-label="Mục sức khỏe">
+    <button data-page="today" aria-current="page">Tổng quan</button>
+    <button data-page="checkin">Phục hồi</button>
+    <button data-page="training">Giáo án</button>
+    <button data-page="nutrition">Ăn uống</button>
+    <button data-page="progress">Tiến trình</button>
+  </nav>
+  <div id="healthContent" aria-live="polite"></div>
+</main>
+<footer class="footer">
+  <a href="./index.html#diary">Nhật ký calo</a><a href="./index.html#gym">Sổ tập gym</a><a href="./index.html#search">Tra món Việt</a>
+</footer>
+<script type="module" src="./health.js"></script>
+</body>
+</html>
