@@ -1,0 +1,30 @@
+name: Nutrition and fitness module CI
+on:
+  pull_request:
+    paths:
+      - 'www/health*'
+      - 'www/index.html'
+      - 'tests/**'
+      - 'scripts/build.mjs'
+      - 'package.json'
+  push:
+    branches:
+      - main
+    paths:
+      - 'www/health*'
+      - 'tests/**'
+      - 'package.json'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm test
+      - run: node --check www/health-core.mjs
+      - run: node --check www/health.js
+      - run: npm run build
