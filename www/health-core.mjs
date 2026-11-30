@@ -49,8 +49,11 @@ export function weightTrend(entries,days=7){
 export function readiness(c={}){
   if(c.chestPain||c.fainted||c.severeBreathlessness||c.severePain)return {level:'stop',title:'Dừng tập',detail:'Có dấu hiệu cảnh báo. Ngừng tập và liên hệ hỗ trợ y tế khẩn cấp phù hợp.'};
   if(c.newInjury||c.pain===true)return {level:'caution',title:'Kiểm tra chấn thương',detail:'Tạm tránh bài làm tăng đau và hỏi chuyên gia y tế trước khi tiếp tục.'};
-  const s=Number(c.sleepHours),stress=Number(c.stress),energy=Number(c.energy);
-  if((finite(s)&&s>0&&s<6)||(between(stress,1,5)&&stress>=4)||(between(energy,1,5)&&energy<=2))
+  const hasSleep=c.sleepHours!==null&&c.sleepHours!==undefined&&c.sleepHours!==''&&finite(c.sleepHours);
+  const hasStress=between(c.stress,1,5),hasEnergy=between(c.energy,1,5);
+  if(!hasSleep&&!hasStress&&!hasEnergy)return {level:'unknown',title:'Chưa có check-in',detail:'Chưa đủ thông tin để đánh giá khả năng phục hồi. Hãy ghi lại giấc ngủ, cảm nhận năng lượng hoặc mức stress.'};
+  const s=hasSleep?Number(c.sleepHours):null,stress=Number(c.stress),energy=Number(c.energy);
+  if((hasSleep&&s<6)||(hasStress&&stress>=4)||(hasEnergy&&energy<=2))
     return {level:'light',title:'Ưu tiên hồi phục',detail:'Cân nhắc buổi tập ngắn, giảm tải hoặc nghỉ; điều chỉnh theo cảm nhận.'};
   return {level:'normal',title:'Sẵn sàng theo cảm nhận',detail:'Có thể theo lịch đã chọn nếu cơ thể thoải mái và không xuất hiện triệu chứng bất thường.'};
 }
