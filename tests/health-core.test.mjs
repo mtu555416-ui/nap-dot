@@ -37,6 +37,8 @@ test('Ghi ăn chưa đủ không được tính thành ngày 0 kcal',()=>{
 });
 test('Cờ nguy hiểm ưu tiên dừng tập',()=>{
   assert.equal(readiness({chestPain:true,energy:5}).level,'stop');
+  assert.equal(readiness({}).level,'unknown');
+  assert.equal(readiness({sleepHours:0}).level,'light');
   assert.equal(readiness({newInjury:true}).level,'caution');
   assert.equal(readiness({sleepHours:5}).level,'light');
   assert.equal(readiness({sleepHours:8,stress:2,energy:4}).level,'normal');
