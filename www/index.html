@@ -13,6 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Nạp Đốt">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link href="fonts/fonts.css" rel="stylesheet">
+<link href="wellness.css" rel="stylesheet">
 <script>try{var U=JSON.parse(localStorage.getItem('nd-ui')||'{}'),R=document.documentElement;if(U.theme==='light'||U.theme==='dark')R.setAttribute('data-theme',U.theme);else if(U.theme==='auto')R.removeAttribute('data-theme');if(U.accent)R.setAttribute('data-accent',U.accent);if(U.fs)R.setAttribute('data-fs',U.fs)}catch(e){}</script>
 <style>
 /* VOICE: clinical, exact, calm — a reference tool you trust
@@ -384,6 +385,7 @@ body{background:var(--bg)}
     <div id="meals"></div>
     <div id="ex"></div>
     <div id="plan"></div>
+    <div id="ndw-entry"></div>
     <div id="bk"></div>
   </section>
 
@@ -391,6 +393,7 @@ body{background:var(--bg)}
     <div class="dayhead"><button class="icon" id="gPrev" aria-label="Ngày trước">‹</button><h3 id="gTitle">Hôm nay</h3><button class="icon" id="gNext" aria-label="Ngày sau">›</button></div>
     <button class="btn alt exbtn" data-expert="Buổi tập hôm nay nên tập gì? Dựa vào số hiệp từng nhóm cơ tuần này và sức mạnh của tôi.">Hỏi Gemini: hôm nay tập gì?</button>
     <div id="gWeek"></div><div id="gStr"></div><div id="gCar"></div>
+    <button class="btn alt" data-open-wellness="training" style="width:100%;margin-top:12px">Lịch tập tuần · Phục hồi · Tiến trình</button>
   </section>
 
   <p class="src"><b>Lưu ý sức khoẻ:</b> Nạp Đốt cung cấp thông tin dinh dưỡng và ước tính năng lượng để tham khảo, không phải thiết bị y tế và không thay thế tư vấn của bác sĩ hoặc chuyên gia dinh dưỡng. Người đang mang thai, cho con bú, dưới 18 tuổi hoặc có bệnh lý nên hỏi ý kiến chuyên gia trước khi thay đổi chế độ ăn, tập. <a href="https://REPLACE_PAGES_URL/privacy.html">Chính sách quyền riêng tư</a><br><br>Ảnh bài tập là ảnh chụp thật từ Free Exercise DB (github.com/yuhonas/free-exercise-db), phát hành phạm vi công cộng (Unlicense); bài chưa có ảnh dùng hình động tự vẽ. Ảnh thực phẩm và món ăn: ảnh chụp thật từ Wikimedia Commons, chỉ dùng ảnh có giấy phép tự do (CC0, phạm vi công cộng, CC BY, CC BY-SA); tác giả và giấy phép ghi ngay dưới ảnh ở trang chi tiết, xem toàn bộ tại <a href="#" id="crList">danh sách ghi công ảnh</a>. Ảnh thể hiện loại thực phẩm, không nhất thiết đúng cách chế biến hay khẩu phần. Bạn có thể thay bằng ảnh tự chụp (chỉ lưu trên máy này); món chưa có ảnh phù hợp dùng hình vẽ minh hoạ.<br><br>Nguồn số liệu Việt Nam (nhãn VN): Viện Dinh dưỡng Quốc gia — Bảng thành phần thực phẩm Việt Nam 2007 (526 thực phẩm, bản PDF lưu tại FAO/INFOODS) và 73 món ăn truyền thống (tính trên 100 g); 308 món ăn thông dụng tính theo khẩu phần (1 tô, 1 đĩa…) từ bảng năng lượng món ăn miền Nam, bản số hoá cộng đồng. Ở thực phẩm VN, “chất xơ” là celluloza (xơ thô) và folate là folate tổng, nên không so trực tiếp được với cột tương ứng của USDA.<br><br>Nguồn số liệu quốc tế: USDA National Nutrient Database for Standard Reference, Release 28 (Bộ Nông nghiệp Hoa Kỳ) — bộ dữ liệu gốc của FoodData Central “SR Legacy”. %NC tính theo Nhu cầu hằng ngày (Daily Value) của FDA cho người lớn, khẩu phần 2.000 kcal. Tên tiếng Việt là bản dịch tham khảo; tên tiếng Anh là tên gốc của USDA. Ô “—” nghĩa là USDA chưa phân tích chất đó, không phải bằng 0.</p>
@@ -687,7 +690,7 @@ const dkey=d=>{const z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z
 let day=dkey(new Date());
 {const old=st.get('diary',[]);if(old.length&&!days[day]){days[day]={e:old.map(e=>({id:e.id,g:e.g,m:'l'})),x:[]};st.set('days',days);st.set('diary',[])}}
 const D0=()=>days[day]||(days[day]={e:[],x:[]});
-const saveDays=()=>{const ks=Object.keys(days).sort();while(ks.length>1100)delete days[ks.shift()];for(const k of ks)if(k!==day&&!days[k].e.length&&!days[k].x.length&&!days[k].wt&&days[k].st==null&&!(days[k].tr&&days[k].tr.length)&&!(days[k].g&&days[k].g.ex.length))delete days[k];st.set('days',days);if(typeof remSoon==='function')remSoon();if(typeof gdSoon==='function')gdSoon()};
+const saveDays=()=>{const ks=Object.keys(days).sort();while(ks.length>1100)delete days[ks.shift()];for(const k of ks)if(k!==day&&!days[k].e.length&&!days[k].x.length&&!days[k].wt&&days[k].st==null&&!(days[k].tr&&days[k].tr.length)&&!(days[k].g&&days[k].g.ex.length)&&!days[k].wellness)delete days[k];st.set('days',days);if(typeof remSoon==='function')remSoon();if(typeof gdSoon==='function')gdSoon()};
 const autoMeal=()=>{const h=new Date().getHours();return h>=4&&h<10?'b':h>=10&&h<15?'l':h>=17&&h<22?'d':'s'};
 const mname=m=>MEALS.find(x=>x[0]===m)[1];
 const rmrMin=w=>{if(!prof)return 3.5*w/200;const {sex,age,h}=prof;const bf=prof.gym&&prof.bf>0?prof.bf:null;return (bf?370+21.6*w*(1-bf/100):10*w+6.25*h-5*age+(sex==='m'?5:-161))/1440};
@@ -790,6 +793,7 @@ function renderDiary(){
   ${D.e.length?`<label class="chk fullday"><input type="checkbox" id="dFull" ${D.full?'checked':''}> Ngày này đã ghi đủ mọi thứ ăn uống (cả nước uống có năng lượng, dầu ăn, đồ ăn vặt)</label>`:''}
   <div style="display:flex;justify-content:flex-end;margin-top:12px">${D.e.length||D.x.length||(D.g&&D.g.ex.length)?'<button class="btn alt sm" id="dclr">Xoá dữ liệu ngày này</button>':''}</div>`;
   bindDay();bindSteps();$('#coach').innerHTML=coachCard();bindCoach();$('#bk').innerHTML=bkCard();bindBk();
+  if(window.NapWellness)window.NapWellness.renderEntry();
 }
 
 function gymMac(e,t){
@@ -865,7 +869,7 @@ function bindSteps(){
 }
 function bindDay(){
   const pv=id=>$('#'+id).value;
-  $('#pSave').onclick=()=>{const p={sex:pv('pSex'),age:+pv('pAge'),h:+pv('pH'),w:+pv('pW'),pal:+pv('pPal'),goal:+pv('pGoal'),gym:$('#pGym').checked,bf:parseFloat(pv('pBf'))||null,fat:+pv('pFat'),rate:+pv('pRate'),useM:prof?prof.useM:false,stepE:prof?!!prof.stepE:false,strides:prof&&prof.h===+pv('pH')?prof.strides:undefined,strideCal:prof&&prof.h===+pv('pH')?prof.strideCal:undefined,tw:parseFloat(pv('pTw'))||null};
+  $('#pSave').onclick=()=>{const p={sex:pv('pSex'),age:+pv('pAge'),h:+pv('pH'),w:+pv('pW'),pal:+pv('pPal'),goal:+pv('pGoal'),gym:$('#pGym').checked,bf:parseFloat(pv('pBf'))||null,fat:+pv('pFat'),rate:+pv('pRate'),useM:prof?prof.useM:false,stepE:prof?!!prof.stepE:false,strides:prof&&prof.h===+pv('pH')?prof.strides:undefined,strideCal:prof&&prof.h===+pv('pH')?prof.strideCal:undefined,tw:parseFloat(pv('pTw'))||null,wellness:prof&&prof.wellness?prof.wellness:{}};
     if(p.tw!=null&&!(p.tw>=30&&p.tw<=250)){$('#pErr').textContent='Cân nặng mục tiêu 30–250 kg.';return}
     p.w0=prof&&prof.tw===p.tw&&prof.w0?prof.w0:p.w;
     if(p.bf!=null&&!(p.bf>=3&&p.bf<=60)){$('#pErr').textContent='% mỡ hợp lệ: 3–60.';return}
@@ -2030,6 +2034,16 @@ function init(){
   if(NotiP()){remSchedule();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')remSchedule()})}
   if(StepsP()){stepSync();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')stepSync()})}
   netBar();
+  window.NapDotBridge={
+    getDayKey:()=>day,
+    getProfile:()=>prof,
+    getDays:()=>days,
+    getEnergy:()=>energy(),
+    getTotals:k=>totals((days[k]&&days[k].e)||[])[0],
+    saveProfile:p=>{prof=p;st.set('prof',prof);if($('#v-diary').classList.contains('on'))renderDiary()},
+    saveDay:(k,d)=>{days[k]=d;st.set('days',days);if($('#v-diary').classList.contains('on'))renderDiary()}
+  };
+  if(window.NapWellness)window.NapWellness.renderEntry();
   if(HC()){setTimeout(()=>hcSync(false),1500);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')hcSync(false)})}
 }
 Promise.all([fetch('data.json').then(r=>r.json()),fetch('vn.json').then(r=>r.json()).catch(()=>null),fetch('fimg/map.json').then(r=>r.json()).catch(()=>({})),fetch('fimg/credits.json').then(r=>r.json()).catch(()=>({})),fetch('vn2.json').then(r=>r.json()).catch(()=>null).then(x=>{VN2=x})]).then(([j,v,m,c])=>{D=j;VN=v;FM=m||{};FC=c||{};init()}).catch(()=>{$('#count').textContent='Không tải được dữ liệu';$('#results').innerHTML='<li class="empty">Không tải được dữ liệu. Hãy tải lại trang.</li>'});
@@ -2058,6 +2072,7 @@ if(isNative&&window.Capacitor.getPlatform&&window.Capacitor.getPlatform()==='and
   document.body.appendChild(bar)}catch(e){}})()}
 }
 </script>
+<script src="wellness.js" defer></script>
 <script src="firebase-config.js"></script>
 <script src="sync.js" defer></script>
 </body>
