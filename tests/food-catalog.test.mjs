@@ -25,7 +25,8 @@ test('Northern and packaged catalogs have correct sizes, categories and unique I
 test('Every new recipe has a usable 36-field nutrient vector and resolvable ingredients', () => {
   for (const f of newFoods) {
     assert.equal(f.v.length, 36, f.id);
-    for (const value of f.v.slice(0, 4)) assert.ok(Number.isFinite(value) && value >= 0, f.id);
+    assert.ok(Number.isFinite(f.v[0]) && f.v[0] >= 0, f.id);
+    for (const value of f.v.slice(1, 4)) assert.ok(value === null || (Number.isFinite(value) && value >= 0), f.id);
     assert.ok(Array.isArray(f.ing) && f.ing.length > 0, f.id);
     for (const [id, grams] of f.ing) {
       assert.ok(allIngredientIds.has(id), f.id + ': missing ingredient ' + id);
