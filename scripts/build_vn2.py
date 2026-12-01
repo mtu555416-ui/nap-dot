@@ -26,6 +26,11 @@ off5 = off4 + len(C['groups'])
 for f in B['foods']: f = dict(f); f['g'] += off5; foods.append(f)
 off6 = off5 + len(B['groups'])
 for f in BG['foods']: f = dict(f); f['g'] += off6; foods.append(f)
+from build_northern_seasonal import generate
+S=generate(); offset=len(groups); groups+=S['groups']
+for f in S['foods']: f['g']+=offset; foods.append(f)
+from build_northern_expansion import extend
+extend(groups, foods)
 ids = [f['id'] for f in foods]; assert len(ids) == len(set(ids)), 'trùng mã'
 json.dump({'groups': groups, 'foods': foods}, open('www/vn2.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print(len(groups), 'groups', len(foods), 'foods')
