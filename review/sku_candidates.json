@@ -1,0 +1,3232 @@
+{
+  "source": "data/off_vn_snapshot.json (Open Food Facts, ODbL)",
+  "license": "https://world.openfoodfacts.org/terms-of-use",
+  "note": "Danh sách rà soát riêng, không được app nạp. Kiểm tra đúng hương vị/quy cách, GTIN, bảng dinh dưỡng g/ml/khẩu phần, ảnh nhãn hoặc công bố của hãng trước khi duyệt.",
+  "items": [
+    {
+      "bc": "8934563138165",
+      "name": "Hao Hao Mi Tom Chua Cay (hot Sour Shrimp Flavor Noodle)",
+      "brand": "Hảo Hảo",
+      "quantity": "75 g",
+      "reported100g": {
+        "kcal": 454.545454545455,
+        "protein": 10.39,
+        "fat": 18.18,
+        "carb": 63.64
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8934563138165",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8935217400058",
+      "name": "Sữa TH true milk không đường 180ml",
+      "brand": "TH Group, TH True Milk",
+      "quantity": "4 x 180ML",
+      "reported100g": {
+        "kcal": 60.1,
+        "protein": 3,
+        "fat": 3.3,
+        "carb": 4.6
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8935217400058",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8935049501503",
+      "name": "Coca-Cola",
+      "brand": "Coca-Cola",
+      "quantity": "320ml",
+      "reported100g": {
+        "kcal": 42,
+        "protein": 0,
+        "fat": 0,
+        "carb": 10.5
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8935049501503",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934804025766",
+      "name": "Milo",
+      "brand": "Milo, Nestlé",
+      "quantity": "180ml",
+      "reported100g": {
+        "kcal": 60.5555555555556,
+        "protein": 1.44444444444444,
+        "fat": 1.94444444444444,
+        "carb": 9.44444444444444
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934804025766",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934588183133",
+      "name": "Revive Chanh Muối",
+      "brand": "Revive",
+      "quantity": "390ml",
+      "reported100g": {
+        "kcal": 22,
+        "protein": 0,
+        "fat": 0,
+        "carb": 5.5
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934588183133",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934673900928",
+      "name": "Processed Cheese",
+      "brand": "Vinamilk",
+      "quantity": "120 g",
+      "reported100g": {
+        "kcal": 295.8,
+        "protein": 9,
+        "fat": 26.2,
+        "carb": 6
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8934673900928",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934637011523",
+      "name": "Tương Ớt",
+      "brand": "cholimex",
+      "quantity": "270 gr",
+      "reported100g": {
+        "kcal": 97.5,
+        "protein": 0.94,
+        "fat": 0.286,
+        "carb": 22.8
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934637011523",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934673701778",
+      "name": "Plant Milk High Protein Zero Sugar",
+      "brand": "Vinamilk",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 46.7,
+        "protein": 5,
+        "fat": 2.7,
+        "carb": 0.5
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934673701778",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934588843051",
+      "name": "Nước Uống Điện Giải Revive",
+      "brand": "Revive",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 20,
+        "protein": 0,
+        "fat": 0,
+        "carb": 5
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934588843051",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936136161143",
+      "name": "Chili sauce",
+      "brand": "CHIN-SU",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 56,
+        "protein": 0.7,
+        "fat": 0,
+        "carb": 18.8
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8936136161143",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8935217413409",
+      "name": "Yagurt, no sugar",
+      "brand": "TH True Milk",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 63.2,
+        "protein": 3.3,
+        "fat": 3.6,
+        "carb": 4.4
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8935217413409",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936036026375",
+      "name": "Custas Tiramisu",
+      "brand": "Orion",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 468.838544162047,
+        "protein": 4.26439232409382,
+        "fat": 25.5863539445629,
+        "carb": 51.1727078891258
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8936036026375",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "6940188813181",
+      "name": "Mixed Beans & Dried Fruit",
+      "brand": "Kam Yuen",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 535.294117647059,
+        "protein": 12.1,
+        "fat": 35.2941176470588,
+        "carb": 42.9
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/6940188813181",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8935217464548",
+      "name": "True Nut",
+      "brand": "TH Milk",
+      "quantity": "180ml",
+      "reported100g": {
+        "kcal": 35.4,
+        "protein": 1.1,
+        "fat": 1.8,
+        "carb": 3.7
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8935217464548",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "4897036692257",
+      "name": "Zero Sugar",
+      "brand": "Monster",
+      "quantity": "355ml",
+      "reported100g": {
+        "kcal": 3,
+        "protein": 0,
+        "fat": 0,
+        "carb": 0.9
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/4897036692257",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934588452116",
+      "name": "Nước tăng lực Sting cú hích hương vị việt quất",
+      "brand": "PepsiCo Inc.",
+      "quantity": "320ml",
+      "reported100g": {
+        "kcal": 29.0625,
+        "protein": 0,
+        "fat": 0,
+        "carb": 7.28125
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934588452116",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8935217467242",
+      "name": "Sữa Yến Mạch Socola",
+      "brand": "Th Tre Milk",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 43.5,
+        "protein": 0.4,
+        "fat": 1.5,
+        "carb": 7.1
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8935217467242",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934673576390",
+      "name": "Sữa tươi tiệt trùng không đường Nhãn hiệu Vinamilk 100% Sữa tươi",
+      "brand": "Vinamilk",
+      "quantity": "1 l",
+      "reported100g": {
+        "kcal": 60.3,
+        "protein": 3.1,
+        "fat": 3.5,
+        "carb": 4.1
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8934673576390",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8993175532457",
+      "name": "Nabati Wafer Cheese Cream Wafer",
+      "brand": "Richeese",
+      "quantity": "16g",
+      "reported100g": {
+        "kcal": 500,
+        "protein": 0,
+        "fat": 20,
+        "carb": 70
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8993175532457",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934673501354",
+      "name": "VINAMILK",
+      "brand": "VINAMILK",
+      "quantity": "22 cl",
+      "reported100g": {
+        "kcal": 59.6,
+        "protein": 3,
+        "fat": 3.2,
+        "carb": 4.7
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934673501354",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934680025980",
+      "name": "Crunchy crackers",
+      "brand": "Kinh",
+      "quantity": "2 x 200 g + 64 g",
+      "reported100g": {
+        "kcal": 521,
+        "protein": 6.89,
+        "fat": 26.7,
+        "carb": 63.4
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8934680025980",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8854761951383",
+      "name": "Almond Milk Original",
+      "brand": "137 degrees",
+      "quantity": "1000 mL",
+      "reported100g": {
+        "kcal": 33.3333333333333,
+        "protein": 0.555555555555556,
+        "fat": 2.5,
+        "carb": 1.66666666666667
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8854761951383",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936127794107",
+      "name": "True juice milk",
+      "brand": "TH true  juice milk",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 57.4,
+        "protein": 0.5,
+        "fat": 0.6,
+        "carb": 12.5
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8936127794107",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934673100458",
+      "name": "Vinamilk Green Farm",
+      "brand": "Vinamilk",
+      "quantity": "180 ml",
+      "reported100g": {
+        "kcal": 68.9,
+        "protein": 3,
+        "fat": 3.3,
+        "carb": 6.8
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934673100458",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934588132117",
+      "name": "Hương Xá Xị",
+      "brand": "Mirinda, Pepsico, Suntory",
+      "quantity": "320ml",
+      "reported100g": {
+        "kcal": 40,
+        "protein": 0,
+        "fat": 0,
+        "carb": 10
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934588132117",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8935118306428",
+      "name": "Crunchy Peanut Butter",
+      "brand": "Golden Farm",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 650,
+        "protein": 24,
+        "fat": 52,
+        "carb": 20
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8935118306428",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934679840327",
+      "name": "Mì Gà Sợi Phở",
+      "brand": "Gấu Đỏ",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 457,
+        "protein": 9.4,
+        "fat": 17.8,
+        "carb": 64.8
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8934679840327",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936136163017",
+      "name": "Nuoc Tuong",
+      "brand": "Chin-Su",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 40,
+        "protein": 3.8,
+        "fat": 0,
+        "carb": 6.3
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8936136163017",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8938507849094",
+      "name": "Nước Dừa Xiêm Xanh",
+      "brand": "Coco Xim",
+      "quantity": "1000g",
+      "reported100g": {
+        "kcal": 19,
+        "protein": 0,
+        "fat": 0,
+        "carb": 4.8
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8938507849094",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8801043005814",
+      "name": "Korean Potato Biscuit (농심 포테토칩)",
+      "brand": "Nongshim",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 575,
+        "protein": 5,
+        "fat": 38.3333333333333,
+        "carb": 53.3333333333333
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8801043005814",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8935049500698",
+      "name": "Trà dào & hat chia",
+      "brand": "Coca-Cola",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 20,
+        "protein": 0,
+        "fat": 0,
+        "carb": 4.6
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8935049500698",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8938508547562",
+      "name": "Sliced Kimchi",
+      "brand": "Ông Kim's",
+      "quantity": "100g",
+      "reported100g": {
+        "kcal": 614.285714285714,
+        "protein": 0.714285714285714,
+        "fat": 65,
+        "carb": 7.14285714285714
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8938508547562",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936048470036",
+      "name": "Mì 3 miền - Chay lá đa",
+      "brand": "3 miền",
+      "quantity": "65g",
+      "reported100g": {
+        "kcal": 455,
+        "protein": 7,
+        "fat": 23,
+        "carb": 55
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8936048470036",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936079120092",
+      "name": "Lay vàng",
+      "brand": "Lay's",
+      "quantity": "30g",
+      "reported100g": {
+        "kcal": 166,
+        "protein": 2,
+        "fat": 10,
+        "carb": 17
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8936079120092",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8935118306114",
+      "name": "Peanut Butter Creamy",
+      "brand": "Golden Farm",
+      "quantity": "340 g",
+      "reported100g": {
+        "kcal": 623.529411764706,
+        "protein": 22.0588235294118,
+        "fat": 51.4705882352941,
+        "carb": 17.6470588235294
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8935118306114",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8938503131933",
+      "name": "Milk",
+      "brand": "Dalat",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 72.8000030517578,
+        "protein": 3,
+        "fat": 3.59999990463257,
+        "carb": 7.09999990463257
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8938503131933",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8850718803873",
+      "name": "Stax Spicy Lobster",
+      "brand": "Lay's",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 157,
+        "protein": 2,
+        "fat": 9,
+        "carb": 17
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8850718803873",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934588172113",
+      "name": "Ginseng Sting Energy Drink",
+      "brand": "Pepsico",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 67.8125,
+        "protein": 0,
+        "fat": 0,
+        "carb": 16.5625
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934588172113",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936011771177",
+      "name": "Clasic chocolate Vani",
+      "brand": "Celano",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 257,
+        "protein": 3.7,
+        "fat": 12.7,
+        "carb": 31.9
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8936011771177",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936036028133",
+      "name": "Toonies Snack Cheese Favor",
+      "brand": "Oishi",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 571.428571428571,
+        "protein": 5.71428571428571,
+        "fat": 37.1428571428571,
+        "carb": 54.2857142857143
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8936036028133",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934563122201",
+      "name": "Mỳ Hảo Hảo",
+      "brand": "Acecook",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 434,
+        "protein": 8.8,
+        "fat": 16.9,
+        "carb": 62
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8934563122201",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934673101264",
+      "name": "Vinamilk Organic Green Farm",
+      "brand": "Vinamilk",
+      "quantity": "1 L",
+      "reported100g": {
+        "kcal": 62.8,
+        "protein": 3.1,
+        "fat": 3.6,
+        "carb": 4.5
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8934673101264",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8935217464043",
+      "name": "Macadamia Milk",
+      "brand": "TH True Nut",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 23.7222222222222,
+        "protein": 0.444444444444444,
+        "fat": 1.5,
+        "carb": 2.11111111111111
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8935217464043",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "0070074127309",
+      "name": "Gold Strength Pro",
+      "brand": "Ensure",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 113.924050632911,
+        "protein": 4.64135021097046,
+        "fat": 3.79746835443038,
+        "carb": 15.6118143459916
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/0070074127309",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934673101097",
+      "name": "Non Sweetened Milk",
+      "brand": "Vinamilk",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 60.3,
+        "protein": 3.1,
+        "fat": 3.5,
+        "carb": 4.1
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8934673101097",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934588870552",
+      "name": "Tea Plus",
+      "brand": "Suntory",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 19,
+        "protein": 0,
+        "fat": 0,
+        "carb": 4.9
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934588870552",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934673500944",
+      "name": "Blueberry Yogurt (Less Sugar)",
+      "brand": "Vinamilk",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 100,
+        "protein": 3.4,
+        "fat": 3.7,
+        "carb": 13.4
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934673500944",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936036027754",
+      "name": "Boom Jelly - Peach",
+      "brand": "Orion",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 320,
+        "protein": 8,
+        "fat": 0,
+        "carb": 76
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8936036027754",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "4897036695289",
+      "name": "Monster Pipeline Punch",
+      "brand": "Monster",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 37,
+        "protein": 0,
+        "fat": 0,
+        "carb": 8.9
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/4897036695289",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "7622210558244",
+      "name": "Cosy",
+      "brand": "KINH DO",
+      "quantity": "135",
+      "reported100g": {
+        "kcal": 465,
+        "protein": 6.1,
+        "fat": 19.9,
+        "carb": 65.4
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/7622210558244",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "0074570022052",
+      "name": "Strawberry Ice Cream",
+      "brand": "Häagen-Dazs",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 239.961759082218,
+        "protein": 4,
+        "fat": 15,
+        "carb": 21.9
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/0074570022052",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934673501033",
+      "name": "GREEN FARM MIX Coffee Blossom Honey Yoghurt Granola and Dried Fruits",
+      "brand": "Vinamilk",
+      "quantity": "125g",
+      "reported100g": {
+        "kcal": 119,
+        "protein": 4.0650406504065,
+        "fat": 3.17073170731707,
+        "carb": 13.0081300813008
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934673501033",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "2100180360012",
+      "name": "Chickn Salad And Eggs",
+      "brand": "7-Eleven",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 110,
+        "protein": 10.8,
+        "fat": 6.96,
+        "carb": 0.91
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/2100180360012",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934588462115",
+      "name": "Rasberry",
+      "brand": "Pepsi",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 1.46875,
+        "protein": 0,
+        "fat": 0,
+        "carb": 0.34375
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934588462115",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936017367169",
+      "name": "Soy Sauce",
+      "brand": "Chin-su Foods",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 16,
+        "protein": 2,
+        "fat": 0,
+        "carb": 2
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8936017367169",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8935049017356",
+      "name": "NutriMilk Milk, Whole",
+      "brand": "Nutrifood",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 68,
+        "protein": 3.5,
+        "fat": 4,
+        "carb": 4.6
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8935049017356",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936049051111",
+      "name": "Spice-free Noodles",
+      "brand": "Otoki",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 432,
+        "protein": 9.09090909090909,
+        "fat": 15.0909090909091,
+        "carb": 64.8181818181818
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8936049051111",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934588870101",
+      "name": "Oolong Tea+",
+      "brand": "Suntory",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 20,
+        "protein": 0,
+        "fat": 0,
+        "carb": 5
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934588870101",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934673701228",
+      "name": "Plant Milk 9 Seeds",
+      "brand": "Vinamilk",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 63.6,
+        "protein": 1.1,
+        "fat": 4.4,
+        "carb": 4.9
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934673701228",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "3760128640607",
+      "name": "Whole Milk 3.5%",
+      "brand": "Promess",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 65,
+        "protein": 3.3,
+        "fat": 3.6,
+        "carb": 4.8
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/3760128640607",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8935118310210",
+      "name": "Bơ Hạt Phỉ",
+      "brand": "Golden Farm",
+      "quantity": "340 g",
+      "reported100g": {
+        "kcal": 600,
+        "protein": 7,
+        "fat": 42,
+        "carb": 48
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8935118310210",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934680012652",
+      "name": "Snack vị cua",
+      "brand": "Kinh Do",
+      "quantity": "29g",
+      "reported100g": {
+        "kcal": 499,
+        "protein": 4.6,
+        "fat": 22.4,
+        "carb": 69.7
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8934680012652",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8935005801012",
+      "name": "La vie",
+      "brand": "Nestlé",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 0,
+        "protein": 0,
+        "fat": 0,
+        "carb": 0
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8935005801012",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934588012112",
+      "name": "Pepsi vị ngon ko đổi",
+      "brand": "Pepsi",
+      "quantity": "320ml",
+      "reported100g": {
+        "kcal": 140,
+        "protein": 0,
+        "fat": 0,
+        "carb": 35
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934588012112",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8938503131971",
+      "name": "Yahourt Nature",
+      "brand": "Dalat Milk",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 67,
+        "protein": 3.7,
+        "fat": 3.8,
+        "carb": 4.5
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8938503131971",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934804044361",
+      "name": "Milo",
+      "brand": "Nestlé",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 60.5555555555556,
+        "protein": 1.44444444444444,
+        "fat": 1.94444444444444,
+        "carb": 9.44444444444444
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934804044361",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936036023633",
+      "name": "Choco Pie",
+      "brand": "Orion",
+      "quantity": "33g / 1,16 oz",
+      "reported100g": {
+        "kcal": 424,
+        "protein": 3,
+        "fat": 15,
+        "carb": 67
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8936036023633",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8997035600645",
+      "name": "Pocari Sweat nhỏ",
+      "brand": "Pocari Sweat",
+      "quantity": "350 ml",
+      "reported100g": {
+        "kcal": 0,
+        "protein": 0,
+        "fat": 0,
+        "carb": 0
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8997035600645",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8935049510161",
+      "name": "Coca light",
+      "brand": "Coca-Cola",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 0,
+        "protein": 0,
+        "fat": 0,
+        "carb": 0
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8935049510161",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936079121761",
+      "name": "Wavy texas tenderloin steak favor",
+      "brand": "Lay's",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 526.666666666667,
+        "protein": 7.66666666666667,
+        "fat": 33.1,
+        "carb": 49.6666666666667
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8936079121761",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936079120733",
+      "name": "Đậu Phộng Da Cá Chese Flavor",
+      "brand": "Poca",
+      "quantity": "30g",
+      "reported100g": {
+        "kcal": 566.66666666667,
+        "protein": 16.666666666667,
+        "fat": 33.333333333333,
+        "carb": 46.666666666667
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8936079120733",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8935049501534",
+      "name": "Coca-cola không đường",
+      "brand": "Coca-Cola",
+      "quantity": "320ml",
+      "reported100g": {
+        "kcal": 0,
+        "protein": 0,
+        "fat": 0,
+        "carb": 0
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8935049501534",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8938506170748",
+      "name": "Karo",
+      "brand": "Richy",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 470,
+        "protein": 10,
+        "fat": 27,
+        "carb": 23
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8938506170748",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8850228006733",
+      "name": "Nước Tăng Lực Warrior Nho",
+      "brand": "T.C Pharmaceutical industries, Warrior",
+      "quantity": "325ml",
+      "reported100g": {
+        "kcal": 210,
+        "protein": 1,
+        "fat": 0,
+        "carb": 52
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8850228006733",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936036029819",
+      "name": "masita",
+      "brand": "Masita",
+      "quantity": "60g",
+      "reported100g": {
+        "kcal": 566.666666666667,
+        "protein": 3.33333333333333,
+        "fat": 36.6666666666667,
+        "carb": 56.6666666666667
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8936036029819",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8935024163504",
+      "name": "Cà Phê Trung Nguyên - Sáng Tạo 1",
+      "brand": "Trung Nguyên",
+      "quantity": "340g",
+      "reported100g": {
+        "kcal": 100.071701720842,
+        "protein": 5,
+        "fat": 0,
+        "carb": 15
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8935024163504",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8938503131988",
+      "name": "Dalat yoghurt",
+      "brand": "Dalat Milk",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 67,
+        "protein": 3.7,
+        "fat": 3.8,
+        "carb": 4.5
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8938503131988",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936036028225",
+      "name": "Family Party",
+      "brand": "Orion, O'Star",
+      "quantity": "152g",
+      "reported100g": {
+        "kcal": 533.333333333333,
+        "protein": 6.66666666666667,
+        "fat": 33.3333333333333,
+        "carb": 56.6666666666667
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8936036028225",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934804027784",
+      "name": "Milo 2x Protein Canxi",
+      "brand": "Nestlé",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 68.75,
+        "protein": 2.375,
+        "fat": 2.08333333333333,
+        "carb": 10.0416666666667
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934804027784",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934673503358",
+      "name": "sữa tiệt trùng vinamilk",
+      "brand": "Vinamilk",
+      "quantity": "220 ml",
+      "reported100g": {
+        "kcal": 82.4,
+        "protein": 2.9,
+        "fat": 3.1,
+        "carb": 10.7
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8934673503358",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936079120061",
+      "name": "Lay xanh lá",
+      "brand": "Poca",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 566.666666666667,
+        "protein": 6.66666666666667,
+        "fat": 36.6666666666667,
+        "carb": 53.3333333333333
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8936079120061",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "0015000045203",
+      "name": "puffs strawberry apple grain snack",
+      "brand": "Gerber",
+      "quantity": "42g",
+      "reported100g": {
+        "kcal": 0,
+        "protein": 0,
+        "fat": 0,
+        "carb": 6
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/0015000045203",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "5413121355075",
+      "name": "The Belgian Tablettes Noir Eclats D'orange 25X100G",
+      "brand": "Belgian",
+      "quantity": "100 g",
+      "reported100g": {
+        "kcal": 508,
+        "protein": 4.9,
+        "fat": 28.8,
+        "carb": 52.7
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/5413121355075",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936079140014",
+      "name": "Cà Phê Sữa Vietnamese Coffee with Milk",
+      "brand": "Highlands Coffee",
+      "quantity": "235.0g",
+      "reported100g": {
+        "kcal": 166,
+        "protein": 3.9,
+        "fat": 3.5,
+        "carb": 29.8
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8936079140014",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "9555030107614",
+      "name": "17000135 Mint Candy Lemon Flavour",
+      "brand": "Himalaya Salt",
+      "quantity": "15g",
+      "reported100g": {
+        "kcal": 400,
+        "protein": 0,
+        "fat": 1.1,
+        "carb": 97.7
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/9555030107614",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8935049510055",
+      "name": "Coca-Cola 600ml",
+      "brand": "Coca-Cola",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 42,
+        "protein": 0,
+        "fat": 0,
+        "carb": 10.5
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8935049510055",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "7610400068529",
+      "name": "Lindor Assorted",
+      "brand": "LindorLindt & Sprüngli",
+      "quantity": "200",
+      "reported100g": {
+        "kcal": 628,
+        "protein": 4.8,
+        "fat": 48,
+        "carb": 44
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/7610400068529",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936036020403",
+      "name": "Choco Pie",
+      "brand": "Orion",
+      "quantity": "33 g x 2",
+      "reported100g": {
+        "kcal": 420,
+        "protein": 3,
+        "fat": 15,
+        "carb": 66
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8936036020403",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8691216097193",
+      "name": "Chamallows",
+      "brand": "Haribo",
+      "quantity": "150g",
+      "reported100g": {
+        "kcal": 337,
+        "protein": 5.8000001907349,
+        "fat": 0.10000000149012,
+        "carb": 78.400001525879
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8691216097193",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8938503131957",
+      "name": "sữa tươi tiệt trùng",
+      "brand": "Dakar Milk",
+      "quantity": "220ml",
+      "reported100g": {
+        "kcal": 65,
+        "protein": 3.2,
+        "fat": 3.8,
+        "carb": 4.5
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8938503131957",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936079120252",
+      "name": "Salt And Chili Squid Snack",
+      "brand": "Poca",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 500,
+        "protein": 6.66666666666667,
+        "fat": 23.3333333333333,
+        "carb": 63.3333333333333
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8936079120252",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8935118306411",
+      "name": "Peanut Butter Creamy",
+      "brand": "Golden Farm",
+      "quantity": "510g",
+      "reported100g": {
+        "kcal": 623.529411764706,
+        "protein": 22.0588235294118,
+        "fat": 51.4705882352941,
+        "carb": 17.6470588235294
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8935118306411",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934614015025",
+      "name": "Sữa Fami 200ml",
+      "brand": "Fami",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 58.5,
+        "protein": 2.20000004768372,
+        "fat": 1.29999995231628,
+        "carb": 9.5
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934614015025",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934588192227",
+      "name": "Tropicana Twister",
+      "brand": "Pepsi",
+      "quantity": "320 ml",
+      "reported100g": {
+        "kcal": 36.8125,
+        "protein": 0,
+        "fat": 0,
+        "carb": 9.1875
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934588192227",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934588232114",
+      "name": "Sting NTL hương dâu lon",
+      "brand": "Pepsi, PepsiCo, Sting, Sting Energy, Suntory",
+      "quantity": "320ml",
+      "reported100g": {
+        "kcal": 78.1875,
+        "protein": 0,
+        "fat": 0,
+        "carb": 19.53125
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934588232114",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8935217411306",
+      "name": "Probiotic drinking yougurt Natural Blueberry",
+      "brand": "TH true yogurt",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 86.4000015258789,
+        "protein": 2.20000004768372,
+        "fat": 2.40000009536743,
+        "carb": 14
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8935217411306",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8935217413201",
+      "name": "True Yogurt Aloe Vera",
+      "brand": "TH True",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 95.6,
+        "protein": 2.9,
+        "fat": 3.2,
+        "carb": 13.8
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8935217413201",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934804034058",
+      "name": "Sữa Lúa Mạch",
+      "brand": "Nestlé MILO",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 58.3333333333333,
+        "protein": 1.33333338631524,
+        "fat": 2.11111108462016,
+        "carb": 8.55555534362793
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934804034058",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934803044270",
+      "name": "Snack Tôm Cay Dặc Biệt",
+      "brand": "Oishi",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 400,
+        "protein": 6.66666666666667,
+        "fat": 11.6666666666667,
+        "carb": 70
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8934803044270",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8032927112643",
+      "name": "Extra Virgin Olive Oil",
+      "brand": "Olivoilà",
+      "quantity": "250 ml",
+      "reported100g": {
+        "kcal": 900,
+        "protein": 0,
+        "fat": 100,
+        "carb": 0
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8032927112643",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934760212903",
+      "name": "Staff - bánh mì sandwich 110g",
+      "brand": "Staff",
+      "quantity": "110g",
+      "reported100g": {
+        "kcal": 318,
+        "protein": 7.5,
+        "fat": 3.3,
+        "carb": 65
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934760212903",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "0089686043686",
+      "name": "Instant Noodles",
+      "brand": "Indomine",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 447.837,
+        "protein": 10.5,
+        "fat": 18.25,
+        "carb": 60
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/0089686043686",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936134363631",
+      "name": "Mayonnaise",
+      "brand": "Simply",
+      "quantity": "230g",
+      "reported100g": {
+        "kcal": 648,
+        "protein": 0.78,
+        "fat": 66.8,
+        "carb": 10.7
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8936134363631",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934588362118",
+      "name": "Mirinda Soda Kem",
+      "brand": "Mirinda",
+      "quantity": "320 ml",
+      "reported100g": {
+        "kcal": 45,
+        "protein": 0,
+        "fat": 0,
+        "carb": 11.1875
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934588362118",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934841900446",
+      "name": "Sữa lựu",
+      "brand": "Yomost",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 67.0588235294118,
+        "protein": 1.29411767510807,
+        "fat": 0.882352941176471,
+        "carb": 16.4705882352941
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934841900446",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936036024692",
+      "name": "Swing vị gà Teriyaki Osaka",
+      "brand": "Orion, Swing",
+      "quantity": "63g",
+      "reported100g": {
+        "kcal": 170,
+        "protein": 1,
+        "fat": 11,
+        "carb": 16
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8936036024692",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934588692116",
+      "name": "Aquafina Soda",
+      "brand": "Aquafina",
+      "quantity": "320ml",
+      "reported100g": {
+        "kcal": 0,
+        "protein": 0,
+        "fat": 0,
+        "carb": 0
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934588692116",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936135445183",
+      "name": "Corn Snacks Vị phô mai cay",
+      "brand": "Kara Mucho, Koikeya",
+      "quantity": "60g",
+      "reported100g": {
+        "kcal": 546,
+        "protein": 5.7,
+        "fat": 31.4,
+        "carb": 60.1
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8936135445183",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "4800519886319",
+      "name": "Mallow Bombs Chocolate Explosion Marshmallows",
+      "brand": "Markenburg",
+      "quantity": "100g",
+      "reported100g": {
+        "kcal": 110,
+        "protein": 1,
+        "fat": 2,
+        "carb": 24
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/4800519886319",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934588732119",
+      "name": "Mirinda vi soda kem việt quất",
+      "brand": "Mirinda",
+      "quantity": "320ml",
+      "reported100g": {
+        "kcal": 18.4375,
+        "protein": 0,
+        "fat": 0,
+        "carb": 4.609375
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934588732119",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934588023064",
+      "name": "7Up",
+      "brand": "7UP, Pepsi, PepsiCo",
+      "quantity": "1,5L",
+      "reported100g": {
+        "kcal": 54,
+        "protein": 0,
+        "fat": 0,
+        "carb": 13.8
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934588023064",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8809027556796",
+      "name": "Cinema Pop Corn Caramel & Butter",
+      "brand": "Darda",
+      "quantity": "65g",
+      "reported100g": {
+        "kcal": 330,
+        "protein": 3,
+        "fat": 16,
+        "carb": 44
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8809027556796",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8851929011668",
+      "name": "Kẹo mềm hương trái cây",
+      "brand": "Sugus",
+      "quantity": "999g",
+      "reported100g": {
+        "kcal": 384.384384384384,
+        "protein": 1.5015015015015,
+        "fat": 6.00600600600601,
+        "carb": 81.0810810810811
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8851929011668",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8850332250114",
+      "name": "Strawberry flavoured sandwich cookies",
+      "brand": "Imperial",
+      "quantity": "100g",
+      "reported100g": {
+        "kcal": 492.24,
+        "protein": 6.77,
+        "fat": 21.28,
+        "carb": 68.41
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8850332250114",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934588133060",
+      "name": "Xá Xị Hương",
+      "brand": "Pepsi, Mirinda, PepsiCo",
+      "quantity": "1,5L",
+      "reported100g": {
+        "kcal": 46.5,
+        "protein": 0,
+        "fat": 0,
+        "carb": 12
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934588133060",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936079121112",
+      "name": "Wavy Cheddar Cheese",
+      "brand": "Lay's",
+      "quantity": "56g",
+      "reported100g": {
+        "kcal": 533.333333333333,
+        "protein": 6.66666666666667,
+        "fat": 30,
+        "carb": 56.6666666666667
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8936079121112",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "4800519886326",
+      "name": "Mallow Bombs Mango Explosion",
+      "brand": "Markenburg",
+      "quantity": "100g",
+      "reported100g": {
+        "kcal": 366.666666666667,
+        "protein": 3.33333333333333,
+        "fat": 6.66666666666667,
+        "carb": 76.6666666666667
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/4800519886326",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8420391513101",
+      "name": "Jamón Serrano",
+      "brand": "montesano",
+      "quantity": "100g",
+      "reported100g": {
+        "kcal": 286,
+        "protein": 33,
+        "fat": 17,
+        "carb": 0
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8420391513101",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936036028409",
+      "name": "Family Party",
+      "brand": "Orion, O'Star",
+      "quantity": "152g",
+      "reported100g": {
+        "kcal": 533.333333333333,
+        "protein": 6.66666666666667,
+        "fat": 33.3333333333333,
+        "carb": 53.3333333333333
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8936036028409",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934803044638",
+      "name": "Tomati",
+      "brand": "Oishi",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 466.666666666667,
+        "protein": 10,
+        "fat": 16.6666666666667,
+        "carb": 66.6666666666667
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8934803044638",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934588672118",
+      "name": "Pepsi Zero Lime",
+      "brand": "Pepsi",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 0,
+        "protein": 0,
+        "fat": 0,
+        "carb": 0
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934588672118",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8304081486848",
+      "name": "majskiks",
+      "brand": "Änglamark",
+      "quantity": "100g",
+      "reported100g": {
+        "kcal": 383,
+        "protein": 6.5,
+        "fat": 0.7,
+        "carb": 87
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8304081486848",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936079120139",
+      "name": "Lays Natural Classic",
+      "brand": "Lay's",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 160,
+        "protein": 2,
+        "fat": 9,
+        "carb": 17
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8936079120139",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936036027389",
+      "name": "C'est Bon! Baguette",
+      "brand": "Orion",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 444.444444444444,
+        "protein": 8.33333333333333,
+        "fat": 13.8888888888889,
+        "carb": 75
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8936036027389",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8935217413508",
+      "name": "Sữa chua TH ít đường",
+      "brand": "Th",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 84.8000030517578,
+        "protein": 3,
+        "fat": 3.20000004768372,
+        "carb": 11
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8935217413508",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934614031322",
+      "name": "Sữa đậu nành Fami",
+      "brand": "Fami Vinasoy",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 31,
+        "protein": 2.5,
+        "fat": 1.704,
+        "carb": 1.032
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934614031322",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8847104690032",
+      "name": "Lychee drink",
+      "brand": "Yeo's",
+      "quantity": "1 (300ml)",
+      "reported100g": {
+        "kcal": 36.3333333333333,
+        "protein": 0,
+        "fat": 0,
+        "carb": 9.1
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8847104690032",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936028641104",
+      "name": "Volcano",
+      "brand": "Paldo",
+      "quantity": "118g",
+      "reported100g": {
+        "kcal": 469.491525423729,
+        "protein": 9.32203389830508,
+        "fat": 20.3389830508475,
+        "carb": 61.864406779661
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8936028641104",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936036027099",
+      "name": "Snack O'Star Vị Khoai Tây Tự Nhiên",
+      "brand": "O'Star, Orion",
+      "quantity": "108g",
+      "reported100g": {
+        "kcal": 535,
+        "protein": 7.9,
+        "fat": 31.1,
+        "carb": 55.2
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8936036027099",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934673605823",
+      "name": "Sc Vinamilk không đường",
+      "brand": "Vinamilk",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 59.8,
+        "protein": 3.7,
+        "fat": 3,
+        "carb": 4.5
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8934673605823",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934673701075",
+      "name": "Super soy gold",
+      "brand": "Vinamilk",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 31,
+        "protein": 3.2000000477,
+        "fat": 1.3999999762,
+        "carb": 1.3999999762
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934673701075",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8935118306329",
+      "name": "Peanut butter crunchy",
+      "brand": "Bo dau phong hat",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 650,
+        "protein": 24,
+        "fat": 52,
+        "carb": 20
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8935118306329",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936028641616",
+      "name": "Koreno Chajang Mì Trộn Tương Đen",
+      "brand": "Koreno",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 475.25642590645,
+        "protein": 8.84615396841978,
+        "fat": 20.2564105009421,
+        "carb": 64.487178509052
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8936028641616",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936071070340",
+      "name": "Spicy noodles Nissan",
+      "brand": "Nissan",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 236.5,
+        "protein": 5.30000019073486,
+        "fat": 7.30000019073486,
+        "carb": 37.2999992370605
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8936071070340",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "0070074118659",
+      "name": "Thực phẩm dinh dưỡng y học Ensure dạng lỏng hương vani",
+      "brand": "Ensure",
+      "quantity": "237ml",
+      "reported100g": {
+        "kcal": 250,
+        "protein": 9,
+        "fat": 6,
+        "carb": 41
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/0070074118659",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "4902102038720",
+      "name": "Fanta grape",
+      "brand": "Fanta, Coca-Cola, Coca-Cola Company",
+      "quantity": "300ml",
+      "reported100g": {
+        "kcal": 40,
+        "protein": 0,
+        "fat": 0,
+        "carb": 10
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/4902102038720",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "3597680001900",
+      "name": "Semi Skimmed Milk 1L",
+      "brand": "Prospérité",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 46.4,
+        "protein": 3.2,
+        "fat": 1.6,
+        "carb": 4.8
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/3597680001900",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934588673139",
+      "name": "Pepsi Zero Calories Lemon Favor",
+      "brand": "Pepsico",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 0,
+        "protein": 0,
+        "fat": 0,
+        "carb": 0
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934588673139",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8935049510833",
+      "name": "Hương Xá Xị chai",
+      "brand": "Fanta, Coca-Cola Company",
+      "quantity": "390ml",
+      "reported100g": {
+        "kcal": 18.6,
+        "protein": 0,
+        "fat": 0,
+        "carb": 4.6
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8935049510833",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8938506170939",
+      "name": "Thousand-layer Chrysanthemum Cake Fe'sta",
+      "brand": "Ricky",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 404,
+        "protein": 8.85,
+        "fat": 20.2,
+        "carb": 45.35
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8938506170939",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "4903015174505",
+      "name": "Lemon Sandwich Cracker",
+      "brand": "YBC",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 541.666666666667,
+        "protein": 4.83870967741935,
+        "fat": 29.5698924731183,
+        "carb": 63.7096774193548
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/4903015174505",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936012061321",
+      "name": "sữa tươi không đường",
+      "brand": "Sữa Mộc Châu",
+      "quantity": "1 lít",
+      "reported100g": {
+        "kcal": 63.6,
+        "protein": 3.1,
+        "fat": 3.6,
+        "carb": 4.7
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8936012061321",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8994834004728",
+      "name": "Noodle Snack Chili Flavour",
+      "brand": "Gemel Enaak",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 495,
+        "protein": 7.65,
+        "fat": 23,
+        "carb": 64.4
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8994834004728",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934673101080",
+      "name": "Vinamilk",
+      "brand": "Vinamilk",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 68.5,
+        "protein": 3,
+        "fat": 3.3,
+        "carb": 6.7
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8934673101080",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "3250391232192",
+      "name": "Frites au four allumettes",
+      "brand": "Saint Eloi",
+      "quantity": "750 g",
+      "reported100g": {
+        "kcal": 141,
+        "protein": 2.2000000476837,
+        "fat": 4.0999999046326,
+        "carb": 22.299999237061
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/3250391232192",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "3257981685628",
+      "name": "Pruneaux D'Agen",
+      "brand": "Cora",
+      "quantity": "500 g",
+      "reported100g": {
+        "kcal": 250,
+        "protein": 1.4,
+        "fat": 0.4,
+        "carb": 55
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/3257981685628",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "4018077712999",
+      "name": "Lorenz naturals",
+      "brand": "Lorenz",
+      "quantity": "100 g",
+      "reported100g": {
+        "kcal": 520,
+        "protein": 5.9,
+        "fat": 31,
+        "carb": 52
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/4018077712999",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "7622210433794",
+      "name": "Chocolat noir extra",
+      "brand": "Poulain",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 510,
+        "protein": 4.8,
+        "fat": 28,
+        "carb": 55
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/7622210433794",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8713600186204",
+      "name": "155G Maxi Sachet Colliers Lol",
+      "brand": "LOOK O LOOK",
+      "quantity": "155g",
+      "reported100g": {
+        "kcal": 368,
+        "protein": 0,
+        "fat": 1.7,
+        "carb": 88
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8713600186204",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8713600186211",
+      "name": "Sucettes Messages",
+      "brand": "Look o look",
+      "quantity": "130g",
+      "reported100g": {
+        "kcal": 364.6,
+        "protein": 0,
+        "fat": 1.4,
+        "carb": 88
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8713600186211",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8851978808158",
+      "name": "SATAY SAUCE",
+      "brand": "Thai -Choice",
+      "quantity": "230g",
+      "reported100g": {
+        "kcal": 200,
+        "protein": 2,
+        "fat": 6.67,
+        "carb": 26.67
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8851978808158",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8852756346053",
+      "name": "Corn Flakes",
+      "brand": "Kellogg's",
+      "quantity": "500g",
+      "reported100g": {
+        "kcal": 385,
+        "protein": 7,
+        "fat": 1,
+        "carb": 87
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8852756346053",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934572174413",
+      "name": "Xúc Xích Heo",
+      "brand": "Nissan",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 173,
+        "protein": 10.4,
+        "fat": 8.43,
+        "carb": 14
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934572174413",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8935024123287",
+      "name": "cà phê thứ thiệt",
+      "brand": "Trung Nguyên",
+      "quantity": "21 x 16g",
+      "reported100g": {
+        "kcal": 455.604684440625,
+        "protein": 3.125,
+        "fat": 15,
+        "carb": 71.25
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8935024123287",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8935039511024",
+      "name": "Nước tương Phú Sĩ",
+      "brand": "Ajinomoto",
+      "quantity": "500 ml",
+      "reported100g": {
+        "kcal": 41,
+        "protein": 3.5,
+        "fat": 0.2,
+        "carb": 7
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8935039511024",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8996001320136",
+      "name": "Kopiko Cappuccino Candy",
+      "brand": "Kopiko",
+      "quantity": "140 g (40 × 3,5 g)",
+      "reported100g": {
+        "kcal": 436,
+        "protein": 0,
+        "fat": 10.3,
+        "carb": 85.7
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8996001320136",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "9556247511324",
+      "name": "Almond Coated with Dark Chocolate",
+      "brand": "Beryl's",
+      "quantity": "450 grams ",
+      "reported100g": {
+        "kcal": 556,
+        "protein": 11.1,
+        "fat": 34.2,
+        "carb": 50.9
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/9556247511324",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "9556291800146",
+      "name": "Chocolate Flavour chips and raisin Cookies",
+      "brand": "Tatawa",
+      "quantity": "120g",
+      "reported100g": {
+        "kcal": 110.5,
+        "protein": 1,
+        "fat": 4.5,
+        "carb": 16
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/9556291800146",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936124137990",
+      "name": "snack rong biển vị truyền thống",
+      "brand": "Lucy's Crunch",
+      "quantity": "20 g",
+      "reported100g": {
+        "kcal": 350,
+        "protein": 9,
+        "fat": 6,
+        "carb": 65
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8936124137990",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "0044738075138",
+      "name": "Coconut Milk",
+      "brand": "chaokoh",
+      "quantity": "560ml",
+      "reported100g": {
+        "kcal": 187.5,
+        "protein": 2.5,
+        "fat": 18.75,
+        "carb": 2.5
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/0044738075138",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934572003003",
+      "name": "Heo Hầm",
+      "brand": "Vissan",
+      "quantity": "150g",
+      "reported100g": {
+        "kcal": 105,
+        "protein": 10.5,
+        "fat": 6.43,
+        "carb": 1.18
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934572003003",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "0748485102412",
+      "name": "flakes in vegetable oil",
+      "brand": "century tuna",
+      "quantity": "170g",
+      "reported100g": {
+        "kcal": 107.142857142857,
+        "protein": 23.2142857142857,
+        "fat": 0.892857142857143,
+        "carb": 1.78571428571429
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/0748485102412",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "0749921202055",
+      "name": "Tropicana slim",
+      "brand": "tropicana slim",
+      "quantity": "100g",
+      "reported100g": {
+        "kcal": 0,
+        "protein": 0,
+        "fat": 0,
+        "carb": 2
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/0749921202055",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8718182063103",
+      "name": "fresh milk",
+      "brand": "Dutch Lady",
+      "quantity": "1 L",
+      "reported100g": {
+        "kcal": 65,
+        "protein": 3.4,
+        "fat": 3.6,
+        "carb": 4.6
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8718182063103",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "5011563624065",
+      "name": "Bonbons de voyage (travel sweets)",
+      "brand": "Simpkins",
+      "quantity": "200g",
+      "reported100g": {
+        "kcal": 403,
+        "protein": 0,
+        "fat": 0,
+        "carb": 98
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/5011563624065",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "4902888183430",
+      "name": "ช็อกโกแลตนม",
+      "brand": "Morinaga",
+      "quantity": "42 g",
+      "reported100g": {
+        "kcal": 571.428571428571,
+        "protein": 7.14285714285714,
+        "fat": 38.0952380952381,
+        "carb": 52.3809523809524
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/4902888183430",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934588012228",
+      "name": "Pepsi",
+      "brand": "Pepsi",
+      "quantity": "330 ml",
+      "reported100g": {
+        "kcal": 0,
+        "protein": 0,
+        "fat": 0,
+        "carb": 0
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934588012228",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936113000014",
+      "name": "Sữa bắp nếp Thái Sơn",
+      "brand": "Thái Sơn",
+      "quantity": "9999",
+      "reported100g": {
+        "kcal": 20,
+        "protein": 0.2,
+        "fat": 1,
+        "carb": 3.5
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8936113000014",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8938506854082",
+      "name": "Dầu Dừa Nguyên Chất",
+      "brand": "Vietcoco",
+      "quantity": "1 l",
+      "reported100g": {
+        "kcal": 825.13,
+        "protein": 0,
+        "fat": 91.68,
+        "carb": 0
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8938506854082",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "0014100047957",
+      "name": "Milano dark chocolate cookies",
+      "brand": "Pepperidge farm",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 523.80952380952,
+        "protein": 4.7619047619048,
+        "fat": 28.571428571429,
+        "carb": 66.666666666667
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/0014100047957",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "9300601266746",
+      "name": "english muffins",
+      "brand": "Coles Simply",
+      "quantity": "6 packs",
+      "reported100g": {
+        "kcal": 223,
+        "protein": 10,
+        "fat": 2.83333333333333,
+        "carb": 42.8333333333333
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/9300601266746",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "9310061121806",
+      "name": "Whole Green Lentils",
+      "brand": "McKenzie's",
+      "quantity": "375g",
+      "reported100g": {
+        "kcal": 317.877629063097,
+        "protein": 27.6,
+        "fat": 2.6,
+        "carb": 43.2
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/9310061121806",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934572260543",
+      "name": "Lạp xưởng Mai Quế Lộ",
+      "brand": "vissan",
+      "quantity": "500G",
+      "reported100g": {
+        "kcal": 545.57,
+        "protein": 17.14,
+        "fat": 44.65,
+        "carb": 18.19
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934572260543",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936013564470",
+      "name": "Dark Chocolate 71% Cacao",
+      "brand": "Dai Hien Tam",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 614,
+        "protein": 7.25,
+        "fat": 46,
+        "carb": 42.75
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8936013564470",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934734102100",
+      "name": "Crisp Fried Powder Mix(bot Chien Gion)",
+      "brand": "Vinh Thuan",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 352,
+        "protein": 10,
+        "fat": 0.7,
+        "carb": 76
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934734102100",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "0031146215782",
+      "name": "Postick snack 70",
+      "brand": "Nongshim",
+      "quantity": "70",
+      "reported100g": {
+        "kcal": 428.57142857143,
+        "protein": 3.5714285714286,
+        "fat": 16.071428571429,
+        "carb": 71.428571428571
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/0031146215782",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "3428420019971",
+      "name": "Wtf?! Jungle King",
+      "brand": "French by nature",
+      "quantity": "264g / 450ml",
+      "reported100g": {
+        "kcal": 229,
+        "protein": 4.7,
+        "fat": 10,
+        "carb": 28
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/3428420019971",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934680113083",
+      "name": "Butter cookies",
+      "brand": "LU",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 521,
+        "protein": 6,
+        "fat": 27,
+        "carb": 60
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934680113083",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934680113694",
+      "name": "Wheat cracker",
+      "brand": "Ritz",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 480,
+        "protein": 8,
+        "fat": 20,
+        "carb": 68
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934680113694",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8935217410309",
+      "name": "TH true yogurt vi trai cay tu nhien",
+      "brand": "TH True Yogurt",
+      "quantity": "100.0g",
+      "reported100g": {
+        "kcal": 97,
+        "protein": 3,
+        "fat": 3,
+        "carb": 14.5
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8935217410309",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "9556174802113",
+      "name": "instant oatmeal",
+      "brand": "Quaker",
+      "quantity": "800 g",
+      "reported100g": {
+        "kcal": 382.857142857143,
+        "protein": 12.2857142857143,
+        "fat": 9.14285714285714,
+        "carb": 62.5714285714286
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/9556174802113",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936079120276",
+      "name": "vi BO LUC LAC",
+      "brand": "Poca",
+      "quantity": "30g",
+      "reported100g": {
+        "kcal": 500,
+        "protein": 6.66666666666667,
+        "fat": 20,
+        "carb": 70
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8936079120276",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934609202447",
+      "name": "Goody chips",
+      "brand": "Bibica",
+      "quantity": "144g",
+      "reported100g": {
+        "kcal": 489,
+        "protein": 5.5,
+        "fat": 21.25,
+        "carb": 69
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8934609202447",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934588232220",
+      "name": "Sting",
+      "brand": "Pepsi",
+      "quantity": "33 cl",
+      "reported100g": {
+        "kcal": 74.242424242424,
+        "protein": 0,
+        "fat": 0,
+        "carb": 19.515151515152
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934588232220",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "4806018403873",
+      "name": "Choochoo cheesy milk",
+      "brand": "Lemon Square",
+      "quantity": "38g",
+      "reported100g": {
+        "kcal": 447.368421052632,
+        "protein": 5.26315789473684,
+        "fat": 19.7368421052632,
+        "carb": 60.5263157894737
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/4806018403873",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8852008303407",
+      "name": "Koala's march, Yogurt",
+      "brand": "Lotte",
+      "quantity": "37 g",
+      "reported100g": {
+        "kcal": 513.513513513514,
+        "protein": 2.7027027027027,
+        "fat": 27.027027027027,
+        "carb": 64.8648648648649
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8852008303407",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "4099100033595",
+      "name": "Coconut oil",
+      "brand": "Simply Nature",
+      "quantity": "414 ml",
+      "reported100g": {
+        "kcal": 857.14285714286,
+        "protein": 0,
+        "fat": 100,
+        "carb": 0
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/4099100033595",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "0060383644079",
+      "name": "Whole Cashews",
+      "brand": "Simple",
+      "quantity": "100 g",
+      "reported100g": {
+        "kcal": 566.666666666667,
+        "protein": 16.6666666666667,
+        "fat": 43.3333333333333,
+        "carb": 30
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/0060383644079",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936036021639",
+      "name": "Premium Potato Chips",
+      "brand": "Orion, O'Star",
+      "quantity": "58g",
+      "reported100g": {
+        "kcal": 555,
+        "protein": 7,
+        "fat": 35,
+        "carb": 55
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8936036021639",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8801118252570",
+      "name": "Greek Yogurt",
+      "brand": "Lotte",
+      "quantity": "85ml",
+      "reported100g": {
+        "kcal": 200,
+        "protein": 2.35294117647059,
+        "fat": 11.7647058823529,
+        "carb": 20
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8801118252570",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "9556007002123",
+      "name": "Original Soya Milk (no sugar)",
+      "brand": "Homesoy",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 30,
+        "protein": 2.52,
+        "fat": 1.6,
+        "carb": 1.2
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/9556007002123",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "9340784002847",
+      "name": "Roasted Peanut & Caramel - Nut Butter Bar",
+      "brand": "Nutty Bruce",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 425,
+        "protein": 11.9,
+        "fat": 19.4,
+        "carb": 45.8
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/9340784002847",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "9300605100121",
+      "name": "Oat Crisp Honey & Macadamia",
+      "brand": "Uncle Tobys",
+      "quantity": "475 g",
+      "reported100g": {
+        "kcal": 397,
+        "protein": 9.75,
+        "fat": 7.5,
+        "carb": 68.5
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/9300605100121",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8901071701389",
+      "name": "Hershey's spread cocoa",
+      "brand": "Hershey's",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 550,
+        "protein": 2,
+        "fat": 32.5,
+        "carb": 62.5
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8901071701389",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "9316434288473",
+      "name": "Yogood Crunch Muelsi",
+      "brand": "Yogood",
+      "quantity": "350 g",
+      "reported100g": {
+        "kcal": 457.5,
+        "protein": 9.75,
+        "fat": 18.5,
+        "carb": 60
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/9316434288473",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "3608580756545",
+      "name": "Fruit me up",
+      "brand": "Andros",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 56,
+        "protein": 0.5,
+        "fat": 0.2,
+        "carb": 12
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/3608580756545",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8000015003210",
+      "name": "Vivi sano",
+      "brand": "Di Leo",
+      "quantity": "500 g",
+      "reported100g": {
+        "kcal": 438,
+        "protein": 7.3,
+        "fat": 13,
+        "carb": 72
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8000015003210",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "4894514048292",
+      "name": "Eau",
+      "brand": "Meadows",
+      "quantity": "1500ml",
+      "reported100g": {
+        "kcal": 0,
+        "protein": 0,
+        "fat": 0,
+        "carb": 0
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/4894514048292",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "9310082162024",
+      "name": "Mixed Vegetables",
+      "brand": "Edgell",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 53,
+        "protein": 2.2,
+        "fat": 0.4,
+        "carb": 6.2
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/9310082162024",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934563308117",
+      "name": "Good Minced Pork Flavour",
+      "brand": "Ace Cook, Good",
+      "quantity": "57g",
+      "reported100g": {
+        "kcal": 385.964912280702,
+        "protein": 1.75438596491228,
+        "fat": 10.5263157894737,
+        "carb": 71.9298245614035
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934563308117",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "0883204005923",
+      "name": "Golden Chicken Flavored Ramen",
+      "brand": "HO-YA",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 442.857142857143,
+        "protein": 10,
+        "fat": 17.1428571428571,
+        "carb": 61.4285714285714
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/0883204005923",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "5201704064625",
+      "name": "HERCULES High Protein",
+      "brand": "Kolios",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 56,
+        "protein": 10,
+        "fat": 0,
+        "carb": 4.8
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/5201704064625",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "5430001841152",
+      "name": "Noya tropical",
+      "brand": "DISTRI-K",
+      "quantity": "320ml",
+      "reported100g": {
+        "kcal": 122,
+        "protein": 0,
+        "fat": 0,
+        "carb": 30.4
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/5430001841152",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8938538775034",
+      "name": "Sữa bò tươi Hương Việt",
+      "brand": "Hương Việt Foods",
+      "quantity": "9999",
+      "reported100g": {
+        "kcal": 30,
+        "protein": 1,
+        "fat": 1,
+        "carb": 4
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8938538775034",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8938538775003",
+      "name": "Nước Hạt Sen Nha Đam Hương Việt",
+      "brand": "Hương Việt Foods",
+      "quantity": "9999",
+      "reported100g": {
+        "kcal": 40,
+        "protein": 3,
+        "fat": 2,
+        "carb": 5
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8938538775003",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8852756323504",
+      "name": "Coco loops",
+      "brand": "Kellogg's",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 383.3333,
+        "protein": 10,
+        "fat": 4.3333,
+        "carb": 81
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8852756323504",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936093330576",
+      "name": "Vegan grilles steak",
+      "brand": "annhien",
+      "quantity": "150g",
+      "reported100g": {
+        "kcal": 342,
+        "protein": 48,
+        "fat": 1.2,
+        "carb": 38.5
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8936093330576",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934680114288",
+      "name": "Toasted chips",
+      "brand": "Ritz",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 475.555555555556,
+        "protein": 6.22222222222222,
+        "fat": 20.8888888888889,
+        "carb": 65.7777777777778
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934680114288",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934966010402",
+      "name": "Bánh tráng",
+      "brand": "Ban Tráng Dẽo",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 330,
+        "protein": 0,
+        "fat": 0,
+        "carb": 82
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934966010402",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8936036021783",
+      "name": "Choco Pie",
+      "brand": "Delfi orion",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 433.333333333333,
+        "protein": 3.33333333333333,
+        "fat": 15,
+        "carb": 70
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8936036021783",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8935217464647",
+      "name": "Sữa hạt và gạo lứt đỏ",
+      "brand": "TH true milk",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 53,
+        "protein": 1,
+        "fat": 1,
+        "carb": 9
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8935217464647",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934673100441",
+      "name": "Vinamilk Less Sugar",
+      "brand": "Vinamilk",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 68.9000015258789,
+        "protein": 3,
+        "fat": 3.29999995231628,
+        "carb": 3.5
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934673100441",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934563102166",
+      "name": "Lẩu Thái Noodle",
+      "brand": "Acecook",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 434.567901234568,
+        "protein": 10.7407407407407,
+        "fat": 17.1604938271605,
+        "carb": 59.1358024691358
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8934563102166",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8935217400195",
+      "name": "Sữa TH true milk có đường bịch 220ml",
+      "brand": "TH TRUE MILK",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 73.1999969482422,
+        "protein": 2.90000009536743,
+        "fat": 3.20000004768372,
+        "carb": 8.19999980926514
+      },
+      "status": "existing_check_label",
+      "source": "https://world.openfoodfacts.org/product/8935217400195",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    },
+    {
+      "bc": "8934717401367",
+      "name": "만두",
+      "brand": "Bibigo",
+      "quantity": null,
+      "reported100g": {
+        "kcal": 210,
+        "protein": 8.69999980926514,
+        "fat": 8.19999980926514,
+        "carb": 23
+      },
+      "status": "pending_label",
+      "source": "https://world.openfoodfacts.org/product/8934717401367",
+      "reason": "Số liệu cộng đồng đã qua sàng lọc số học; chưa đối chiếu nhãn hoặc đơn vị, không dùng để thêm vào kho tính calo."
+    }
+  ]
+}
