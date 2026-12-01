@@ -1,0 +1,32 @@
+name: Food catalog validation
+on:
+  pull_request:
+    paths:
+      - 'scripts/build_*.py'
+      - 'scripts/*.json'
+      - 'www/vn*.json'
+      - 'tests/food-catalog.test.mjs'
+      - '.github/workflows/food-catalog.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/build_*.py'
+      - 'scripts/*.json'
+      - 'www/vn*.json'
+      - 'tests/food-catalog.test.mjs'
+      - '.github/workflows/food-catalog.yml'
+jobs:
+  nutrition-catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rebuild food catalog
+        run: python3 scripts/build_vn2.py
+      - name: Validate food catalog
+        run: node --test tests/food-catalog.test.mjs
