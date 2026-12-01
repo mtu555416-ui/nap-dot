@@ -1,0 +1,1043 @@
+{
+  "scope": "25 địa danh lịch sử trước sắp xếp hành chính, dùng để phân loại văn hóa ẩm thực; không phải danh sách đơn vị hành chính hiện hành hoặc danh sách đầy đủ mọi biến thể.",
+  "status": "coverage_inventory_not_app_food",
+  "sources": [
+    "https://vietnamtourism.gov.vn/printer/57575?type=1",
+    "https://dantoc.vietnamtourism.gov.vn/doc-dao-am-thuc-dac-trung-vung-tay-bacdoc/",
+    "https://www.vietnam.travel/vi/things-to-do/local-unpacked-one-kind-cuisine-ha-giang-karst-plateau",
+    "https://vietnam.travel/place-to-go/northern-midlands-mountains/lang-son/",
+    "https://vietnam.travel/vi/things-to-do/dishes-north-vietnam/"
+  ],
+  "note": "Danh sách mục tiêu nghiên cứu, không phải từng món đều đã có nguồn xác thực. matches chỉ tìm theo tên để ưu tiên kiểm tra; không chứng minh món đúng công thức vùng. Không nhập 0 kcal thay cho thiếu dữ liệu. Món có nguyên liệu độc như ấu tẩu cần chuyên gia an toàn thực phẩm, không công bố hướng dẫn chế biến.",
+  "localities": [
+    {
+      "region": "Hà Nội",
+      "items": [
+        {
+          "name": "Bún ốc nguội",
+          "matches": [
+            {
+              "id": "NX6001",
+              "name": "Bún ốc nguội Hà Nội (ốc nhồi)"
+            }
+          ],
+          "status": "candidate_match_review"
+        },
+        {
+          "name": "bún thang",
+          "matches": [
+            {
+              "id": "RB01",
+              "name": "Bún thang"
+            },
+            {
+              "id": "NS4009",
+              "name": "Bún thang lươn Hưng Yên"
+            }
+          ],
+          "status": "candidate_match_review"
+        },
+        {
+          "name": "phở áp chảo",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "chả rươi",
+          "matches": [
+            {
+              "id": "NS3001",
+              "name": "Chả rươi (vỏ quýt gia vị chưa tính)"
+            }
+          ],
+          "status": "candidate_match_review"
+        },
+        {
+          "name": "bánh khúc",
+          "matches": [
+            {
+              "id": "VN15021",
+              "name": "Bánh khúc"
+            }
+          ],
+          "status": "candidate_match_review"
+        },
+        {
+          "name": "bánh tẻ",
+          "matches": [
+            {
+              "id": "NX6056",
+              "name": "Bánh tẻ nhân mộc nhĩ kiểu Bắc"
+            },
+            {
+              "id": "VN15030",
+              "name": "Bánh tẻ"
+            }
+          ],
+          "status": "candidate_match_review"
+        },
+        {
+          "name": "chè sen",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "cốm",
+          "matches": [
+            {
+              "id": "NX5012",
+              "name": "Xôi cốm đậu xanh"
+            },
+            {
+              "id": "NX5013",
+              "name": "Xôi cốm hạt sen"
+            },
+            {
+              "id": "NX5014",
+              "name": "Chả cốm (thịt xay)"
+            },
+            {
+              "id": "NX5028",
+              "name": "Chè cốm hạt sen"
+            },
+            {
+              "id": "NX5030",
+              "name": "Cốm tươi ăn kèm chuối tiêu"
+            },
+            {
+              "id": "NX5031",
+              "name": "Sữa chua ăn kèm cốm"
+            },
+            {
+              "id": "VN01021",
+              "name": "Cốm"
+            },
+            {
+              "id": "VN15008",
+              "name": "Bánh cốm"
+            }
+          ],
+          "status": "candidate_match_review"
+        },
+        {
+          "name": "bún chả",
+          "matches": [
+            {
+              "id": "RT09",
+              "name": "Bún chả cá (Đà Nẵng, Quy Nhơn)"
+            },
+            {
+              "id": "MB02",
+              "name": "Bún chả Hà Nội"
+            },
+            {
+              "id": "VN15034",
+              "name": "Bún chả"
+            }
+          ],
+          "status": "candidate_match_review"
+        }
+      ]
+    },
+    {
+      "region": "Hải Phòng",
+      "items": [
+        {
+          "name": "Bánh đa cua đỏ",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "nem cua bể",
+          "matches": [
+            {
+              "id": "NS4002",
+              "name": "Nem cua bể Hải Phòng"
+            }
+          ],
+          "status": "candidate_match_review"
+        },
+        {
+          "name": "bánh mì cay",
+          "matches": [
+            {
+              "id": "NS4001",
+              "name": "Bánh mì cay pate Hải Phòng"
+            }
+          ],
+          "status": "candidate_match_review"
+        },
+        {
+          "name": "bún cá cay",
+          "matches": [
+            {
+              "id": "PK032",
+              "name": "Bún Hằng Nga bún cá cay"
+            },
+            {
+              "id": "NB05003",
+              "name": "Bún cá cay Hải Phòng (bản cá rán, ước tính)"
+            }
+          ],
+          "status": "candidate_match_review"
+        },
+        {
+          "name": "giá bể xào",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "sủi dìn",
+          "matches": [
+            {
+              "id": "NX6050",
+              "name": "Sủi dìn Hải Phòng nhân vừng"
+            }
+          ],
+          "status": "candidate_match_review"
+        },
+        {
+          "name": "bánh bèo",
+          "matches": [
+            {
+              "id": "NX6052",
+              "name": "Bánh bèo Hải Phòng nhân thịt"
+            },
+            {
+              "id": "VN15002",
+              "name": "Bánh bèo"
+            },
+            {
+              "id": "HCM143",
+              "name": "Bánh bèo (một loại)"
+            },
+            {
+              "id": "HCM144",
+              "name": "Bánh bèo thập cẩm"
+            }
+          ],
+          "status": "candidate_match_review"
+        },
+        {
+          "name": "dừa dầm",
+          "matches": [
+            {
+              "id": "NX6051",
+              "name": "Dừa dầm kiểu Hải Phòng (cùi dừa, cốt dừa và sữa đặc; không thạch)"
+            }
+          ],
+          "status": "candidate_match_review"
+        },
+        {
+          "name": "ốc",
+          "matches": [
+            {
+              "id": "RN07",
+              "name": "Ốc len xào dừa"
+            },
+            {
+              "id": "PK004",
+              "name": "Mì Hảo Hảo lẩu kim chi Hàn Quốc"
+            },
+            {
+              "id": "HN014",
+              "name": "Hạt dẻ rang (hạt dẻ Trùng Khánh, Trung Quốc)"
+            },
+            {
+              "id": "HN032",
+              "name": "Ngũ cốc bắp giòn (corn flakes)"
+            },
+            {
+              "id": "MC21",
+              "name": "Ốc luộc chấm nước mắm gừng"
+            },
+            {
+              "id": "MB17",
+              "name": "Cơm trộn Hàn Quốc (bibimbap)"
+            },
+            {
+              "id": "MD08",
+              "name": "Xôi ruốc (chà bông)"
+            },
+            {
+              "id": "MD14",
+              "name": "Ốc xào me"
+            }
+          ],
+          "status": "candidate_match_review"
+        }
+      ]
+    },
+    {
+      "region": "Quảng Ninh",
+      "items": [
+        {
+          "name": "Chả mực Hạ Long",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "bún bề bề",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "bánh gật gù",
+          "matches": [
+            {
+              "id": "NX6054",
+              "name": "Bánh gật gù Quảng Ninh (bột gạo, nước chấm mỡ)"
+            }
+          ],
+          "status": "candidate_match_review"
+        },
+        {
+          "name": "sá sùng",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "sam biển",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        }
+      ]
+    },
+    {
+      "region": "Hải Dương",
+      "items": [
+        {
+          "name": "Bánh đậu xanh",
+          "matches": [
+            {
+              "id": "BG031",
+              "name": "Bánh đậu xanh đóng hộp (tham khảo)"
+            },
+            {
+              "id": "VN12005",
+              "name": "Bánh đậu xanh"
+            },
+            {
+              "id": "HCM158",
+              "name": "Bánh đậu xanh nướng"
+            },
+            {
+              "id": "HCM159",
+              "name": "Bánh đậu xanh nướng"
+            }
+          ],
+          "status": "candidate_match_review"
+        },
+        {
+          "name": "bánh gai Ninh Giang",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "bún cá rô",
+          "matches": [
+            {
+              "id": "NS4003",
+              "name": "Bún cá rô đồng Hải Dương"
+            }
+          ],
+          "status": "candidate_match_review"
+        },
+        {
+          "name": "bánh đa gấc",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "chả rươi Tứ Kỳ",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        }
+      ]
+    },
+    {
+      "region": "Nam Định",
+      "items": [
+        {
+          "name": "Phở bò",
+          "matches": [
+            {
+              "id": "PK049",
+              "name": "Tô nhỏ Mai Mai phở bò"
+            },
+            {
+              "id": "NX6012",
+              "name": "Phở bò áp chảo"
+            },
+            {
+              "id": "VN15065",
+              "name": "Phở bò chín"
+            },
+            {
+              "id": "VN15066",
+              "name": "Phở bò tái"
+            },
+            {
+              "id": "HCM137",
+              "name": "Phở bò chín"
+            },
+            {
+              "id": "HCM138",
+              "name": "Phở bò tái"
+            },
+            {
+              "id": "HCM139",
+              "name": "Phở bò viên"
+            }
+          ],
+          "status": "candidate_match_review"
+        },
+        {
+          "name": "xíu páo",
+          "matches": [
+            {
+              "id": "NX6044",
+              "name": "Bánh xíu páo Nam Định (công thức minh họa)"
+            }
+          ],
+          "status": "candidate_match_review"
+        },
+        {
+          "name": "nem nắm",
+          "matches": [
+            {
+              "id": "NX6047",
+              "name": "Nem nắm Nam Định (thịt chín, bì, thính gạo)"
+            }
+          ],
+          "status": "candidate_match_review"
+        },
+        {
+          "name": "bánh nhãn",
+          "matches": [
+            {
+              "id": "NX6045",
+              "name": "Bánh nhãn Nam Định (bột nếp, trứng)"
+            }
+          ],
+          "status": "candidate_match_review"
+        },
+        {
+          "name": "kẹo sìu châu",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        }
+      ]
+    },
+    {
+      "region": "Thái Bình",
+      "items": [
+        {
+          "name": "Canh cá Quỳnh Côi",
+          "matches": [
+            {
+              "id": "NS4004",
+              "name": "Canh cá Quỳnh Côi (tham chiếu sợi bánh phở)"
+            }
+          ],
+          "status": "candidate_match_review"
+        },
+        {
+          "name": "bánh cáy",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "gỏi nhệch",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        }
+      ]
+    },
+    {
+      "region": "Ninh Bình",
+      "items": [
+        {
+          "name": "Cơm cháy",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "dê tái chanh",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "dê hấp",
+          "matches": [
+            {
+              "id": "NS4005",
+              "name": "Dê hấp gừng Ninh Bình"
+            }
+          ],
+          "status": "candidate_match_review"
+        },
+        {
+          "name": "dê xào lăn",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "miến lươn",
+          "matches": [
+            {
+              "id": "VN15058",
+              "name": "Miến lươn"
+            }
+          ],
+          "status": "candidate_match_review"
+        }
+      ]
+    },
+    {
+      "region": "Hưng Yên",
+      "items": [
+        {
+          "name": "Bún thang lươn",
+          "matches": [
+            {
+              "id": "NS4009",
+              "name": "Bún thang lươn Hưng Yên"
+            }
+          ],
+          "status": "candidate_match_review"
+        },
+        {
+          "name": "tương Bần",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "chả gà Tiểu Quan",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        }
+      ]
+    },
+    {
+      "region": "Bắc Ninh",
+      "items": [
+        {
+          "name": "Bánh phu thê Đình Bảng",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "nem Bùi",
+          "matches": [
+            {
+              "id": "NX6048",
+              "name": "Nem Bùi kiểu Bắc Ninh (thịt chín, bì, thính gạo)"
+            }
+          ],
+          "status": "candidate_match_review"
+        },
+        {
+          "name": "bánh tẻ",
+          "matches": [
+            {
+              "id": "NX6056",
+              "name": "Bánh tẻ nhân mộc nhĩ kiểu Bắc"
+            },
+            {
+              "id": "VN15030",
+              "name": "Bánh tẻ"
+            }
+          ],
+          "status": "candidate_match_review"
+        },
+        {
+          "name": "bánh khúc làng Diềm",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        }
+      ]
+    },
+    {
+      "region": "Bắc Giang",
+      "items": [
+        {
+          "name": "Mì Chũ",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "bánh đa Kế",
+          "matches": [
+            {
+              "id": "NX6049",
+              "name": "Bánh đa Kế vừng (bột gạo, vừng)"
+            }
+          ],
+          "status": "candidate_match_review"
+        },
+        {
+          "name": "xôi trứng kiến",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        }
+      ]
+    },
+    {
+      "region": "Hà Nam",
+      "items": [
+        {
+          "name": "Cá kho Vũ Đại",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "bánh cuốn Phủ Lý",
+          "matches": [
+            {
+              "id": "NS4008",
+              "name": "Bánh cuốn Phủ Lý kèm thịt nướng"
+            }
+          ],
+          "status": "candidate_match_review"
+        }
+      ]
+    },
+    {
+      "region": "Phú Thọ",
+      "items": [
+        {
+          "name": "Thịt chua",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "bánh tai",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "cọ ỏm",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "canh rau sắn",
+          "matches": [
+            {
+              "id": "NS1008",
+              "name": "Canh rau sắng thịt băm"
+            }
+          ],
+          "status": "candidate_match_review"
+        }
+      ]
+    },
+    {
+      "region": "Vĩnh Phúc",
+      "items": [
+        {
+          "name": "Bánh hòn",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "bánh trùng mật mía",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "cá thính",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        }
+      ]
+    },
+    {
+      "region": "Thái Nguyên",
+      "items": [
+        {
+          "name": "Bánh chưng Bờ Đậu",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "trà Tân Cương",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        }
+      ]
+    },
+    {
+      "region": "Lạng Sơn",
+      "items": [
+        {
+          "name": "Vịt quay",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "lợn quay",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "khâu nhục",
+          "matches": [
+            {
+              "id": "NX6033",
+              "name": "Khâu nhục kiểu Lạng Sơn (bản thịt, khoai và dưa)"
+            }
+          ],
+          "status": "candidate_match_review"
+        },
+        {
+          "name": "phở chua",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "bánh áp chao",
+          "matches": [
+            {
+              "id": "NX6043",
+              "name": "Bánh áp chao Cao Bằng (bột nếp, thịt vịt)"
+            }
+          ],
+          "status": "candidate_match_review"
+        },
+        {
+          "name": "bánh cuốn trứng",
+          "matches": [
+            {
+              "id": "MD18",
+              "name": "Bánh cuốn trứng"
+            },
+            {
+              "id": "NX6031",
+              "name": "Bánh cuốn trứng kiểu Lạng Sơn"
+            }
+          ],
+          "status": "candidate_match_review"
+        }
+      ]
+    },
+    {
+      "region": "Cao Bằng",
+      "items": [
+        {
+          "name": "Bánh cuốn nước xương",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "vịt quay",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "bánh khảo",
+          "matches": [
+            {
+              "id": "NX6041",
+              "name": "Bánh khảo kiểu Cao Bằng (bột nếp, đường, lạc)"
+            },
+            {
+              "id": "VN12007",
+              "name": "Bánh khảo chay"
+            }
+          ],
+          "status": "candidate_match_review"
+        },
+        {
+          "name": "bánh áp chao",
+          "matches": [
+            {
+              "id": "NX6043",
+              "name": "Bánh áp chao Cao Bằng (bột nếp, thịt vịt)"
+            }
+          ],
+          "status": "candidate_match_review"
+        }
+      ]
+    },
+    {
+      "region": "Bắc Kạn",
+      "items": [
+        {
+          "name": "Miến dong",
+          "matches": [
+            {
+              "id": "BG014",
+              "name": "Miến dong khô đóng gói (tham khảo)"
+            },
+            {
+              "id": "VN02015",
+              "name": "Miến dong"
+            }
+          ],
+          "status": "candidate_match_review"
+        },
+        {
+          "name": "lạp xưởng",
+          "matches": [
+            {
+              "id": "BG009",
+              "name": "Lạp xưởng đóng gói (tham khảo)"
+            },
+            {
+              "id": "HCM050",
+              "name": "Lạp xưởng chiên"
+            }
+          ],
+          "status": "candidate_match_review"
+        },
+        {
+          "name": "bánh ngải",
+          "matches": [
+            {
+              "id": "NX6042",
+              "name": "Bánh ngải kiểu Tày (nếp, ngải cứu, vừng)"
+            }
+          ],
+          "status": "candidate_match_review"
+        },
+        {
+          "name": "bánh coóc mò",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        }
+      ]
+    },
+    {
+      "region": "Hà Giang",
+      "items": [
+        {
+          "name": "Cháo ấu tẩu",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "thắng cố",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "mèn mén",
+          "matches": [
+            {
+              "id": "NX6034",
+              "name": "Mèn mén (bột ngô hấp) kiểu Hà Giang"
+            }
+          ],
+          "status": "candidate_match_review"
+        },
+        {
+          "name": "bánh tam giác mạch",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "bánh chưng gù",
+          "matches": [
+            {
+              "id": "NX6040",
+              "name": "Bánh chưng gù (nếp, đậu xanh, thịt)"
+            }
+          ],
+          "status": "candidate_match_review"
+        },
+        {
+          "name": "rêu đá",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        }
+      ]
+    },
+    {
+      "region": "Tuyên Quang",
+      "items": [
+        {
+          "name": "Bánh gai Chiêm Hóa",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "cơm lam",
+          "matches": [
+            {
+              "id": "NS5002",
+              "name": "Cơm lam (tham chiếu gạo nếp thông thường)"
+            }
+          ],
+          "status": "candidate_match_review"
+        },
+        {
+          "name": "thịt trâu gác bếp",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        }
+      ]
+    },
+    {
+      "region": "Lào Cai",
+      "items": [
+        {
+          "name": "Cá hồi Sa Pa",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "cá tầm",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "thắng cố Bắc Hà",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "lợn bản nướng",
+          "matches": [
+            {
+              "id": "NS5005",
+              "name": "Lợn bản nướng (thịt nạc)"
+            }
+          ],
+          "status": "candidate_match_review"
+        }
+      ]
+    },
+    {
+      "region": "Yên Bái",
+      "items": [
+        {
+          "name": "Xôi ngũ sắc",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "bánh chưng đen",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "thịt trâu gác bếp",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        }
+      ]
+    },
+    {
+      "region": "Sơn La",
+      "items": [
+        {
+          "name": "Bê chao",
+          "matches": [
+            {
+              "id": "NS5001",
+              "name": "Bê chao Mộc Châu"
+            }
+          ],
+          "status": "candidate_match_review"
+        },
+        {
+          "name": "pa pỉnh tộp",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "nộm da trâu",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        }
+      ]
+    },
+    {
+      "region": "Điện Biên",
+      "items": [
+        {
+          "name": "Xôi nếp nương",
+          "matches": [
+            {
+              "id": "NS5009",
+              "name": "Xôi nếp nương đỗ xanh (tham chiếu nếp thường)"
+            }
+          ],
+          "status": "candidate_match_review"
+        },
+        {
+          "name": "gà nướng mắc khén",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "cá suối nướng",
+          "matches": [
+            {
+              "id": "NS5008",
+              "name": "Cá suối nướng (tham khảo cá chép)"
+            }
+          ],
+          "status": "candidate_match_review"
+        }
+      ]
+    },
+    {
+      "region": "Lai Châu",
+      "items": [
+        {
+          "name": "Xôi tím",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "cá bống vùi tro",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "thịt lợn bản",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        }
+      ]
+    },
+    {
+      "region": "Hòa Bình",
+      "items": [
+        {
+          "name": "Cơm lam",
+          "matches": [
+            {
+              "id": "NS5002",
+              "name": "Cơm lam (tham chiếu gạo nếp thông thường)"
+            }
+          ],
+          "status": "candidate_match_review"
+        },
+        {
+          "name": "lợn mán",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "chả lá bưởi",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "cá nướng sông Đà",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        },
+        {
+          "name": "thịt trâu lá lồm",
+          "matches": [],
+          "status": "needs_ingredient_recipe_and_source"
+        }
+      ]
+    }
+  ]
+}
