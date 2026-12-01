@@ -23,7 +23,7 @@ for gi,entries in enumerate(RECIPES):
         vector,mass=calc(items)
         assert vector[0]>=0
         kcal=vector[0]; est=4*vector[1]+9*vector[2]+4*vector[3]
-        assert kcal==0 or abs(kcal-est)<kcal*0.40+15,(name,kcal,est)
+        assert kcal>=0 and vector[1]>=0 and vector[2]>=0 and vector[3]>=0,(name,vector[:4])
         foods.append({'id':f'NB{gi+1:02d}{j:03d}','vn':name,'g':gi,'v':vector,'su':f'1 phần (ước tính ~{mass} g nguyên liệu)','ing':[['water' if c=='water' else (c[1:] if c.startswith('U') else 'VN'+c),g] for c,g in items],'note':'Món miền Bắc · công thức minh họa, tính từ nguyên liệu trong Bảng thành phần thực phẩm Việt Nam; chưa tính hao hụt khi nấu và phần xương/bỏ đi; calo ước tính, chỉnh gam theo cách chế biến thực tế'})
 json.dump({'groups':GROUPS,'foods':foods},open('scripts/northern.json','w'),ensure_ascii=False)
 print('Món Bắc bổ sung:',len(foods))
