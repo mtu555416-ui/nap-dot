@@ -36,7 +36,7 @@ ITEMS=[
  ('Mực khô đóng gói (tham khảo)','08039',50,1),
  ('Cá khô đóng gói (tham khảo)','08012',50,1),
  ('Bột sắn dây đóng gói (tham khảo)','02021',30,1),
- ('Bánh đậu xanh đóng hộp (tham khảo)','11008',50,1)
+ ('Bánh đậu xanh đóng hộp (tham khảo)','12005',50,1)
 ]
 foods=[]
 for i,(name,code,grams,g) in enumerate(ITEMS,1):
