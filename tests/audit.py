@@ -126,7 +126,7 @@ def run(native, vp, dark, tag):
         pg.evaluate("location.hash='#diary'"); pg.wait_for_timeout(300); pg.evaluate("window.scrollTo(0,0)")
         pg.click('#dCal'); pg.wait_for_timeout(400); check(pg, tag + ' calendar'); shot('calendar')
         pg.click('[data-cm="-1"]'); pg.wait_for_timeout(200); pg.click('[data-cm="1"]'); pg.wait_for_timeout(200)
-        pg.click('#calBox [data-cd] >> nth=3'); pg.wait_for_timeout(300)
+        pg.click('#calBox [data-cd] >> nth=0'); pg.wait_for_timeout(300)  # ngày đầu tháng luôn bấm được (ngày tương lai bị khoá)
         # STEPS manual
         pg.evaluate("document.querySelector('#stIn').scrollIntoView()"); pg.fill('#stIn', '9000'); pg.press('#stIn', 'Tab'); pg.wait_for_timeout(300)
         # GPS
@@ -337,7 +337,7 @@ def run(native, vp, dark, tag):
         pg.evaluate("location.hash='#diary'"); pg.wait_for_timeout(400)
         pg.click('[data-wa="250"]'); pg.wait_for_timeout(200); pg.click('[data-wa="500"]'); pg.wait_for_timeout(200)
         if pg.evaluate("(()=>{const d=JSON.parse(localStorage.getItem('dd-days'));const k=Object.keys(d).sort().pop();return d[k].wa})()") != 750: note(tag, 'nước uống lưu sai')
-        if 'Chất xơ' not in pg.evaluate("document.querySelector('#dsum').innerText"): note(tag, 'tổng ngày thiếu chất xơ')
+        if 'Chất xơ' not in pg.evaluate("document.querySelector('#dsum').textContent"): note(tag, 'tổng ngày thiếu chất xơ')  # nằm trong mục thu gọn 'Cách tính mục tiêu & đa lượng'
         nch = pg.evaluate("document.querySelectorAll('#dsum svg.chart').length")
         if nch < 2: note(tag, f'biểu đồ tiến trình thiếu ({nch}/2)')
         pg.evaluate("document.querySelector('.prg').scrollIntoView()"); pg.wait_for_timeout(200); check(pg, tag + ' progress'); shot('progress')
