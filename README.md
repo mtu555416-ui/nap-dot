@@ -24,6 +24,8 @@ Chạy kiểm thử: `npm test`. Giao diện module: `www/health.html`.
 
 **Theo PRD v1.0 (30/11/2026)**: sàng lọc sức khoẻ tự nguyện (mang thai, dưới 18 tuổi, rối loạn ăn uống, bệnh mạn tính → chỉ mục tiêu duy trì), chế độ không đếm calo, đơn vị kcal/kJ, chế độ ăn & dị ứng (cảnh báo trên món, lọc thực đơn), mục tiêu chốt theo ngày (đổi hồ sơ không sửa lịch sử), nhập nhanh kcal/đa lượng, tên bữa tuỳ chỉnh, cốc nước & mục tiêu nước tuỳ chỉnh, RIR + hiệp khởi động + ghi chú đau, cardio có quãng đường/nhịp tim/gắng sức/pace, check-in trước tập (dấu hiệu nguy hiểm → dừng, gọi 115), check-in giấc ngủ/năng lượng/căng thẳng/đau mỏi, báo cáo 7 ngày có mẫu số và so với tuần trước, xuất CSV, thông báo không lộ số liệu và không đề nghị ăn/tập bù.
 
+**Giáo án nâng cao** (`www/programs.js`, kiểm thử `tests/programs.test.mjs`): tạo theo thể trạng (gầy / trung bình / nhiều mỡ) × trình độ (mới / trung cấp / nâng cao / thi đấu) × giai đoạn (tăng cơ, tái cấu trúc, cắt nét, chuẩn bị thi đấu, tuần đỉnh, sau thi) × 2–6 buổi/tuần; chu kỳ 4 tuần RIR 3→2→1→giảm tải; kỹ thuật siêu hiệp, giant set, mini-set (myo-reps), rest-pause, drop set, FST-7 — mở theo trình độ, không bao giờ áp cho squat/deadlift/bài tạ đòn nặng; nạp buổi hôm nay vào sổ tập có nhãn kỹ thuật; cardio, dinh dưỡng và cảnh báo an toàn tuần đỉnh.
+
 **Tuỳ biến**: chế độ sáng / tối / theo máy, 6 màu chủ đạo, cỡ chữ, tab mở đầu, chỉ hiện món Việt (nút bảng màu trên thanh đầu); món yêu thích ★; tuỳ chỉnh công thức từng món (sửa gam nguyên liệu, giảm dầu / đường) hoặc ghép món mới từ nguyên liệu.
 
 App Android và iOS (Capacitor 8), chạy được cả khi không có mạng. Có tài khoản để đồng bộ dữ liệu qua Firebase.

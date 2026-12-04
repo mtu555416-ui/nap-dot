@@ -1,0 +1,52 @@
+// Kiểm tra bộ tạo giáo án nâng cao (www/programs.js)
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const P = require('../www/programs.js');
+const html = readFileSync(new URL('../www/index.html', import.meta.url), 'utf8');
+const lib = html.slice(html.indexOf('const LIB=['), html.indexOf('];', html.indexOf('const LIB=[')));
+const LIB = new Map([...lib.matchAll(/\["(\w+)","[^"]+","[^"]+",\[([\d,]+)\]/g)].map(m => [m[1], m[2].split(',').map(Number)]));
+const ALL = [];
+for (const [lvl] of P.LVL) for (const [ph] of P.phases(lvl)) for (const [body] of P.BODY) for (const days of P.dayOptions(lvl)) for (const week of [0, 1, 2, 3]) ALL.push(P.build({ lvl, ph, body, days, week }));
+
+test('mọi bài trong giáo án có trong thư viện', () => {
+  for (const g of ALL) for (const s of g.sessions) for (const b of s.blocks) for (const k of b.ex) assert.ok(LIB.has(k), `${g.title} / ${s.name}: không có bài ${k}`);
+});
+test('không áp kỹ thuật cường độ cao lên squat, deadlift, bài tạ đòn nặng', () => {
+  for (const g of ALL) for (const s of g.sessions) for (const b of s.blocks) if (b.ex.some(k => P.HEAVY.includes(k))) assert.equal(b.tq, 'std', `${g.title}: ${b.ex} dùng ${b.tq}`);
+});
+test('người mới chỉ dùng hiệp thường và siêu hiệp; tuần giảm tải không có kỹ thuật kiệt sức', () => {
+  for (const g of ALL) for (const s of g.sessions) for (const b of s.blocks) {
+    if (g.lvl === 'new') assert.ok(['std', 'ss'].includes(b.tq), `${g.title}: ${b.tq}`);
+    if (g.deload) assert.ok(['std', 'ss'].includes(b.tq), `deload ${g.title}: ${b.tq}`);
+    if (g.ph === 'peak') { assert.ok(['std', 'ss'].includes(b.tq)); assert.ok(b.rir >= 2) }
+  }
+});
+test('siêu hiệp có đúng 2 bài, giant set 3–4 bài, FST-7 đúng 7 hiệp', () => {
+  for (const g of ALL) for (const s of g.sessions) for (const b of s.blocks) {
+    if (b.tq === 'ss') assert.equal(b.ex.length, 2);
+    if (b.tq === 'gs') assert.ok(b.ex.length >= 3 && b.ex.length <= 4);
+    if (b.tq === 'fst7') assert.equal(b.sets, 7);
+    if (b.ex.length > 1) assert.ok(['ss', 'gs'].includes(b.tq), 'khối nhiều bài phải là siêu hiệp/giant set');
+  }
+});
+test('số hiệp mỗi tuần cho nhóm cơ chính hợp lý (nâng cao, tăng cơ, tuần 2)', () => {
+  for (const days of [4, 5, 6]) {
+    const g = P.build({ lvl: 'adv', ph: 'bulk', body: 'avg', days, week: 1 }), sets = new Array(9).fill(0);
+    for (const s of g.sessions) for (const b of s.blocks) for (const k of b.ex) { const n = b.tq === 'mini' ? 3 : b.sets; LIB.get(k).forEach((m, i) => sets[m] += i === 0 ? n : n / 2) }
+    for (const m of [0, 1, 2, 5, 6]) assert.ok(sets[m] >= 8 && sets[m] <= 26, `${days} buổi: nhóm ${m} = ${sets[m]} hiệp/tuần`);
+  }
+});
+test('giai đoạn thi đấu chỉ mở cho trình độ nâng cao/thi đấu; còn ≤1 tuần chuyển sang tuần đỉnh', () => {
+  assert.equal(P.build({ lvl: 'new', ph: 'prep', body: 'avg', days: 3 }).ph, 'cut');
+  assert.equal(P.build({ lvl: 'comp', ph: 'prep', body: 'avg', days: 6, weeksOut: 1 }).ph, 'peak');
+  assert.ok(P.build({ lvl: 'comp', ph: 'peak', body: 'avg', days: 6 }).notes.some(n => /KHÔNG tự ý cắt nước/.test(n)));
+});
+test('lịch tuần khớp số buổi; ngày nghỉ trả về null', () => {
+  for (const g of ALL) { assert.equal(g.wdays.length, g.sessions.length); assert.equal(new Set(g.wdays).size, g.wdays.length) }
+  const g = P.build({ lvl: 'int', ph: 'bulk', body: 'avg', days: 3 });
+  assert.equal(P.sessionFor(g, 0), null); assert.equal(P.sessionFor(g, 1).s.code, 'PU');
+  assert.equal(P.weekIndex('2026-12-01', '2026-12-29'), 0); assert.equal(P.weekIndex('2026-12-01', '2026-12-22'), 3);
+});
