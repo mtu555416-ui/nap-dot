@@ -2,7 +2,6 @@
 import { build } from 'esbuild';
 import { writeFileSync, readFileSync, existsSync } from 'node:fs';
 await build({ entryPoints: ['src/sync.js'], bundle: true, minify: true, format: 'iife', target: ['es2020', 'chrome89', 'safari15'], outfile: 'www/sync.js', legalComments: 'none' });
-await build({ entryPoints: ['src/anat3d.js'], bundle: true, minify: true, format: 'iife', target: ['es2020', 'chrome89', 'safari15'], outfile: 'www/anat3d.js', legalComments: 'none' });
 await build({ entryPoints: ['src/scan.js'], bundle: true, minify: true, format: 'iife', target: ['es2020', 'chrome89', 'safari15'], outfile: 'www/scan.js', legalComments: 'none' });
 const cfgEnv = process.env.FIREBASE_CONFIG && process.env.FIREBASE_CONFIG.trim();
 // firebase.public.json: cấu hình web của Firebase (không phải mật khẩu — bảo mật nằm ở Firestore rules), được phép đưa vào kho mã
