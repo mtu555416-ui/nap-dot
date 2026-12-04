@@ -19,4 +19,3 @@ www/firebase-config.js
 scripts/__pycache__/
 *.p12
 www/app-version.json
-www/anat3d.js
