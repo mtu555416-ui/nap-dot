@@ -114,7 +114,12 @@
       if (addGS && i === split.length - 1) blocks.push(...DAY.GS.b.map(([t, ex, sets, reps, rest]) => ({ tq: 'gs', ex: ex.slice(), sets: Math.max(2, Math.round(sets * (ph === 'prep' ? 0.8 : 1))), reps, rest, rir: 2, fin: 1 })));
       return { code, name: D.n, short: D.sh, warm: D.w, blocks };
     });
-    return { body, lvl, ph, days, week: wk, deload, rir, sessions, wdays: WDAYS[days].slice(0, sessions.length), cardio: cardio(body, ph, lvl), food: food(body, ph), notes: notes(lvl, ph, body, deload),
+    // Đổi bài do người dùng chọn (khoá "MÃ_BUỔI|bài_gốc"): bài mới cùng nhóm cơ; bài nặng thì về kỹ thuật thường
+    if (o.sw) sessions.forEach(S => S.blocks.forEach(b => { b.ex = b.ex.map(k => { const n = o.sw[S.code + '|' + k]; if (n && n !== k) { (b.orig = b.orig || {})[n] = k; return n } return k });
+      if (b.tq !== 'std' && b.tq !== 'ss' && b.tq !== 'gs' && b.ex.some(k => HEAVY.includes(k))) { b.tq = 'std'; if (b.sets > 5) b.sets = Math.max(2, Math.round(3 * vm)); b.rir = rir } }));
+    // Ngày tập do người dùng chọn (0 = CN); hợp lệ khi đủ số buổi, sắp từ thứ Hai
+    const wd = Array.isArray(o.wd) ? [...new Set(o.wd.map(Number).filter(d => d >= 0 && d <= 6))].sort((a, b) => (a + 6) % 7 - (b + 6) % 7) : null;
+    return { body, lvl, ph, days, week: wk, deload, rir, sessions, wdays: wd && wd.length >= sessions.length ? wd.slice(0, sessions.length) : WDAYS[days].slice(0, sessions.length), cardio: cardio(body, ph, lvl), food: food(body, ph), notes: notes(lvl, ph, body, deload),
       title: lab(PH, ph) + ' · ' + lab(LVL, lvl).replace(/ \(.*/, '') + ' · ' + days + ' buổi/tuần' };
   }
   function cardio(body, ph, lvl) {
@@ -144,6 +149,6 @@
   function sessionFor(P, dow) { const i = P.wdays.indexOf(dow); return i < 0 ? null : { i, s: P.sessions[i] }; }
   function weekIndex(startKey, todayKey) { const a = new Date(startKey + 'T00:00'), b = new Date(todayKey + 'T00:00'); return Math.max(0, Math.floor((b - a) / 864e5 / 7)) % 4; }
   function weeksOut(contestKey, todayKey) { if (!contestKey) return null; return Math.ceil((new Date(contestKey + 'T00:00') - new Date(todayKey + 'T00:00')) / 864e5 / 7); }
-  const api = { TQ, HEAVY, DAY, BODY, LVL, PH, WEEK, phases, dayOptions, build, sessionFor, weekIndex, weeksOut, lab };
+  const api = { TQ, HEAVY, DAY, WDAYS, BODY, LVL, PH, WEEK, phases, dayOptions, build, sessionFor, weekIndex, weeksOut, lab };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.NDP = api;
 })(typeof window !== 'undefined' ? window : globalThis);

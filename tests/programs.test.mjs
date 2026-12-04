@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-const P = require('../www/programs.js');
+const P = require("../www/programs.js"), NDP = P;
 const html = readFileSync(new URL('../www/index.html', import.meta.url), 'utf8');
 const lib = html.slice(html.indexOf('const LIB=['), html.indexOf('];', html.indexOf('const LIB=[')));
 const LIB = new Map([...lib.matchAll(/\["(\w+)","[^"]+","[^"]+",\[([\d,]+)\]/g)].map(m => [m[1], m[2].split(',').map(Number)]));
@@ -49,4 +49,24 @@ test('lịch tuần khớp số buổi; ngày nghỉ trả về null', () => {
   const g = P.build({ lvl: 'int', ph: 'bulk', body: 'avg', days: 3 });
   assert.equal(P.sessionFor(g, 0), null); assert.equal(P.sessionFor(g, 1).s.code, 'PU');
   assert.equal(P.weekIndex('2026-12-01', '2026-12-29'), 0); assert.equal(P.weekIndex('2026-12-01', '2026-12-22'), 3);
+});
+
+test('ngày tập tự chọn: xếp buổi theo ngày đã chọn, sắp từ thứ Hai', () => {
+  const P = NDP.build({ lvl: 'int', body: 'avg', ph: 'bulk', days: 3, wd: [0, 2, 4] });
+  assert.deepEqual(P.wdays, [2, 4, 0]);
+  assert.equal(NDP.sessionFor(P, 0).i, 2);
+  assert.equal(NDP.sessionFor(P, 1), null);
+  const D = NDP.build({ lvl: 'int', body: 'avg', ph: 'bulk', days: 3, wd: [1] });
+  assert.equal(D.wdays.length, D.sessions.length, 'thiếu ngày → dùng lịch mặc định');
+});
+
+test('đổi bài: thay đúng bài trong buổi, nhớ bài gốc, bài nặng về kỹ thuật thường', () => {
+  const base = NDP.build({ lvl: 'adv', body: 'avg', ph: 'cut', days: 4 });
+  const S = base.sessions[0], b = S.blocks.find(b => b.ex.length === 1 && !NDP.HEAVY.includes(b.ex[0]));
+  const from = b.ex[0];
+  const P = NDP.build({ lvl: 'adv', body: 'avg', ph: 'cut', days: 4, sw: { [S.code + '|' + from]: 'sq' } });
+  const nb = P.sessions[0].blocks.find(x => x.ex.includes('sq') && x.orig && x.orig.sq === from);
+  assert.ok(nb, 'đã đổi');
+  assert.ok(['std', 'ss', 'gs'].includes(nb.tq), 'bài nặng không dùng drop/FST-7/mini');
+  assert.ok(!P.sessions[1].blocks.some(x => x.orig), 'buổi khác không bị đổi');
 });
