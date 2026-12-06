@@ -17,6 +17,7 @@
     mini: { n: 'Mini-set (myo-reps)', s: 'Mini-set', d: '1 hiệp kích hoạt 12–20 lần, dừng còn 1–2 lần (RIR 1–2) → nghỉ 3–5 hơi thở (~15 giây) → làm 3–5 lần → nghỉ 15 giây → lặp 3–5 mini-set. Dừng khi không còn đủ số lần mini. Nhiều “lần hiệu quả” trong thời gian ngắn.' },
     rp: { n: 'Rest-pause', s: 'Rest-pause', d: 'Hiệp cuối: làm tới RIR 0–1 → nghỉ 15–20 giây → làm thêm được bao nhiêu → nghỉ 15–20 giây → thêm 1 lần nữa. Chỉ hiệp cuối của bài.' },
     drop: { n: 'Drop set', s: 'Drop set', d: 'Hiệp cuối: làm tới RIR 0–1 → giảm 20–30% tạ ngay (không nghỉ) → làm tiếp tới RIR 0–1 → giảm thêm 20–30% → lần cuối. Hợp với máy, cáp, tạ đơn.' },
+    tb: { n: 'Top set + back-off', s: 'Top set', d: 'Bài nặng khi cắt nét: 1 hiệp nặng nhất (top set) dừng khi còn 1–2 lần, rồi các hiệp còn lại giảm ~10% tạ, cùng số lần. Mục tiêu giữ mức tạ khi ăn thâm hụt — đây là tín hiệu giữ cơ quan trọng nhất. Không tập tới thất bại, không dùng drop set ở bài này.' },
     fst7: { n: 'FST-7', s: 'FST-7', d: 'Bài cuối của nhóm cơ: 7 hiệp × 8–12 lần, nghỉ chỉ 30–45 giây, giữ căng cơ, uống nước và giãn cơ nhẹ giữa các hiệp. Mục tiêu bơm máu tối đa. Chọn máy/cáp, tạ vừa phải — hiệp 6–7 có thể phải giảm tạ.' },
   };
   // Bài không bao giờ áp kỹ thuật cường độ cao
@@ -78,6 +79,85 @@
   const WEEK = [['Tuần 1 · nền', 3], ['Tuần 2 · tăng', 2], ['Tuần 3 · đỉnh', 1], ['Tuần 4 · giảm tải', 4]];
   const lab = (L, k) => (L.find(x => x[0] === k) || [k, k])[1];
 
+  /* ---- Cắt nét chuyên sâu: chu kỳ nhiều khối ----
+     Dựa trên khuyến nghị cho người tập thể hình khi giảm mỡ (Helms và cs. 2014; Iraki và cs. 2019; Roberts và cs. 2020):
+     giảm 0,5–1%/tuần, đạm 2,0–2,4 g/kg (cao hơn khi càng ít mỡ), giữ cường độ bài nặng, giảm dần khối lượng,
+     nghỉ ăn kiêng 1 tuần sau 6–8 tuần thâm hụt, refeed khi đã ít mỡ. */
+  const CUTLEN = [8, 12, 16];
+  const CB = {
+    A: { n: 'Vào cắt', d: 'Làm quen thâm hụt. Giữ nguyên mức tạ bài nặng (top set), khối lượng ~90%.', vol: 0.9 },
+    B: { n: 'Tăng mật độ', d: 'Siêu hiệp và nghỉ ngắn hơn ở bài phụ để đốt thêm trong cùng thời gian; thêm 1 buổi cardio.', vol: 0.85 },
+    C: { n: 'Giữ sức mạnh', d: 'Ít hiệp hơn nhưng vẫn giữ top set nặng. Ưu tiên ngủ, đạm và mức tạ — cơ thể đã mỏi do thâm hụt lâu.', vol: 0.78 },
+    D: { n: 'Hoàn thiện', d: 'Khối lượng thấp nhất, giữ tạ, bơm cơ nhẹ cuối buổi. Không thêm bài mới, không tập tới kiệt sức.', vol: 0.7 },
+    DL: { n: 'Giảm tải', d: 'Giảm ~40% số hiệp, dừng xa kiệt sức (RIR 4) để khớp và thần kinh hồi phục. Ăn kiêng vẫn tiếp tục.', vol: 1, deload: 1 },
+    BR: { n: 'Nghỉ ăn kiêng', d: '7 ngày ăn mức duy trì (thêm chủ yếu tinh bột) + tập giảm tải. Giúp giảm đói, hồi sức mạnh và giữ tuân thủ cho chặng sau. Cân có thể tăng 0,5–1,5 kg do nước và glycogen — bình thường.', vol: 1, deload: 1, brk: 1 },
+    END: { n: 'Sau cắt', d: 'Đã xong chu kỳ. Tăng ăn dần về mức duy trì trong 2–4 tuần, giữ tập như cũ, rồi mới chọn giai đoạn tiếp theo.', vol: 0.9 },
+  };
+  const CUTPLAN = {
+    8: ['A', 'A', 'A', 'B', 'B', 'DL', 'C', 'D'],
+    12: ['A', 'A', 'A', 'B', 'B', 'B', 'BR', 'C', 'C', 'C', 'D', 'D'],
+    16: ['A', 'A', 'A', 'DL', 'B', 'B', 'B', 'BR', 'C', 'C', 'C', 'DL', 'C', 'D', 'D', 'D'],
+  };
+  const LEGDAY = ['LA', 'LB', 'LG', 'LGB'];
+  const vn = n => Math.round(n).toLocaleString('vi-VN').replace(/,/g, '.');
+  function cutCode(len, cw) { const L = CUTPLAN[len] || CUTPLAN[12]; return cw < L.length ? L[cw] : 'END'; }
+  // Tốc độ giảm cân đề xuất (% cân nặng/tuần, khớp các mức trong hồ sơ)
+  function cutRate(body, code, len, cw) {
+    if (code === 'BR' || code === 'END') return 0;
+    if (code === 'DL') { const L = CUTPLAN[len]; let j = cw - 1; while (j >= 0 && (L[j] === 'DL' || L[j] === 'BR')) j--; code = j >= 0 ? L[j] : 'A'; }
+    const T = { lean: { A: -0.5, B: -0.5, C: -0.5, D: -0.5 }, avg: { A: -0.75, B: -0.75, C: -0.5, D: -0.5 }, high: { A: -1, B: -0.75, C: -0.75, D: -0.5 } };
+    return (T[body] || T.avg)[code];
+  }
+  function cutInfo(body, lvl, len, cw, code, w) {
+    const B = CB[code], brk = !!B.brk, end = code === 'END';
+    const bump = { A: 0, B: 1000, C: 2000, D: 2000, DL: 1000, BR: 0, END: 0 }[code];
+    const steps = Math.min(14000, { lean: 8000, avg: 9000, high: 10000 }[body] + bump);
+    const z2n = Math.min(5, { lean: 1, avg: 2, high: 3 }[body] + (/[BCD]/.test(code) && code !== 'DL' ? 1 : 0));
+    const z2m = { lean: '20', avg: '25–30', high: '30–40' }[body];
+    const hiit = lvl !== 'new' && body !== 'lean' && (code === 'B' || code === 'C') ? 1 : 0;
+    const rate = cutRate(body, code, len, cw);
+    const pg = { lean: [2.2, 2.6], avg: [2.0, 2.4], high: [1.8, 2.2] }[body];
+    const g = (a, b) => w ? ` (≈ ${vn(a * w)}–${vn(b * w)} g/ngày với ${String(w).replace('.', ',')} kg)` : '';
+    const refeed = brk || end ? null : body === 'lean' && cw >= 4 ? '1 ngày/tuần (ngày tập chân hoặc buổi nặng nhất): ăn mức duy trì, phần thêm gần như toàn bộ là tinh bột, giữ chất béo thấp.' : body === 'avg' && cw >= 6 ? '1 ngày mỗi 7–10 ngày ở mức duy trì, thêm chủ yếu tinh bột.' : null;
+    return {
+      len, week: cw + 1, code, name: B.n, desc: B.d, plan: (CUTPLAN[len] || CUTPLAN[12]).slice(), brk, end, rate,
+      steps: brk ? `${vn(steps)} bước/ngày (giữ thói quen vận động)` : `${vn(steps)} bước/ngày`,
+      cardio: brk ? 'Chỉ đi bộ, không thêm cardio cường độ cao tuần này.' : end ? 'Giảm dần cardio về 2 × 20–30 phút vùng 2.' : `${z2n} × ${z2m} phút vùng 2/tuần${hiit ? ' + tối đa 1 buổi HIIT 10–15 phút (không làm trước buổi chân)' : ''}. Tăng bước chân trước, tăng cardio sau.`,
+      eat: brk ? 'Tuần nghỉ ăn kiêng: ăn mức DUY TRÌ (đặt mục tiêu “Giữ cân” trong hồ sơ trong 7 ngày).' : end ? 'Tăng 100–150 kcal mỗi tuần tới mức duy trì; theo dõi cân trung bình tuần.' : `Thâm hụt để giảm ~${String(Math.abs(rate)).replace('.', ',')}% cân nặng/tuần${w ? ` (≈ ${String(Math.round(Math.abs(rate) / 100 * w * 100) / 100).replace('.', ',')} kg/tuần)` : ''}. Càng ít mỡ càng giảm chậm để giữ cơ.`,
+      prot: `${String(pg[0]).replace('.', ',')}–${String(pg[1]).replace('.', ',')} g/kg cân nặng${g(pg[0], pg[1])}, chia 3–5 bữa, mỗi bữa ~0,4 g/kg${body === 'high' ? '. Nhiều mỡ: có thể tính theo cân nặng mục tiêu' : ''}.`,
+      fat: `Tối thiểu 0,6–0,8 g/kg${g(0.6, 0.8)} — cần cho nội tiết; phần còn lại là tinh bột.`,
+      carb: brk || end ? 'Tinh bột tăng lại trước tiên.' : 'Dồn tinh bột vào bữa trước và sau buổi tập; ngày nghỉ ăn ít tinh bột hơn, giữ nguyên đạm. Nhiều rau, trái cây ít ngọt để đỡ đói.',
+      refeed,
+      checks: [
+        'Cân mỗi sáng sau khi đi vệ sinh, trước khi ăn — chỉ so trung bình 7 ngày, không so từng ngày.',
+        'Đo vòng eo ngang rốn mỗi tuần, cùng giờ.',
+        'Chụp ảnh 4 góc mỗi 2 tuần, cùng chỗ, cùng ánh sáng.',
+        'Ghi top set của 3 bài nặng (vd. đẩy ngực, squat, kéo xà/chèo) — đây là thước đo giữ cơ.',
+        'Chấm 1–5 mỗi tuần: đói, giấc ngủ, năng lượng tập.',
+      ],
+      adjust: [
+        'Cân trung bình giảm chậm hơn ~0,25%/tuần trong 2 tuần liền và vòng eo không giảm → thêm 2.000 bước/ngày HOẶC bớt 100–150 kcal (từ tinh bột/chất béo, không bớt đạm). Chỉ đổi 1 thứ mỗi lần.',
+        'Giảm nhanh hơn ~1–1,2%/tuần trong 2 tuần → ăn thêm 100–200 kcal: đang mất cơ nhiều hơn cần.',
+        'Top set tụt hơn ~5–10% ở 2 buổi liên tiếp, ngủ kém hoặc đói dữ dội kéo dài → nghỉ ăn kiêng sớm 1 tuần (ăn duy trì, tập giảm tải), không ép thêm.',
+        'Cân đứng yên nhưng vòng eo giảm và tạ giữ được → đúng hướng, giữ nguyên.',
+      ],
+      safety: [
+        'Không ăn dưới mức chuyển hoá cơ bản kéo dài; không có HLV/bác sĩ theo dõi thì nam không dưới ~1.500 kcal, nữ không dưới ~1.200 kcal mỗi ngày.',
+        'Không dùng thuốc giảm cân, thuốc lợi tiểu, nhịn ăn kéo dài hay cắt nước để “lên nét”.',
+        'Nữ: chu kỳ kinh nguyệt rối loạn hoặc mất kinh → dừng thâm hụt và gặp bác sĩ. Hoa mắt, tim đập nhanh khi nghỉ, mất ngủ kéo dài → ăn duy trì và đi khám.',
+      ],
+    };
+  }
+  function cutFinisher(code, body, lvl, scode) {
+    if (code === 'DL' || code === 'BR' || code === 'END') return '';
+    if (lvl === 'new' || body === 'lean') return 'Sau buổi: đi bộ dốc hoặc đạp xe nhẹ 10–15 phút vùng 2 (nói được câu ngắn).';
+    if (LEGDAY.includes(scode)) return 'Sau buổi chân: chỉ đi bộ nhẹ 10 phút để hồi phục — không làm finisher cường độ cao.';
+    if (code === 'A') return 'Sau buổi: 10–12 phút vùng 2 (xe đạp, đi bộ dốc, máy chèo).';
+    if (code === 'D') return 'Sau buổi: 10 phút đi bộ dốc vùng 2. Giữ sức cho tạ, không thêm HIIT.';
+    return body === 'high' ? 'Finisher 10 phút: 8 × (30 giây đạp xe/máy chèo nhanh + 45 giây chậm), rồi 5 phút đi bộ.' : 'Finisher 8 phút: 6 × (30 giây đạp xe/máy chèo nhanh + 50 giây chậm).';
+  }
+
+  function weekNo(startKey, todayKey) { const a = new Date(startKey + 'T00:00'), b = new Date(todayKey + 'T00:00'); return Math.max(0, Math.floor((b - a) / 864e5 / 7)); }
   function phases(lvl) { return PH.filter(p => (p[0] !== 'prep' && p[0] !== 'peak' && p[0] !== 'off') || lvl === 'adv' || lvl === 'comp'); }
   // Số buổi KHUYẾN NGHỊ theo trình độ. Người dùng vẫn được chọn 1–6 buổi (DAYS_ALL); ngoài khoảng này app chỉ nhắc, không chặn.
   function dayOptions(lvl) { return lvl === 'new' ? [2, 3, 4] : lvl === 'int' ? [3, 4, 5] : [4, 5, 6]; }
@@ -95,10 +175,21 @@
     if (days === 3 && lvl !== 'new') split = SPLIT3_INT.slice();
     if (ph === 'peak') split = split.map(() => 'PK').slice(0, Math.min(days, 4));
     const allow = ph === 'peak' ? ['std', 'ss'] : ALLOW[lvl];
-    const wk = ph === 'peak' ? 3 : Math.max(0, Math.min(3, o.week | 0));
-    const deload = wk === 3 && ph !== 'peak';
+    let wk = ph === 'peak' ? 3 : Math.max(0, Math.min(3, o.week | 0));
+    let deload = wk === 3 && ph !== 'peak';
     let rir = ph === 'peak' ? 3 : lvl === 'new' ? Math.max(2, WEEK[wk][1]) : WEEK[wk][1];
-    const vm = (VOL[lvl] || 1) * (PHV[ph] || 1) * (deload ? 0.6 : 1);
+    let vm = (VOL[lvl] || 1) * (PHV[ph] || 1) * (deload ? 0.6 : 1);
+    // Cắt nét: tuần và khối theo chu kỳ, thay cho sóng 4 tuần
+    let cut = null, cc = null;
+    if (ph === 'cut') {
+      const len = CUTLEN.includes(+o.cutLen) ? +o.cutLen : 12, cw = Math.max(0, (o.cutWeek | 0));
+      cc = cutCode(len, cw); const B = CB[cc];
+      deload = !!B.deload; wk = deload ? 3 : cc === 'A' && cw === 0 ? 0 : 1;
+      rir = deload ? 4 : cc === 'END' ? 3 : cc === 'A' && cw === 0 ? 3 : 2;
+      if (lvl === 'new') rir = Math.max(2, rir);
+      vm = (VOL[lvl] || 1) * B.vol * (deload ? 0.6 : 1);
+      cut = cutInfo(body, lvl, len, cw, cc, +o.w || 0);
+    }
     const addGS = !deload && (ph === 'cut' || ph === 'prep' || (ph === 'recomp' && body === 'high')) && allow.includes('gs');
     const sessions = split.map((code, i) => {
       const D = DAY[code];
@@ -112,19 +203,28 @@
         let rs = tq === 'std' && (t === 'fst7' || t === 'mini') ? 75 : rest;
         if (body === 'lean' && ex.some(k => HEAVY.includes(k))) rs += 30;
         if (body === 'high' && !ex.some(k => HEAVY.includes(k)) && tq !== 'fst7' && tq !== 'mini') rs = Math.max(45, rs - 15);
-        return { tq, ex: ex.slice(), sets: n, reps: rp, rest: rs, rir: tq === 'fst7' || tq === 'mini' || tq === 'drop' || tq === 'rp' ? Math.max(0, rir - 1) : rir };
+        let br = tq === 'fst7' || tq === 'mini' || tq === 'drop' || tq === 'rp' ? Math.max(0, rir - 1) : rir;
+        const heavy = ex.some(k => HEAVY.includes(k));
+        if (cut && !deload && cc !== 'END') {
+          // Bài nặng: top set + back-off để giữ mức tạ (không áp cho người mới)
+          if (heavy && tq === 'std' && lvl !== 'new') { tq = 'tb'; n = Math.max(3, n); br = Math.max(1, rir - 1); }
+          // Bài phụ: nghỉ ngắn hơn ở các khối mật độ/giữ sức mạnh
+          else if (!heavy && /[BCD]/.test(cc) && tq !== 'mini' && tq !== 'fst7') rs = Math.max(45, rs - 15);
+        }
+        return { tq, ex: ex.slice(), sets: n, reps: rp, rest: rs, rir: br };
       });
       if (addGS && i === split.length - 1) blocks.push(...DAY.GS.b.map(([t, ex, sets, reps, rest]) => ({ tq: 'gs', ex: ex.slice(), sets: Math.max(2, Math.round(sets * (ph === 'prep' ? 0.8 : 1))), reps, rest, rir: 2, fin: 1 })));
-      return { code, name: D.n, short: D.sh, warm: D.w, blocks };
+      return { code, name: D.n, short: D.sh, warm: D.w, blocks, fin: cut ? cutFinisher(cc, body, lvl, code) : '' };
     });
     // Đổi bài do người dùng chọn (khoá "MÃ_BUỔI|bài_gốc"): bài mới cùng nhóm cơ; bài nặng thì về kỹ thuật thường
     if (o.sw) sessions.forEach(S => S.blocks.forEach(b => { b.ex = b.ex.map(k => { const n = o.sw[S.code + '|' + k]; if (n && n !== k) { (b.orig = b.orig || {})[n] = k; return n } return k });
-      if (b.tq !== 'std' && b.tq !== 'ss' && b.tq !== 'gs' && b.ex.some(k => HEAVY.includes(k))) { b.tq = 'std'; if (b.sets > 5) b.sets = Math.max(2, Math.round(3 * vm)); b.rir = rir } }));
+      if (b.tq !== 'std' && b.tq !== 'ss' && b.tq !== 'gs' && b.tq !== 'tb' && b.ex.some(k => HEAVY.includes(k))) { b.tq = 'std'; if (b.sets > 5) b.sets = Math.max(2, Math.round(3 * vm)); b.rir = rir } }));
     // Ngày tập do người dùng chọn (0 = CN); hợp lệ khi đủ số buổi, sắp từ thứ Hai
     const wd = Array.isArray(o.wd) ? [...new Set(o.wd.map(Number).filter(d => d >= 0 && d <= 6))].sort((a, b) => (a + 6) % 7 - (b + 6) % 7) : null;
     const N = notes(lvl, ph, body, deload);
     if (!opts.includes(days)) N.unshift(days < Math.min(...opts) ? `Bạn chọn ${days} buổi/tuần — ít hơn mức khuyến nghị (${Math.min(...opts)}–${Math.max(...opts)} buổi) cho trình độ này. Mỗi nhóm cơ sẽ được tập ít hơn; tiến bộ chậm hơn nhưng vẫn tốt hơn không tập.` : `Bạn chọn ${days} buổi/tuần — nhiều hơn mức khuyến nghị (${Math.min(...opts)}–${Math.max(...opts)} buổi) cho trình độ này. Ngủ đủ, ăn đủ và giảm tạ hoặc nghỉ khi thấy mỏi kéo dài.`);
-    return { body, lvl, ph, days, rec: opts, week: wk, deload, rir, sessions, wdays: wd && wd.length >= sessions.length ? wd.slice(0, sessions.length) : WDAYS[days].slice(0, sessions.length), cardio: cardio(body, ph, lvl), food: food(body, ph), notes: N,
+    if (cut) N.unshift(`Cắt nét · tuần ${cut.week}/${cut.len} · khối ${cut.name}: ${cut.desc}`);
+    return { body, lvl, ph, days, rec: opts, week: wk, deload, rir, cut, sessions, wdays: wd && wd.length >= sessions.length ? wd.slice(0, sessions.length) : WDAYS[days].slice(0, sessions.length), cardio: cardio(body, ph, lvl), food: food(body, ph), notes: N,
       title: lab(PH, ph) + ' · ' + lab(LVL, lvl).replace(/ \(.*/, '') + ' · ' + days + ' buổi/tuần' };
   }
   function cardio(body, ph, lvl) {
@@ -200,7 +300,7 @@
   }
   /* Ngày gần nhất (sau k, tối đa 14 ngày) có buổi tập: {k, i} hoặc null */
   function nextOn(wdays, ov, k) { for (let j = 1; j <= 14; j++) { const d = addK(k, j), i = idxOn(wdays, ov, d); if (i >= 0) return { k: d, i }; } return null; }
-  const api = { TQ, HEAVY, DAY, WDAYS, BODY, LVL, PH, WEEK, DAYS_ALL, validDays, phases, dayOptions, build, sessionFor, weekIndex, weeksOut, lab,
+  const api = { CUTLEN, CB, CUTPLAN, cutCode, cutRate, weekNo, TQ, HEAVY, DAY, WDAYS, BODY, LVL, PH, WEEK, DAYS_ALL, validDays, phases, dayOptions, build, sessionFor, weekIndex, weeksOut, lab,
     addK, dowK, idxOn, sessionOn, cleanOv, postpone, swapNext, nextOn };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.NDP = api;
 })(typeof window !== 'undefined' ? window : globalThis);
