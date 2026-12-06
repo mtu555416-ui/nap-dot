@@ -70,3 +70,36 @@ test('đổi bài: thay đúng bài trong buổi, nhớ bài gốc, bài nặng 
   assert.ok(['std', 'ss', 'gs'].includes(nb.tq), 'bài nặng không dùng drop/FST-7/mini');
   assert.ok(!P.sessions[1].blocks.some(x => x.orig), 'buổi khác không bị đổi');
 });
+
+test('số buổi tự chọn 1–6 cho mọi trình độ; ngoài khuyến nghị có ghi chú', () => {
+  for (const [lvl] of NDP.LVL) for (const days of NDP.DAYS_ALL) {
+    const P = NDP.build({ lvl, body: 'avg', ph: 'bulk', days });
+    assert.equal(P.days, days); assert.equal(P.sessions.length, days); assert.equal(P.wdays.length, days);
+    assert.equal(NDP.dayOptions(lvl).includes(days), !/mức khuyến nghị/.test(P.notes[0]), `${lvl} ${days} buổi`);
+  }
+  assert.equal(NDP.build({ lvl: 'new', days: 9 }).days, 6, 'tối đa 6 buổi, luôn có ngày nghỉ');
+  assert.equal(NDP.validDays(7), false); assert.equal(NDP.validDays(0), false);
+});
+
+test('dời buổi sang hôm sau: buổi sau lùi tới ngày nghỉ, không mất buổi', () => {
+  const wd = [1, 2, 4, 5]; // T2 T3 T5 T6; 2026-12-07 là thứ Hai
+  const ov = NDP.postpone(wd, {}, '2026-12-07');
+  const week = k => [0, 1, 2, 3, 4, 5, 6].map(i => NDP.idxOn(wd, ov, NDP.addK(k, i)));
+  assert.deepEqual(week('2026-12-07'), [-1, 0, 1, 2, 3, -1, -1]);
+  // dời buổi thứ Sáu → thứ Bảy (đang nghỉ)
+  assert.deepEqual(NDP.postpone(wd, {}, '2026-12-11'), { '2026-12-11': -1, '2026-12-12': 3 });
+  // ngày nghỉ thì không đổi gì
+  assert.deepEqual(NDP.postpone(wd, {}, '2026-12-09'), {});
+});
+
+test('đổi chỗ với hôm sau, đổi lại về như cũ; buổi theo ngày dùng lịch đã dời', () => {
+  const P = NDP.build({ lvl: 'int', body: 'avg', ph: 'bulk', days: 4 }), wd = P.wdays;
+  const ov = NDP.swapNext(wd, {}, '2026-12-07');
+  assert.equal(NDP.sessionOn(P, '2026-12-08', ov).s.code, P.sessions[0].code);
+  assert.equal(NDP.sessionOn(P, '2026-12-07', ov).s.code, P.sessions[1].code);
+  assert.ok(NDP.sessionOn(P, '2026-12-07', ov).moved);
+  assert.deepEqual(NDP.swapNext(wd, ov, '2026-12-07'), {});
+  assert.equal(NDP.sessionOn(P, '2026-12-07', {}).moved, false);
+  assert.deepEqual(NDP.nextOn(wd, { '2026-12-08': -1 }, '2026-12-07'), { k: '2026-12-10', i: 2 });
+  assert.deepEqual(NDP.cleanOv(wd, { '2026-11-01': -1, '2026-12-07': 0 }, '2026-11-20'), {});
+});

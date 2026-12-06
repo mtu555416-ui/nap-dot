@@ -66,9 +66,9 @@
     GS: { sh: 'Vòng', n: 'Vòng chuyển hoá (giant set)', w: '3 vòng, nghỉ 90–120 giây giữa vòng.', b: [
       ['gs', ['gob', 'push', 'dbr', 'abw'], 3, '12 / tối đa / 12 / 10', 105]] },
   };
-  const SPLIT = { 2: ['FA', 'FB'], 3: ['FA', 'FB', 'FA'], 4: ['UA', 'LA', 'UB', 'LB'], 5: ['UA', 'LA', 'PU', 'PL', 'LG'], 6: ['PU', 'PL', 'LG', 'PUB', 'PLB', 'LGB'] };
+  const SPLIT = { 1: ['FA'], 2: ['FA', 'FB'], 3: ['FA', 'FB', 'FA'], 4: ['UA', 'LA', 'UB', 'LB'], 5: ['UA', 'LA', 'PU', 'PL', 'LG'], 6: ['PU', 'PL', 'LG', 'PUB', 'PLB', 'LGB'] };
   const SPLIT3_INT = ['PU', 'PL', 'LG'];
-  const WDAYS = { 2: [1, 4], 3: [1, 3, 5], 4: [1, 2, 4, 5], 5: [1, 2, 3, 5, 6], 6: [1, 2, 3, 4, 5, 6] }; // 0 = CN
+  const WDAYS = { 1: [3], 2: [1, 4], 3: [1, 3, 5], 4: [1, 2, 4, 5], 5: [1, 2, 3, 5, 6], 6: [1, 2, 3, 4, 5, 6] }; // 0 = CN
   const BODY = [['lean', 'Gầy, khó tăng cân'], ['avg', 'Trung bình, cân đối'], ['high', 'Nhiều mỡ / thừa cân']];
   const LVL = [['new', 'Mới tập (dưới 1 năm)'], ['int', 'Trung cấp (1–3 năm, đã có nền cơ)'], ['adv', 'Nâng cao (3+ năm, cơ lớn)'], ['comp', 'Vận động viên thi đấu']];
   const PH = [['bulk', 'Tăng cơ (lên cân sạch)'], ['recomp', 'Giảm mỡ, giữ/tăng cơ (tái cấu trúc)'], ['cut', 'Cắt nét'], ['prep', 'Chuẩn bị thi đấu (12–20 tuần)'], ['peak', 'Tuần đỉnh (1–2 tuần trước thi)'], ['off', 'Sau thi đấu (phục hồi)']];
@@ -79,7 +79,10 @@
   const lab = (L, k) => (L.find(x => x[0] === k) || [k, k])[1];
 
   function phases(lvl) { return PH.filter(p => (p[0] !== 'prep' && p[0] !== 'peak' && p[0] !== 'off') || lvl === 'adv' || lvl === 'comp'); }
+  // Số buổi KHUYẾN NGHỊ theo trình độ. Người dùng vẫn được chọn 1–6 buổi (DAYS_ALL); ngoài khoảng này app chỉ nhắc, không chặn.
   function dayOptions(lvl) { return lvl === 'new' ? [2, 3, 4] : lvl === 'int' ? [3, 4, 5] : [4, 5, 6]; }
+  const DAYS_ALL = [1, 2, 3, 4, 5, 6]; // luôn chừa ít nhất 1 ngày nghỉ
+  const validDays = n => DAYS_ALL.includes(+n);
 
   /* Tạo giáo án. o = {body, lvl, ph, days, week (0–3), weeksOut (số tuần tới ngày thi, tuỳ chọn)} */
   function build(o) {
@@ -87,7 +90,7 @@
     let ph = o.ph || 'bulk';
     if ((ph === 'prep' || ph === 'peak' || ph === 'off') && !(lvl === 'adv' || lvl === 'comp')) ph = 'cut';
     if (ph === 'prep' && o.weeksOut != null && o.weeksOut <= 1) ph = 'peak';
-    const opts = dayOptions(lvl); let days = +o.days || opts[1]; if (!opts.includes(days)) days = opts.reduce((a, b) => Math.abs(b - days) < Math.abs(a - days) ? b : a);
+    const opts = dayOptions(lvl); let days = Math.round(+o.days) || opts[1]; days = Math.max(1, Math.min(6, days));
     let split = SPLIT[days].slice();
     if (days === 3 && lvl !== 'new') split = SPLIT3_INT.slice();
     if (ph === 'peak') split = split.map(() => 'PK').slice(0, Math.min(days, 4));
@@ -119,7 +122,9 @@
       if (b.tq !== 'std' && b.tq !== 'ss' && b.tq !== 'gs' && b.ex.some(k => HEAVY.includes(k))) { b.tq = 'std'; if (b.sets > 5) b.sets = Math.max(2, Math.round(3 * vm)); b.rir = rir } }));
     // Ngày tập do người dùng chọn (0 = CN); hợp lệ khi đủ số buổi, sắp từ thứ Hai
     const wd = Array.isArray(o.wd) ? [...new Set(o.wd.map(Number).filter(d => d >= 0 && d <= 6))].sort((a, b) => (a + 6) % 7 - (b + 6) % 7) : null;
-    return { body, lvl, ph, days, week: wk, deload, rir, sessions, wdays: wd && wd.length >= sessions.length ? wd.slice(0, sessions.length) : WDAYS[days].slice(0, sessions.length), cardio: cardio(body, ph, lvl), food: food(body, ph), notes: notes(lvl, ph, body, deload),
+    const N = notes(lvl, ph, body, deload);
+    if (!opts.includes(days)) N.unshift(days < Math.min(...opts) ? `Bạn chọn ${days} buổi/tuần — ít hơn mức khuyến nghị (${Math.min(...opts)}–${Math.max(...opts)} buổi) cho trình độ này. Mỗi nhóm cơ sẽ được tập ít hơn; tiến bộ chậm hơn nhưng vẫn tốt hơn không tập.` : `Bạn chọn ${days} buổi/tuần — nhiều hơn mức khuyến nghị (${Math.min(...opts)}–${Math.max(...opts)} buổi) cho trình độ này. Ngủ đủ, ăn đủ và giảm tạ hoặc nghỉ khi thấy mỏi kéo dài.`);
+    return { body, lvl, ph, days, rec: opts, week: wk, deload, rir, sessions, wdays: wd && wd.length >= sessions.length ? wd.slice(0, sessions.length) : WDAYS[days].slice(0, sessions.length), cardio: cardio(body, ph, lvl), food: food(body, ph), notes: N,
       title: lab(PH, ph) + ' · ' + lab(LVL, lvl).replace(/ \(.*/, '') + ' · ' + days + ' buổi/tuần' };
   }
   function cardio(body, ph, lvl) {
@@ -149,6 +154,53 @@
   function sessionFor(P, dow) { const i = P.wdays.indexOf(dow); return i < 0 ? null : { i, s: P.sessions[i] }; }
   function weekIndex(startKey, todayKey) { const a = new Date(startKey + 'T00:00'), b = new Date(todayKey + 'T00:00'); return Math.max(0, Math.floor((b - a) / 864e5 / 7)) % 4; }
   function weeksOut(contestKey, todayKey) { if (!contestKey) return null; return Math.ceil((new Date(contestKey + 'T00:00') - new Date(todayKey + 'T00:00')) / 864e5 / 7); }
-  const api = { TQ, HEAVY, DAY, WDAYS, BODY, LVL, PH, WEEK, phases, dayOptions, build, sessionFor, weekIndex, weeksOut, lab };
+  /* ---- Lịch theo ngày + dời buổi ----
+     ov = {'YYYY-MM-DD': chỉ số buổi | -1 (nghỉ)} ghi đè lịch mặc định của đúng ngày đó.
+     Chỉ số buổi giống nhau mọi tuần, nên ghi đè dùng được với mọi tuần của chu kỳ. */
+  const p2 = n => String(n).padStart(2, '0');
+  const dowK = k => new Date(k + 'T00:00').getDay();
+  const addK = (k, n) => { const d = new Date(k + 'T00:00'); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); };
+  const has = (o, k) => !!o && Object.prototype.hasOwnProperty.call(o, k);
+  /* Chỉ số buổi của một ngày (-1 = nghỉ) */
+  function idxOn(wdays, ov, k) { return has(ov, k) ? ov[k] : wdays.indexOf(dowK(k)); }
+  /* Buổi của một ngày theo lịch đã dời. P dựng cho đúng ngày đó (để đúng tuần/RIR). {i, s, moved} hoặc null */
+  function sessionOn(P, k, ov) {
+    const i = idxOn(P.wdays, ov, k);
+    if (i < 0 || !P.sessions[i]) return null;
+    return { i, s: P.sessions[i], moved: has(ov, k) };
+  }
+  /* Bỏ các ghi đè trùng lịch gốc và (tuỳ chọn) các ngày quá cũ */
+  function cleanOv(wdays, ov, beforeKey) {
+    const o = {};
+    for (const k of Object.keys(ov || {})) { if (beforeKey && k < beforeKey) continue; if (ov[k] !== wdays.indexOf(dowK(k))) o[k] = ov[k]; }
+    return o;
+  }
+  /* Dời buổi của ngày k sang ngày hôm sau. Nếu hôm sau cũng có buổi, buổi đó lùi tiếp 1 ngày… tới khi gặp ngày nghỉ.
+     Thứ tự các buổi được giữ nguyên, không buổi nào bị mất. */
+  function postpone(wdays, ov, k) {
+    const o = Object.assign({}, ov || {});
+    let carry = idxOn(wdays, o, k);
+    if (carry < 0) return cleanOv(wdays, o);
+    o[k] = -1;
+    let d = k;
+    for (let step = 0; step < 14; step++) {
+      d = addK(d, 1);
+      const cur = idxOn(wdays, o, d);
+      o[d] = carry;
+      if (cur < 0) break;
+      carry = cur;
+    }
+    return cleanOv(wdays, o);
+  }
+  /* Đổi chỗ buổi của ngày k với ngày hôm sau (một trong hai có thể là ngày nghỉ) */
+  function swapNext(wdays, ov, k) {
+    const o = Object.assign({}, ov || {}), n = addK(k, 1), a = idxOn(wdays, o, k), b = idxOn(wdays, o, n);
+    o[k] = b; o[n] = a;
+    return cleanOv(wdays, o);
+  }
+  /* Ngày gần nhất (sau k, tối đa 14 ngày) có buổi tập: {k, i} hoặc null */
+  function nextOn(wdays, ov, k) { for (let j = 1; j <= 14; j++) { const d = addK(k, j), i = idxOn(wdays, ov, d); if (i >= 0) return { k: d, i }; } return null; }
+  const api = { TQ, HEAVY, DAY, WDAYS, BODY, LVL, PH, WEEK, DAYS_ALL, validDays, phases, dayOptions, build, sessionFor, weekIndex, weeksOut, lab,
+    addK, dowK, idxOn, sessionOn, cleanOv, postpone, swapNext, nextOn };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.NDP = api;
 })(typeof window !== 'undefined' ? window : globalThis);

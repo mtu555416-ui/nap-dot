@@ -26,6 +26,8 @@ Chạy kiểm thử: `npm test`. Giao diện module: `www/health.html`.
 
 **Giáo án nâng cao** (`www/programs.js`, kiểm thử `tests/programs.test.mjs`): tạo theo thể trạng (gầy / trung bình / nhiều mỡ) × trình độ (mới / trung cấp / nâng cao / thi đấu) × giai đoạn (tăng cơ, tái cấu trúc, cắt nét, chuẩn bị thi đấu, tuần đỉnh, sau thi) × 2–6 buổi/tuần; chu kỳ 4 tuần RIR 3→2→1→giảm tải; kỹ thuật siêu hiệp, giant set, mini-set (myo-reps), rest-pause, drop set, FST-7 — mở theo trình độ, không bao giờ áp cho squat/deadlift/bài tạ đòn nặng; nạp buổi hôm nay vào sổ tập có nhãn kỹ thuật; cardio, dinh dưỡng và cảnh báo an toàn tuần đỉnh.
 
+**Lịch tập linh hoạt**: chọn 1–6 buổi/tuần (khuyến nghị theo trình độ chỉ để nhắc, không chặn) và ngày tập; xem trước buổi ngày mai / bất kỳ ngày nào trên thanh tuần; **dời buổi sang hôm sau** (các buổi sau lùi 1 ngày tới ngày nghỉ, không mất buổi) hoặc **đổi chỗ với buổi hôm sau**, có Hoàn tác và “Trả lịch tuần này về mặc định”. Ghi đè lưu trong `prog.ov` (đồng bộ cùng giáo án).
+
 **Tuỳ biến**: chế độ sáng / tối / theo máy, 6 màu chủ đạo, cỡ chữ, tab mở đầu, chỉ hiện món Việt (nút bảng màu trên thanh đầu); món yêu thích ★; tuỳ chỉnh công thức từng món (sửa gam nguyên liệu, giảm dầu / đường) hoặc ghép món mới từ nguyên liệu.
 
 App Android và iOS (Capacitor 8), chạy được cả khi không có mạng. Có tài khoản để đồng bộ dữ liệu qua Firebase.
