@@ -15,7 +15,11 @@ test('mọi bài trong giáo án có trong thư viện', () => {
   for (const g of ALL) for (const s of g.sessions) for (const b of s.blocks) for (const k of b.ex) assert.ok(LIB.has(k), `${g.title} / ${s.name}: không có bài ${k}`);
 });
 test('không áp kỹ thuật cường độ cao lên squat, deadlift, bài tạ đòn nặng', () => {
-  for (const g of ALL) for (const s of g.sessions) for (const b of s.blocks) if (b.ex.some(k => P.HEAVY.includes(k))) assert.equal(b.tq, 'std', `${g.title}: ${b.ex} dùng ${b.tq}`);
+  // bài nặng chỉ được hiệp thường, hoặc top set + back-off (không tới thất bại, RIR ≥ 1)
+  for (const g of ALL) for (const s of g.sessions) for (const b of s.blocks) {
+    if (b.ex.some(k => P.HEAVY.includes(k))) { assert.ok(['std', 'tb'].includes(b.tq), `${g.title}: ${b.ex} dùng ${b.tq}`); if (b.tq === 'tb') assert.ok(b.rir >= 1) }
+    if (b.tq === 'tb') assert.ok(b.ex.every(k => P.HEAVY.includes(k)), 'top set chỉ cho bài nặng');
+  }
 });
 test('người mới chỉ dùng hiệp thường và siêu hiệp; tuần giảm tải không có kỹ thuật kiệt sức', () => {
   for (const g of ALL) for (const s of g.sessions) for (const b of s.blocks) {
@@ -69,4 +73,112 @@ test('đổi bài: thay đúng bài trong buổi, nhớ bài gốc, bài nặng 
   assert.ok(nb, 'đã đổi');
   assert.ok(['std', 'ss', 'gs'].includes(nb.tq), 'bài nặng không dùng drop/FST-7/mini');
   assert.ok(!P.sessions[1].blocks.some(x => x.orig), 'buổi khác không bị đổi');
+});
+
+test('số buổi tự chọn 1–6 cho mọi trình độ; ngoài khuyến nghị có ghi chú', () => {
+  for (const [lvl] of NDP.LVL) for (const days of NDP.DAYS_ALL) {
+    const P = NDP.build({ lvl, body: 'avg', ph: 'bulk', days });
+    assert.equal(P.days, days); assert.equal(P.sessions.length, days); assert.equal(P.wdays.length, days);
+    assert.equal(NDP.dayOptions(lvl).includes(days), !/mức khuyến nghị/.test(P.notes[0]), `${lvl} ${days} buổi`);
+  }
+  assert.equal(NDP.build({ lvl: 'new', days: 9 }).days, 6, 'tối đa 6 buổi, luôn có ngày nghỉ');
+  assert.equal(NDP.validDays(7), false); assert.equal(NDP.validDays(0), false);
+});
+
+test('dời buổi sang hôm sau: buổi sau lùi tới ngày nghỉ, không mất buổi', () => {
+  const wd = [1, 2, 4, 5]; // T2 T3 T5 T6; 2026-12-07 là thứ Hai
+  const ov = NDP.postpone(wd, {}, '2026-12-07');
+  const week = k => [0, 1, 2, 3, 4, 5, 6].map(i => NDP.idxOn(wd, ov, NDP.addK(k, i)));
+  assert.deepEqual(week('2026-12-07'), [-1, 0, 1, 2, 3, -1, -1]);
+  // dời buổi thứ Sáu → thứ Bảy (đang nghỉ)
+  assert.deepEqual(NDP.postpone(wd, {}, '2026-12-11'), { '2026-12-11': -1, '2026-12-12': 3 });
+  // ngày nghỉ thì không đổi gì
+  assert.deepEqual(NDP.postpone(wd, {}, '2026-12-09'), {});
+});
+
+test('đổi chỗ với hôm sau, đổi lại về như cũ; buổi theo ngày dùng lịch đã dời', () => {
+  const P = NDP.build({ lvl: 'int', body: 'avg', ph: 'bulk', days: 4 }), wd = P.wdays;
+  const ov = NDP.swapNext(wd, {}, '2026-12-07');
+  assert.equal(NDP.sessionOn(P, '2026-12-08', ov).s.code, P.sessions[0].code);
+  assert.equal(NDP.sessionOn(P, '2026-12-07', ov).s.code, P.sessions[1].code);
+  assert.ok(NDP.sessionOn(P, '2026-12-07', ov).moved);
+  assert.deepEqual(NDP.swapNext(wd, ov, '2026-12-07'), {});
+  assert.equal(NDP.sessionOn(P, '2026-12-07', {}).moved, false);
+  assert.deepEqual(NDP.nextOn(wd, { '2026-12-08': -1 }, '2026-12-07'), { k: '2026-12-10', i: 2 });
+  assert.deepEqual(NDP.cleanOv(wd, { '2026-11-01': -1, '2026-12-07': 0 }, '2026-11-20'), {});
+});
+
+test('cắt nét chuyên sâu: chu kỳ khối, giảm tải/nghỉ ăn kiêng, khối lượng giảm dần', () => {
+  for (const len of NDP.CUTLEN) {
+    assert.equal(NDP.CUTPLAN[len].length, len);
+    const sets = [], wk = [];
+    for (let cw = 0; cw <= len; cw++) {
+      const g = NDP.build({ lvl: 'adv', body: 'avg', ph: 'cut', days: 5, cutLen: len, cutWeek: cw, w: 80 });
+      assert.equal(g.cut.week, cw + 1); assert.equal(g.cut.code, NDP.cutCode(len, cw));
+      const n = g.sessions.reduce((t, s) => t + s.blocks.reduce((u, b) => u + b.sets * b.ex.length, 0), 0);
+      if (g.deload) { assert.equal(g.rir, 4); assert.ok(g.sessions.every(s => s.blocks.every(b => ['std', 'ss'].includes(b.tq)))); assert.ok(g.sessions.every(s => !s.fin)) }
+      if (g.cut.brk) assert.equal(g.cut.rate, 0, 'nghỉ ăn kiêng = ăn duy trì');
+      if (!g.deload && g.cut.code !== 'END') { sets.push(n); wk.push(g.cut.code); assert.ok(g.cut.rate <= -0.5 && g.cut.rate >= -1) }
+    }
+    assert.ok(sets[sets.length - 1] < sets[0], `${len} tuần: khối lượng cuối (${sets.at(-1)}) phải thấp hơn đầu (${sets[0]})`);
+    if (len >= 12) assert.ok(NDP.CUTPLAN[len].includes('BR'), 'chu kỳ ≥ 12 tuần có tuần nghỉ ăn kiêng');
+  }
+  assert.equal(NDP.build({ lvl: 'int', body: 'avg', ph: 'cut', days: 4, cutLen: 8, cutWeek: 20 }).cut.code, 'END');
+});
+test('cắt nét: càng ít mỡ càng giảm chậm và nhiều đạm hơn; người mới không dùng top set; chân không có finisher mạnh', () => {
+  const g = b => NDP.build({ lvl: 'int', body: b, ph: 'cut', days: 4, cutLen: 12, cutWeek: 1, w: 70 });
+  assert.ok(g('lean').cut.rate > g('high').cut.rate);
+  assert.ok(/2,2–2,6/.test(g('lean').cut.prot) && /154–182 g/.test(g('lean').cut.prot));
+  const nw = NDP.build({ lvl: 'new', body: 'avg', ph: 'cut', days: 3, cutLen: 12, cutWeek: 4 });
+  assert.ok(nw.sessions.every(s => s.blocks.every(b => b.tq !== 'tb')));
+  const four = NDP.build({ lvl: 'int', body: 'high', ph: 'cut', days: 4, cutLen: 12, cutWeek: 4 });
+  for (const s of four.sessions) if (['LA', 'LB'].includes(s.code)) assert.ok(!/Finisher/.test(s.fin), s.code);
+  assert.ok(four.cut.safety.some(t => /lợi tiểu/.test(t)));
+  assert.equal(NDP.weekNo('2026-12-01', '2026-12-29'), 4);
+});
+
+test('giáo án thế giới: đủ buổi, bài có trong thư viện, bài nặng chỉ hiệp thường, 5/3/1 có giảm tải', () => {
+  for (const [id] of NDP.FAMLIST) for (const week of [0, 1, 2, 3]) for (const pain of [[], ['shoulder', 'knee', 'lowback']]) {
+    const g = NDP.build({ fam: id, lvl: NDP.FAM[id].lvl[0], body: 'avg', ph: 'bulk', week, pain, tm: { bench: 90, sq: 120, dl: 150, ohp: 55, bbr: 80 } });
+    assert.equal(g.sessions.length, NDP.FAM[id].days, id); assert.equal(g.wdays.length, g.days, id);
+    for (const s of g.sessions) for (const b of s.blocks) {
+      for (const k of b.ex) assert.ok(LIB.has(k), `${id}: không có bài ${k}`);
+      if (b.ex.some(k => NDP.HEAVY.includes(k))) assert.equal(b.tq, 'std', `${id}: ${b.ex} ${b.tq}`);
+      assert.ok(b.ex.length === 1 || b.tq === 'ss', `${id}: khối nhiều bài phải là siêu hiệp`);
+      assert.equal(new Set(b.ex).size, b.ex.length, `${id}: trùng bài trong khối`);
+    }
+  }
+  const w4 = NDP.build({ fam: 'bbb', week: 3, tm: { ohp: 50 } });
+  assert.ok(w4.deload && w4.sessions.every(s => !s.blocks.some(b => /10$/.test(String(b.reps)) && b.ex[0] === s.blocks[0].ex[0] && b !== s.blocks[0])), 'tuần giảm tải bỏ BBB');
+  assert.match(NDP.build({ fam: 'bbb', week: 0, tm: { ohp: 50 } }).sessions[0].blocks[0].reps, /85% \(42,5 kg\) × 5\+/);
+  const sl = w => NDP.build({ fam: 'sl5', cutWeek: w }).sessions.map(s => s.short).join('');
+  assert.equal(sl(0), 'ABA'); assert.equal(sl(1), 'BAB');
+});
+
+test('đau theo vùng: bỏ hết bài gây đau, không trùng bài trong khối, ghi chú bài gốc', () => {
+  for (const area of Object.keys(NDP.PAIN)) for (const days of [3, 4, 5, 6]) {
+    const g = NDP.build({ lvl: 'adv', body: 'avg', ph: 'bulk', days, pain: [area] });
+    const bad = Object.keys(NDP.PAIN[area].avoid);
+    for (const s of g.sessions) for (const b of s.blocks) {
+      for (const k of b.ex) assert.ok(!bad.includes(k), `${area}: còn ${k} ở ${s.code}`);
+      assert.equal(new Set(b.ex).size, b.ex.length);
+      if (b.pain) for (const [n, v] of Object.entries(b.pain)) { assert.ok(b.ex.includes(n)); assert.ok(bad.includes(v.from)); assert.ok(b.rir >= 2) }
+      if (b.ex.some(k => NDP.HEAVY.includes(k))) assert.ok(['std', 'tb'].includes(b.tq));
+    }
+    assert.match(g.notes[0], /Đang tránh bài gây đau/);
+  }
+});
+
+test('phục hồi: mức buổi nhẹ/nghỉ theo check-in; buổi nhẹ bớt hiệp, RIR cao hơn, không kỹ thuật kiệt sức', () => {
+  assert.equal(NDP.readinessLevel({ sl: 8, en: 4 }, 'ok').level, 'normal');
+  assert.equal(NDP.readinessLevel({ sl: 5.5 }, '').level, 'light');
+  assert.equal(NDP.readinessLevel({ so: 4 }, '').level, 'light');
+  assert.equal(NDP.readinessLevel({}, 'tired').level, 'light');
+  assert.equal(NDP.readinessLevel({ sl: 4.5 }, '').level, 'rest');
+  assert.equal(NDP.readinessLevel({}, 'bad').level, 'rest');
+  const S = NDP.build({ lvl: 'adv', body: 'avg', ph: 'cut', days: 5, cutWeek: 4 }).sessions[0], L = NDP.lighten(S);
+  assert.ok(L.light);
+  L.blocks.forEach((b, i) => { assert.ok(['std', 'ss'].includes(b.tq)); assert.ok(b.rir >= 2); assert.ok(b.sets >= 2) });
+  assert.ok(L.blocks.reduce((t, b) => t + b.sets, 0) < S.blocks.reduce((t, b) => t + b.sets, 0));
+  assert.notEqual(S.blocks[0].tq, 'std', 'bản gốc không bị sửa');
 });
