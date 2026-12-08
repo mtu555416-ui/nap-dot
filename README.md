@@ -26,6 +26,14 @@ Chạy kiểm thử: `npm test`. Giao diện module: `www/health.html`.
 
 **Giáo án nâng cao** (`www/programs.js`, kiểm thử `tests/programs.test.mjs`): tạo theo thể trạng (gầy / trung bình / nhiều mỡ) × trình độ (mới / trung cấp / nâng cao / thi đấu) × giai đoạn (tăng cơ, tái cấu trúc, cắt nét, chuẩn bị thi đấu, tuần đỉnh, sau thi) × 2–6 buổi/tuần; chu kỳ 4 tuần RIR 3→2→1→giảm tải; kỹ thuật siêu hiệp, giant set, mini-set (myo-reps), rest-pause, drop set, FST-7 — mở theo trình độ, không bao giờ áp cho squat/deadlift/bài tạ đòn nặng; nạp buổi hôm nay vào sổ tập có nhãn kỹ thuật; cardio, dinh dưỡng và cảnh báo an toàn tuần đỉnh.
 
+**Giáo án thế giới** (`FAM` trong `www/programs.js`): StrongLifts 5×5, GZCLP, 5/3/1 Boring But Big (tạ theo % Training Max, TM tự lấy 90% 1RM ước tính trong sổ tập, sửa tay được), PHUL, PHAT, PPL 6 buổi (Reddit), Arnold Split — cấu trúc công khai, kèm quy tắc tăng tiến.
+
+**Đau theo vùng** (`PAIN`, `applyPain`): vai, khuỷu tay, cổ tay, lưng dưới, gối, hông → thay bài gây đau bằng bài an toàn hơn cùng nhóm cơ (không trùng bài trong buổi, không đưa bài nặng vào siêu hiệp), RIR ≥ 2. **Phục hồi → buổi nhẹ** (`readinessLevel`, `lighten`): check-in ngủ/năng lượng/căng thẳng/đau mỏi ngay trong tab Tập luyện; phục hồi kém thì bớt 1 hiệp mỗi bài, RIR +1, bỏ top set & kỹ thuật kiệt sức (có nút “Tập bản đầy đủ”).
+
+**Số đo cơ thể & ảnh tiến độ**: vòng eo, hông, ngực, đùi, bắp tay (thay đổi so với 4 tuần trước), eo/chiều cao, eo/hông (WHO), ảnh 4 góc so sánh 2 ngày — ảnh chỉ lưu trên máy (IndexedDB), không đồng bộ, không gửi AI.
+
+**Chất lượng dinh dưỡng 7 ngày**: đạm chia đều bữa, natri, kali, chất xơ, đường, béo bão hoà, caffeine, rượu bia → điểm /100 và 2 gợi ý ưu tiên; chỉ số thiếu số liệu ở > 30% món ăn thì không chấm (tránh số thấp giả). Ghi thực phẩm bổ sung (creatine, vitamin D, omega-3, whey, caffeine) kèm liều có bằng chứng và lưu ý an toàn.
+
 **Cắt nét chuyên sâu** (`cutInfo`, `CUTPLAN` trong `www/programs.js`): chu kỳ 8/12/16 tuần chia khối Vào cắt → Tăng mật độ → Nghỉ ăn kiêng (≥ 12 tuần) → Giữ sức mạnh → Hoàn thiện, có tuần giảm tải; khối lượng giảm dần, bài nặng dùng top set + back-off (RIR ≥ 1, không cho người mới), bài phụ nghỉ ngắn hơn; finisher/cardio và bước chân tăng theo khối (không finisher mạnh sau buổi chân); tốc độ giảm cân theo thể trạng và khối (áp vào hồ sơ bằng 1 nút), đạm/chất béo tính ra gam theo cân nặng, refeed, bảng theo dõi, quy tắc điều chỉnh khi chững/giảm nhanh/tụt sức mạnh, cảnh báo an toàn (mức ăn tối thiểu, không thuốc/lợi tiểu, rối loạn kinh nguyệt).
 
 **Lịch tập linh hoạt**: chọn 1–6 buổi/tuần (khuyến nghị theo trình độ chỉ để nhắc, không chặn) và ngày tập; xem trước buổi ngày mai / bất kỳ ngày nào trên thanh tuần; **dời buổi sang hôm sau** (các buổi sau lùi 1 ngày tới ngày nghỉ, không mất buổi) hoặc **đổi chỗ với buổi hôm sau**, có Hoàn tác và “Trả lịch tuần này về mặc định”. Ghi đè lưu trong `prog.ov` (đồng bộ cùng giáo án).
