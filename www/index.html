@@ -523,6 +523,41 @@ details.src{margin:18px 0 8px}details.src>summary{color:var(--mut);font-weight:5
 .gx-set{background:var(--panel);border-radius:20px;box-shadow:var(--gx-sh);margin:0 0 8px;overflow:hidden}.gx-sett{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:700;padding:14px 16px 4px}
 .gx-set>.gx-dis{box-shadow:none;margin:0;border-radius:0;background:none;border-top:1px solid var(--line)}.gx-set>.gx-dis:first-of-type{border-top:0}
 .xmore{margin:4px 0 8px}.mgd{box-shadow:none!important;background:none!important;padding:0!important;margin:8px 0 0!important;border-top:1px solid var(--line);border-radius:0!important}
+
+/* ===== Tập luyện kiểu thẻ ảnh (12/2026): lịch tuần dạng băng ảnh, bìa buổi tập, ảnh bài tập ===== */
+#v-gym .fo-strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:12px -18px 16px;padding:2px 18px 6px;scrollbar-width:none;grid-template-columns:none}
+#v-gym .fo-strip::-webkit-scrollbar{display:none}
+#v-gym .fo-d{flex:0 0 92px;height:122px;position:relative;overflow:hidden;border-radius:18px;padding:9px 10px;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:0;color:var(--ink);background:color-mix(in srgb,var(--g) 9%,var(--panel));box-shadow:0 0 0 1px var(--line) inset;text-align:left;min-height:0}
+#v-gym .fo-d.has{color:#fff;background:#2a2340}
+#v-gym .fo-d .fo-im{position:absolute;inset:0;background:center/cover no-repeat;opacity:.95}
+#v-gym .fo-d.has::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,10,35,.55),rgba(15,10,35,.05) 40%,rgba(15,10,35,.82))}
+#v-gym .fo-d>span:not(.fo-im){position:relative;z-index:1}
+#v-gym .fo-dt{display:flex;flex-direction:column;line-height:1}#v-gym .fo-dt small{font-size:11px;font-weight:700;letter-spacing:.04em;color:inherit;opacity:.85}#v-gym .fo-dt b{font-size:20px;font-weight:800;color:inherit;margin-top:2px}
+#v-gym .fo-nm{font-size:12px;font-weight:700;line-height:1.2;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#v-gym .fo-d i{position:absolute;top:9px;right:9px;z-index:1;background:transparent}#v-gym .fo-d.has i{background:transparent}
+#v-gym .fo-d.mv i{box-shadow:0 0 0 1.5px currentColor!important}
+#v-gym .fo-d.on{background:#2a2340;box-shadow:0 0 0 3px var(--g);color:#fff}#v-gym .fo-d.on:not(.has){background:var(--g)}
+#v-gym .fo-d.on small,#v-gym .fo-d.on b{color:#fff;opacity:1}
+#v-gym .fo-d.now:not(.on) .fo-dt b{color:inherit}#v-gym .fo-d.now:not(.on){box-shadow:0 0 0 2px color-mix(in srgb,var(--g) 55%,transparent)}
+.fo-cov{position:relative;overflow:hidden;border-radius:22px;min-height:188px;padding:16px;margin:0 0 12px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:#2a2340 center/cover no-repeat}
+.fo-cov::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,10,35,.15),rgba(15,10,35,.35) 35%,rgba(15,10,35,.9))}
+.fo-cov>*{position:relative}.fo-cov.rest{min-height:140px;background:linear-gradient(135deg,var(--g),color-mix(in srgb,var(--g) 45%,#1a1230))}.fo-cov.rest::before{display:none}
+.fo-cov .gx-when{color:rgba(255,255,255,.85);font-weight:600}.gx-sess .fo-cov h2{color:#fff;margin:2px 0 10px;font-size:27px}.fo-cov .gx-meta{color:rgba(255,255,255,.88)}.fo-cov .gx-lt{color:#fff}
+.fo-chips{display:flex;flex-wrap:wrap;gap:6px}.fo-chips span{font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-variant-numeric:tabular-nums}
+.fo-go{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border-radius:999px;font-size:16px;font-weight:800}
+.fo-play{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:12px;padding-left:2px}
+#v-gym .pb{grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center}
+.fo-th{width:64px;height:64px;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line);display:grid}.fo-th.m{grid-template-rows:1fr 1fr}
+.fo-th img{width:100%;height:100%;object-fit:cover;display:block}.fo-th.m img{border-bottom:1px solid var(--line)}
+#v-gym .pb .tqt{display:inline-block;margin:0 0 4px}
+.fo-row{display:flex;align-items:baseline;justify-content:space-between;margin:2px 0 8px}.fo-rt{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.fo-pcs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px 14px;padding:2px 18px 6px;scrollbar-width:none}.fo-pcs::-webkit-scrollbar{display:none}
+.fo-pc{flex:0 0 152px;scroll-snap-align:start;border:0;font:inherit;text-align:left;cursor:pointer;background:var(--panel);color:var(--ink);border-radius:18px;padding:0 0 10px;overflow:hidden;box-shadow:0 0 0 1px var(--line);position:relative;display:flex;flex-direction:column}
+.fo-pc .fo-im{display:block;height:96px;background:#fff center/cover no-repeat;margin-bottom:8px}
+.fo-pc b{font-size:13.5px;line-height:1.25;padding:0 10px;font-weight:800}.fo-pc small{font-size:11.5px;color:var(--mut);padding:3px 10px 0;line-height:1.3}
+.fo-pc em{position:absolute;top:8px;left:8px;font-style:normal;font-size:11px;font-weight:800;color:#fff;background:var(--g);padding:3px 8px;border-radius:999px}
+.fo-pc.on{box-shadow:0 0 0 3px var(--g)}
+@media (prefers-reduced-motion:reduce){.fo-strip,.fo-pcs{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -1018,7 +1053,8 @@ function progSaveOv(pr,ov,msg,old){pr.ov=NDP.cleanOv(progBuild(pr,day).wdays,ov,
   toast(msg,()=>{const p2=st.get('prog',null);if(!p2)return;if(old&&Object.keys(old).length)p2.ov=old;else delete p2.ov;st.set('prog',p2);renderGym()})}
 function blockHTML(b,i,letters,code){const multi=b.ex.length>1,L=letters[i]||'';
   const nm=(k,j)=>{const o=b.orig&&b.orig[k];return `<span class="pex"><b>${(multi?L+(j+1)+'. ':'')+esc((LB[k]||[0,k])[1])}</b>${code?`<button class="swb" data-psw="${esc(code)}|${o||k}|${k}" aria-label="Đổi bài ${esc((LB[k]||[0,k])[1])} sang bài khác cùng nhóm cơ">⇄ Đổi</button>`:''}${o?`<em class="swo">thay cho ${esc((LB[o]||[0,o])[1])}</em>`:''}${b.pain&&b.pain[k]?`<em class="swo pn">thay ${esc((LB[b.pain[k].from]||[0,b.pain[k].from])[1])} · đau ${esc(NDP.PAIN[b.pain[k].area].n.toLowerCase())}</em>`:''}</span>`};
-  return `<li class="pb"><span class="tqt tq-${b.tq}">${multi?L+' · ':''}${esc(NDP.TQ[b.tq].s)}${b.fin?' · kết thúc':''}</span><span>${b.ex.map(nm).join('')}<small>${b.tq==='mini'?'1 hiệp kích hoạt '+esc(b.reps):b.tq==='tb'?'1 top set × '+esc(b.reps)+' + '+(b.sets-1)+' hiệp giảm ~10% tạ':b.sets+' hiệp × '+esc(b.reps)} · RIR ${b.rir}${b.rest?' · nghỉ '+b.rest+' giây':''}</small></span></li>`}
+  const tag=b.tq!=='std'||multi||b.fin?`<span class="tqt tq-${b.tq}">${multi?L+' · ':''}${esc(NDP.TQ[b.tq].s)}${b.fin?' · kết thúc':''}</span>`:'';
+  return `<li class="pb"><span class="fo-th${multi?' m':''}">${b.ex.slice(0,2).map(k=>`<img src="ex/${esc(k)}_0.jpg" alt="" loading="lazy" onerror="this.remove()">`).join('')}</span><span>${tag}${b.ex.map(nm).join('')}<small>${b.tq==='mini'?'1 hiệp kích hoạt '+esc(b.reps):b.tq==='tb'?'1 top set × '+esc(b.reps)+' + '+(b.sets-1)+' hiệp giảm ~10% tạ':b.sets+' hiệp × '+esc(b.reps)} · RIR ${b.rir}${b.rest?' · nghỉ '+b.rest+' giây':''}</small></span></li>`}
 function letterMap(blocks){let c=0;return blocks.map(b=>b.ex.length>1?String.fromCharCode(65+c++):'')}
 function sessHTML(S,open,ed,lbl){const lt=letterMap(S.blocks);return `<details class="ps"${open?' open':''}><summary><b>${esc(lbl||S.name)}</b><small>${S.blocks.length} khối</small></summary><p class="hint" style="margin:4px 0">${esc(S.warm)}</p><ol class="pbl">${S.blocks.map((b,i)=>blockHTML(b,i,lt,ed?S.code:'')).join('')}</ol>${S.fin?`<p class="hint" style="margin:6px 0 2px"><b>Kết thúc buổi:</b> ${esc(S.fin)}</p>`:''}</details>`}
 function planBody(P,dk,ed){
@@ -1059,6 +1095,13 @@ function cutCard(C,live){if(!C)return '';
   <div><b>Ăn uống</b><span>${esc(C.eat)}</span></div><div><b>Đạm</b><span>${esc(C.prot)}</span></div><div><b>Chất béo</b><span>${esc(C.fat)}</span></div><div><b>Tinh bột</b><span>${esc(C.carb)}</span></div>
   ${C.refeed?`<div><b>Refeed</b><span>${esc(C.refeed)}</span></div>`:''}</div>
   <div class="sec">Theo dõi hằng tuần</div>${L(C.checks)}<div class="sec">Khi nào điều chỉnh</div>${L(C.adjust)}<div class="sec">An toàn</div><ul>${C.safety.map(x=>`<li class="pwarn">${esc(x)}</li>`).join('')}</ul></details></section>`}
+/* Chọn chương trình bằng thẻ ảnh (kiểu app tập luyện): giáo án mới nhất đứng đầu */
+const LVLS={new:'Mới tập',int:'Trung cấp',adv:'Nâng cao',comp:'Thi đấu'};
+function progCards(cur){const ids=['split6',...NDP.FAMLIST.map(([k])=>k).filter(k=>k!=='split6')],
+  im=k=>{const S=NDP.FAM[k].ses(0,{});const f=S[NDP.FAM[k].order(0)[0]];return f.b[0].ex[0]},
+  card=(k,n,sub,img,tag)=>`<button type="button" class="fo-pc${cur===k?' on':''}" data-pfam="${k}" aria-pressed="${cur===k}"><span class="fo-im" style="background-image:url(ex/${img}_1.jpg)"></span>${tag?`<em>${tag}</em>`:''}<b>${esc(n)}</b><small>${esc(sub)}</small></button>`;
+  return `<div class="fo-row"><span class="fo-rt">Chọn chương trình</span></div><div class="fo-pcs" role="group" aria-label="Chương trình tập">${ids.map(k=>{const F=NDP.FAM[k];return card(k,F.n,F.days+' buổi/tuần · '+F.lvl.map(l=>LVLS[l]).join(' / '),im(k),k==='split6'?'Mới':'')}).join('')}${card('','Nạp Đốt tự xếp','Theo thể trạng & giai đoạn','sq','')}</div>`}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-pfam]');if(!c)return;PV=PV||progDefaults();const f=c.dataset.pfam;PV.fam=f||undefined;PV.wd=PV.fam?NDP.FAM[PV.fam].wd.slice():undefined;if(PV.fam&&PV.fam==='split6'){if(PV.lvl==='new')PV.lvl='int';PV.ph='cut'}renderGym()});
 function progHTML(){if(!window.NDP)return '';const pr=st.get('prog',null),e=prof?energy():null;
   const safe=e&&e.special?`<div class="safe">Bạn đang ở chế độ an toàn (sàng lọc sức khoẻ). Hãy hỏi bác sĩ/chuyên gia trước khi dùng giáo án nâng cao, cắt nét hay chuẩn bị thi đấu.</div>`:'';
   const tq=`<details class="gx-dis"><summary><span>Kỹ thuật nâng cao</span><small>siêu hiệp · mini-set · FST-7</small></summary>${Object.entries(NDP.TQ).filter(([k])=>k!=='std').map(([k,t])=>`<p><span class="tqt tq-${k}">${esc(t.s)}</span> ${esc(t.d)}</p>`).join('')}<p class="hint">Kỹ thuật cường độ cao chỉ dùng ở bài máy, cáp, tạ đơn — không dùng cho squat, deadlift, đẩy ngực/vai và chèo tạ đòn. Tối đa 1–2 bài mỗi buổi.</p></details>`;
@@ -1066,7 +1109,7 @@ function progHTML(){if(!window.NDP)return '';const pr=st.get('prog',null),e=prof
     const today=dkey(new Date()),pd=PDAY||day,isLog=pd===day,{P,x,rd}=progOnR(pr,pd),g=isLog?G0():null,wo=NDP.weeksOut(pr.contest,pd);
     const rel=k=>k===today?'Hôm nay':k===addDayK(today,1)?'Ngày mai':k===addDayK(today,-1)?'Hôm qua':longD(k);
     const mon=addDayK(pd,-((dowOf(pd)+6)%7));
-    const strip=[0,1,2,3,4,5,6].map(i=>{const k=addDayK(mon,i),s1=progOn(pr,k).x,mv=!!(pr.ov&&k in pr.ov);return `<button class="gx-d${k===pd?' on':''}${k===today?' now':''}${s1?' has':''}${mv?' mv':''}" data-pday="${k}" aria-pressed="${k===pd}" aria-label="${rel(k)}${s1?': '+esc(s1.s.name):': nghỉ'}${mv?' (đã dời)':''}"><small>${dowVN[dowOf(k)]}</small><b>${+k.slice(8)}</b><i></i></button>`}).join('');
+    const strip=[0,1,2,3,4,5,6].map(i=>{const k=addDayK(mon,i),s1=progOn(pr,k).x,mv=!!(pr.ov&&k in pr.ov);return `<button class="gx-d fo-d${k===pd?' on':''}${k===today?' now':''}${s1?' has':''}${mv?' mv':''}" data-pday="${k}" aria-pressed="${k===pd}" aria-label="${rel(k)}${s1?': '+esc(s1.s.name):': nghỉ'}${mv?' (đã dời)':''}"><span class="fo-im"${s1?` style="background-image:url(ex/${esc(s1.s.blocks[0].ex[0])}_0.jpg)"`:''}></span><span class="fo-dt"><small>${k===today?'Nay':dowVN[dowOf(k)]}</small><b>${+k.slice(8)}</b></span><span class="fo-nm">${s1?esc(s1.s.short):'Nghỉ'}</span><i></i></button>`}).join('');
     const nSets=x?x.s.blocks.reduce((t,b)=>t+(b.tq==='mini'?1:b.sets)*b.ex.length,0):0,nEx=x?x.s.blocks.reduce((t,b)=>t+b.ex.length,0):0;
     const mine=g&&x?g.ex.filter(e=>e.pg===x.s.code):[],loaded=mine.length>0,doneS=mine.reduce((t,e)=>t+e.s.filter(r=>r[1]>0&&!r[3]).length,0),totS=mine.reduce((t,e)=>t+e.s.filter(r=>!r[3]).length,0),fin=loaded&&totS>0&&doneS>=totS;
     let nx=null;for(let i=1;i<=14&&!nx;i++){const k=addDayK(pd,i),s1=progOn(pr,k).x;if(s1)nx={k,s:s1.s}}
@@ -1079,13 +1122,13 @@ function progHTML(){if(!window.NDP)return '';const pr=st.get('prog',null),e=prof
     const weekMoved=pr.ov&&[0,1,2,3,4,5,6].some(i=>addDayK(mon,i) in pr.ov);
     return `<section class="gx-hero">
     <div class="gx-top"><span class="gx-eyebrow">${esc(P.title)}</span><button class="gx-link" id="pgChange">Đổi giáo án</button></div>
-    <div class="gx-strip" role="group" aria-label="Lịch tập tuần">${strip}</div>
-    <div class="gx-sess"><span class="gx-when">${rel(pd)}${isLog?'':' · xem trước'}${x&&x.moved?' · đã dời':''}${P.deload?' · tuần giảm tải':''}${wo!=null&&wo>0?' · còn '+wo+' tuần tới ngày thi':''}</span>
+    <div class="gx-strip fo-strip" role="group" aria-label="Lịch tập tuần">${strip}</div>
+    <div class="gx-sess"><div class="fo-cov${x?'':' rest'}"${x?` style="background-image:url(ex/${esc(x.s.blocks[0].ex[0])}_1.jpg)"`:''}><span class="gx-when">${rel(pd)}${isLog?'':' · xem trước'}${x&&x.moved?' · đã dời':''}${P.deload?' · tuần giảm tải':''}${wo!=null&&wo>0?' · còn '+wo+' tuần tới ngày thi':''}</span>
+    ${x?`<h2>${esc(x.s.name)}${x.s.light?' <small class="gx-lt">nhẹ</small>':''}</h2><div class="fo-chips"><span>⏱ ${Math.round(nSets*2.5+8)} phút</span><span>${nEx} bài</span><span>${nSets} hiệp</span><span>RIR ${P.rir}</span></div>`:`<h2>Nghỉ & phục hồi</h2><p class="gx-meta">${movedTo?'Buổi tập ngày này đã dời sang '+movedTo+'. ':''}Đi bộ ${esc(P.cardio.steps)} bước, giãn cơ nhẹ${P.ph==='prep'||P.ph==='peak'?', tập dáng 15–30 phút':''}</p>`}</div>
     ${x&&rd&&rd.level!=='normal'&&!(g&&g.full)?`<div class="gx-rd ${rd.level}"><b>${rd.level==='rest'?'Nên nghỉ hoặc tập rất nhẹ':'Buổi nhẹ hôm nay'}</b><span>${esc(rd.why.join(' · '))} → đã bớt 1 hiệp mỗi bài, RIR +1, bỏ top set và kỹ thuật kiệt sức.${rd.level==='rest'?' Tốt nhất: dời buổi sang ngày mai, hôm nay đi bộ nhẹ.':''}</span><button class="gx-link" data-pfull="1">Tập bản đầy đủ</button></div>`:''}
     ${x&&rd&&g&&g.full&&rd.level!=='normal'?`<p class="hint" style="margin:0 0 6px">Đang tập bản đầy đủ dù phục hồi chưa tốt. <button class="gx-link" data-pfull="0">Về buổi nhẹ</button></p>`:''}
-    ${x?`<h2>${esc(x.s.name)}${x.s.light?' <small class="gx-lt">nhẹ</small>':''}</h2><p class="gx-meta">${nEx} bài · ${nSets} hiệp · khoảng ${Math.round(nSets*2.5+8)} phút · RIR ${P.rir}</p>`:`<h2>Nghỉ & phục hồi</h2><p class="gx-meta">${movedTo?'Buổi tập ngày này đã dời sang '+movedTo+'. ':''}Đi bộ ${esc(P.cardio.steps)} bước, giãn cơ nhẹ${P.ph==='prep'||P.ph==='peak'?', tập dáng 15–30 phút':''}</p>`}
     ${loaded?`<div class="gx-pr" role="progressbar" aria-valuemin="0" aria-valuemax="${totS}" aria-valuenow="${doneS}"><i style="width:${totS?Math.round(doneS/totS*100):0}%"></i></div><p class="gx-meta">${fin?'Hoàn thành buổi tập ✓':doneS+' / '+totS+' hiệp đã ghi'}</p>`:''}
-    <div class="gx-cta">${x&&isLog&&!loaded?`<button class="btn" id="pgLoad">Bắt đầu buổi tập</button>`:''}
+    <div class="gx-cta">${x&&isLog&&!loaded?`<button class="btn fo-go" id="pgLoad"><span class="fo-play" aria-hidden="true">▶</span>Bắt đầu buổi tập</button>`:''}
     ${nx?`<button class="btn${fin||!x||!isLog?'':' alt'} gx-next" data-pday="${nx.k}"><span>${fin?'Buổi tiếp theo':nxL}</span><b>${esc(nx.s.name)}</b><span aria-hidden="true">›</span></button>`:''}
     ${canMv?`<div class="gx-mv"><button class="btn alt" data-pmove="${pd}">Dời buổi này sang ${pnL}</button>${xn?`<button class="gx-link" data-pswapn="${pd}">Đổi chỗ với buổi ${pnL} (${esc(xn.s.short)})</button>`:''}</div>`:''}
     ${weekMoved?`<button class="gx-link gx-back" data-preset="${mon}">↺ Trả lịch tuần này về mặc định</button>`:''}
@@ -1098,7 +1141,7 @@ function progHTML(){if(!window.NDP)return '';const pr=st.get('prog',null),e=prof
   const o=PV||progDefaults(),sel=(id,L,v)=>`<select class="sel" id="${id}">${L.map(([k,l])=>`<option value="${k}" ${String(k)===String(v)?'selected':''}>${esc(l)}</option>`).join('')}</select>`;
   const P=NDP.build({...o,days:o.wd&&NDP.validDays(o.wd.length)?o.wd.length:o.days,week:0,cutWeek:0,w:prof&&prof.w||0,tm:o.fam?tmAuto():undefined,weeksOut:NDP.weeksOut(o.contest,day)});
   return `<section class="gx-hero prog"><div class="gx-top"><span class="gx-eyebrow">Giáo án cá nhân</span></div><h2 class="gx-h2">Tạo giáo án theo thể trạng</h2>${safe}
-  <label class="fl full" style="margin-bottom:10px">Loại giáo án${sel('pgF',[['','Nạp Đốt — tự xếp theo thể trạng & giai đoạn'],...NDP.FAMLIST.map(([k,n])=>[k,n+' · '+NDP.FAM[k].days+' buổi · '+NDP.FAM[k].lvl.map(l=>({new:'mới',int:'trung cấp',adv:'nâng cao',comp:'thi đấu'})[l]).join('/')])],o.fam||'')}</label>
+  ${progCards(o.fam||'')}
   <div class="pgrid pgsel"><label class="fl">Thể trạng${sel('pgB',NDP.BODY,o.body)}</label><label class="fl">Trình độ${sel('pgL',NDP.LVL,o.lvl)}</label>
   <label class="fl">Giai đoạn${sel('pgP',NDP.phases(o.lvl),o.ph)}</label>
   ${o.ph==='cut'&&!o.fam?`<label class="fl full">Thời gian cắt nét${sel('pgCL',NDP.CUTLEN.map(n=>[n,n+' tuần'+(n===8?' (cần giảm ít, ~3–5 kg)':n===12?' (phổ biến)':' (cần giảm nhiều)')]),o.cutLen||12)}</label>`:''}<div class="fl full">${wdPick(o.wd||(o.fam?P.wdays:NDP.WDAYS[P.days]),o.lvl,'wd',o.fam?P.days:0)}</div>${o.ph==='prep'||o.ph==='peak'?`<label class="fl full">Ngày thi đấu<input class="sel" id="pgC" type="date" value="${esc(o.contest||'')}"></label>`:''}</div>

@@ -182,3 +182,14 @@ test('phục hồi: mức buổi nhẹ/nghỉ theo check-in; buổi nhẹ bớt 
   assert.ok(L.blocks.reduce((t, b) => t + b.sets, 0) < S.blocks.reduce((t, b) => t + b.sets, 0));
   assert.notEqual(S.blocks[0].tq, 'std', 'bản gốc không bị sửa');
 });
+
+test('split 6 buổi: đúng lịch T2–T7, mỗi nhóm cơ chính 10–16 hiệp/tuần', () => {
+  const g = NDP.build({ fam: 'split6', lvl: 'int', body: 'avg', ph: 'cut' });
+  assert.deepEqual(g.wdays, [1, 2, 3, 4, 5, 6]);
+  assert.deepEqual(g.sessions.map(s => s.name), ['Ngực + tay sau', 'Lưng + tay trước', 'Chân + bụng (squat)', 'Vai + tay', 'Ngực + lưng', 'Chân + bụng (mông – đùi sau)']);
+  const M = { chest: ['bench', 'incl', 'fly', 'dbb', 'mcp'], back: ['pull', 'bbr', 'scr', 'lpd', 'dbr'], quad: ['sq', 'lp', 'hack', 'bss', 'lext'] };
+  for (const [m, ks] of Object.entries(M)) {
+    const n = g.sessions.reduce((t, s) => t + s.blocks.reduce((u, b) => u + b.ex.filter(k => ks.includes(k)).length * b.sets, 0), 0);
+    assert.ok(n >= 10 && n <= 16, `${m}: ${n} hiệp`);
+  }
+});
