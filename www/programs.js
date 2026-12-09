@@ -294,6 +294,17 @@
         const lg = { n: 'Arnold — Chân', sh: 'Chân', w: 'Khởi động 8 phút + 3–4 hiệp tăng dần squat.', b: [B('std', ['sq'], 5, '8–12', 150, 2), B('std', ['lun'], 4, '10–12', 90, 2), B('ss', ['lext', 'lcurl'], 3, '12', 60, 1), B('std', ['rdl'], 3, '10', 120, 2), B('std', ['calf'], 5, '12–15', 45, 1), B('std', ['hlr'], 3, '12–15', 45, 1)] };
         return { CB: cb, SA: sa, LG: lg, CB2: Object.assign({}, cb, { sh: 'Ngực–lưng 2' }), SA2: Object.assign({}, sa, { sh: 'Vai–tay 2' }), LG2: Object.assign({}, lg, { sh: 'Chân 2' }) }; },
       order: () => ['CB', 'SA', 'LG', 'CB2', 'SA2', 'LG2'] },
+    split6: { n: 'Split 6 buổi — giữ cơ, cắt nét', by: 'Lịch của bạn', lvl: ['int', 'adv'], days: 6, wd: [1, 2, 3, 4, 5, 6],
+      d: 'T2 Ngực + tay sau · T3 Lưng + tay trước · T4 Chân + bụng · T5 Vai + tay · T6 Ngực + lưng · T7 Chân + bụng · CN nghỉ, đi bộ nhẹ. Giữ cơ, tăng tiêu hao và cải thiện tỷ lệ vai – eo.',
+      prog: ['Mỗi nhóm cơ khoảng 10–16 hiệp hiệu quả mỗi tuần; mỗi bài 3–4 hiệp, 8–15 lần.', 'Giữ mức tạ tương đối nặng khi ăn thiếu — không chuyển sang tạ nhẹ nhiều lần, đó là cách giữ cơ.', 'Đủ số lần trên ở mọi hiệp thì tăng tạ nhỏ nhất (double progression). Dừng còn 1–2 lần, không tập tới kiệt sức ở bài đa khớp.', 'Chủ nhật nghỉ, đi bộ nhẹ 30–45 phút. Tụt sức 2 tuần liền → giảm tải 1 tuần.'],
+      ses: () => ({
+        CT: { n: 'Ngực + tay sau', sh: 'Ngực–tay sau', w: 'Khởi động vai 5 phút + 2–3 hiệp tăng dần đẩy ngực.', b: [B('std', ['bench'], 4, '6–10', 150, 2), B('std', ['incl'], 3, '8–12', 120, 2), B('std', ['fly'], 3, '12–15', 60, 1), B('std', ['dips'], 3, '8–12', 90, 2), B('std', ['pd'], 3, '10–15', 60, 1), B('std', ['ohe'], 3, '12–15', 60, 1)] },
+        BB: { n: 'Lưng + tay trước', sh: 'Lưng–tay trước', w: 'Khởi động 5 phút + 2 hiệp nhẹ kéo xà / kéo cáp.', b: [B('std', ['pull'], 4, '6–10', 120, 2), B('std', ['bbr'], 3, '8–10', 120, 2), B('std', ['scr'], 3, '10–12', 90, 1), B('std', ['bbc'], 3, '8–12', 75, 1), B('std', ['ham'], 3, '10–12', 60, 1)] },
+        LA: { n: 'Chân + bụng (squat)', sh: 'Chân–bụng', w: 'Khởi động 8 phút + 3–4 hiệp tăng dần squat.', b: [B('std', ['sq'], 4, '6–10', 180, 2), B('std', ['rdl'], 3, '8–10', 150, 2), B('std', ['lp'], 3, '10–12', 120, 1), B('std', ['lcurl'], 3, '10–15', 75, 1), B('std', ['calf'], 4, '10–15', 45, 1), B('ss', ['hlr', 'plank'], 3, '10–15 / 30–45 giây', 45, 1)] },
+        SA: { n: 'Vai + tay', sh: 'Vai–tay', w: 'Khởi động vai 5 phút + 2 hiệp nhẹ.', b: [B('std', ['ohp'], 4, '6–10', 150, 2), B('std', ['lat'], 4, '12–15', 60, 1), B('std', ['rdf'], 3, '12–15', 60, 1), B('std', ['fp'], 3, '15', 45, 1), B('ss', ['dbc', 'sk'], 3, '10–12', 75, 1)] },
+        CB: { n: 'Ngực + lưng', sh: 'Ngực–lưng', w: 'Khởi động vai 5 phút + 2 hiệp tăng dần.', b: [B('std', ['dbb'], 3, '8–12', 120, 2), B('std', ['dbr'], 3, '8–12', 90, 2), B('ss', ['mcp', 'lpd'], 3, '10–12', 75, 1), B('std', ['fp'], 3, '15', 45, 1), B('std', ['cc'], 3, '12–15', 45, 1)] },
+        LB: { n: 'Chân + bụng (mông – đùi sau)', sh: 'Chân–bụng 2', w: 'Khởi động 8 phút + 2–3 hiệp nhẹ.', b: [B('std', ['hack'], 3, '8–12', 150, 2), B('std', ['bss'], 3, '10–12', 90, 2), B('std', ['ht'], 3, '8–12', 120, 2), B('std', ['lext'], 3, '12–15', 60, 1), B('std', ['lcurl'], 3, '12–15', 60, 1), B('std', ['calf'], 4, '12–15', 45, 1), B('ss', ['cc', 'abw'], 3, '12–15 / 8–12', 45, 1)] } }),
+      order: () => ['CT', 'BB', 'LA', 'SA', 'CB', 'LB'] },
   };
   const FAMLIST = Object.keys(FAM).map(k => [k, FAM[k].n]);
   function buildFam(o) {
