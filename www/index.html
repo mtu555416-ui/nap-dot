@@ -558,6 +558,8 @@ details.src{margin:18px 0 8px}details.src>summary{color:var(--mut);font-weight:5
 .fo-pc em{position:absolute;top:8px;left:8px;font-style:normal;font-size:11px;font-weight:800;color:#fff;background:var(--g);padding:3px 8px;border-radius:999px}
 .fo-pc.on{box-shadow:0 0 0 3px var(--g)}
 @media (prefers-reduced-motion:reduce){.fo-strip,.fo-pcs{scroll-behavior:auto}}
+.gx-mk{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 12px;margin:0 0 12px;border-radius:16px;background:color-mix(in srgb,#f59e0b 14%,var(--panel));box-shadow:0 0 0 1px color-mix(in srgb,#f59e0b 35%,transparent) inset}
+.gx-mk span{display:flex;flex-direction:column;min-width:0}.gx-mk small{font-size:12px;color:var(--mut);font-weight:600}.gx-mk b{font-size:14.5px;line-height:1.3}.gx-mk .btn{flex:none;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1120,17 +1122,24 @@ function progHTML(){if(!window.NDP)return '';const pr=st.get('prog',null),e=prof
     const pn=addDayK(pd,1),xn=progOn(pr,pn).x,canMv=x&&pd>=today&&!(isLog&&loaded);
     const pnL=pn===tmr?'ngày mai':pn===today?'hôm nay':dShort(pn);
     const movedTo=!x&&pr.ov&&pr.ov[pd]===-1?(()=>{const t=NDP.nextOn(P.wdays,pr.ov,pd);return t?(t.k===tmr?'ngày mai':dShort(t.k)):''})():'';
+    // Tập bù: buổi đã bỏ lỡ gần đây (chưa ghi hiệp nào) có thể đưa vào hôm nay
+    const didLog=(k,code)=>{const g1=(days[k]||{}).g;return !!(g1&&g1.ex.some(e=>e.pg===code&&e.s.some(r=>r[1]>0)))};
+    const missedOn=k=>{if(k>=today||(pr.start&&k<pr.start)||k<addDayK(today,-6))return null;const s1=progOn(pr,k).x;return s1&&!didLog(k,s1.s.code)?s1:null};
+    const tG=(days[today]||{}).g,todayBusy=!!(tG&&tG.ex.some(e=>e.pg&&e.s.some(r=>r[1]>0)));
+    let mk=null;if(!todayBusy&&!(pr.ov&&today in pr.ov))for(let i=1;i<=3&&!mk;i++){const k=addDayK(today,-i),s1=missedOn(k);if(s1)mk={k,s:s1.s}}
+    const pdMiss=!todayBusy&&pd<today?missedOn(pd):null;
     const weekMoved=pr.ov&&[0,1,2,3,4,5,6].some(i=>addDayK(mon,i) in pr.ov);
     return `<section class="gx-hero">
     <div class="gx-top"><span class="gx-eyebrow">${esc(P.title)}</span><button class="gx-link" id="pgChange">Đổi giáo án</button></div>
     <div class="gx-strip fo-strip" role="group" aria-label="Lịch tập tuần">${strip}</div>
-    <div class="gx-sess"><div class="fo-cov${x?'':' rest'}"${x?` style="background-image:url(ex/${esc(x.s.blocks[0].ex[0])}_1.jpg)"`:''}><span class="gx-when">${rel(pd)}${isLog?'':' · xem trước'}${x&&x.moved?' · đã dời':''}${P.deload?' · tuần giảm tải':''}${wo!=null&&wo>0?' · còn '+wo+' tuần tới ngày thi':''}</span>
+    <div class="gx-sess">${mk&&isLog&&pd===today?`<div class="gx-mk"><span><small>${rel(mk.k)} bạn chưa tập</small><b>${esc(mk.s.name)}</b></span><button class="btn sm" data-pmakeup="${mk.k}">Tập bù hôm nay</button></div>`:''}<div class="fo-cov${x?'':' rest'}"${x?` style="background-image:url(ex/${esc(x.s.blocks[0].ex[0])}_1.jpg)"`:''}><span class="gx-when">${rel(pd)}${isLog?'':' · xem trước'}${x&&x.moved?' · đã dời':''}${P.deload?' · tuần giảm tải':''}${wo!=null&&wo>0?' · còn '+wo+' tuần tới ngày thi':''}</span>
     ${x?`<h2>${esc(x.s.name)}${x.s.light?' <small class="gx-lt">nhẹ</small>':''}</h2><div class="fo-chips"><span>⏱ ${Math.round(nSets*2.5+8)} phút</span><span>${nEx} bài</span><span>${nSets} hiệp</span><span>RIR ${P.rir}</span></div>`:`<h2>Nghỉ & phục hồi</h2><p class="gx-meta">${movedTo?'Buổi tập ngày này đã dời sang '+movedTo+'. ':''}Đi bộ ${esc(P.cardio.steps)} bước, giãn cơ nhẹ${P.ph==='prep'||P.ph==='peak'?', tập dáng 15–30 phút':''}</p>`}</div>
     ${x&&rd&&rd.level!=='normal'&&!(g&&g.full)?`<div class="gx-rd ${rd.level}"><b>${rd.level==='rest'?'Nên nghỉ hoặc tập rất nhẹ':'Buổi nhẹ hôm nay'}</b><span>${esc(rd.why.join(' · '))} → đã bớt 1 hiệp mỗi bài, RIR +1, bỏ top set và kỹ thuật kiệt sức.${rd.level==='rest'?' Tốt nhất: dời buổi sang ngày mai, hôm nay đi bộ nhẹ.':''}</span><button class="gx-link" data-pfull="1">Tập bản đầy đủ</button></div>`:''}
     ${x&&rd&&g&&g.full&&rd.level!=='normal'?`<p class="hint" style="margin:0 0 6px">Đang tập bản đầy đủ dù phục hồi chưa tốt. <button class="gx-link" data-pfull="0">Về buổi nhẹ</button></p>`:''}
     ${loaded?`<div class="gx-pr" role="progressbar" aria-valuemin="0" aria-valuemax="${totS}" aria-valuenow="${doneS}"><i style="width:${totS?Math.round(doneS/totS*100):0}%"></i></div><p class="gx-meta">${fin?'Hoàn thành buổi tập ✓':doneS+' / '+totS+' hiệp đã ghi'}</p>`:''}
     <div class="gx-cta">${x&&isLog&&!loaded?`<button class="btn fo-go" id="pgLoad"><span class="fo-play" aria-hidden="true">▶</span>Bắt đầu buổi tập</button>`:''}
     ${nx?`<button class="btn${fin||!x||!isLog?'':' alt'} gx-next" data-pday="${nx.k}"><span>${fin?'Buổi tiếp theo':nxL}</span><b>${esc(nx.s.name)}</b><span aria-hidden="true">›</span></button>`:''}
+    ${pdMiss?`<button class="btn fo-go" data-pmakeup="${pd}"><span class="fo-play" aria-hidden="true">↻</span>Tập bù buổi này hôm nay</button>`:''}
     ${canMv?`<div class="gx-mv"><button class="btn alt" data-pmove="${pd}">Dời buổi này sang ${pnL}</button>${xn?`<button class="gx-link" data-pswapn="${pd}">Đổi chỗ với buổi ${pnL} (${esc(xn.s.short)})</button>`:''}</div>`:''}
     ${weekMoved?`<button class="gx-link gx-back" data-preset="${mon}">↺ Trả lịch tuần này về mặc định</button>`:''}
     ${isLog?'':`<button class="gx-link gx-back" data-pday="${day}">‹ Về ${day===today?'hôm nay':'ngày đang ghi'}</button>`}</div></div>
@@ -1162,6 +1171,10 @@ document.addEventListener('click',e=>{
   const cr=e.target.closest('[data-cutrate]');
   if(cr){if(!prof)return;const old=prof.rate,r=+cr.dataset.cutrate;prof.rate=r;st.set('prof',prof);plan=null;renderGym();
     toast('Hồ sơ: '+(r?String(r).replace('.',',')+'% cân nặng/tuần':'giữ cân')+' — mục tiêu kcal đã cập nhật',()=>{prof.rate=old;st.set('prof',prof);plan=null;renderGym()});return}
+  const mkb=e.target.closest('[data-pmakeup]');
+  if(mkb){const pr=st.get('prog',null);if(!pr)return;const from=mkb.dataset.pmakeup,today=dkey(new Date()),cur=progOn(pr,from).x;if(!cur)return;
+    const old=pr.ov?{...pr.ov}:null,busy=!!progOn(pr,today).x,o=NDP.makeup(progBuild(pr,today).wdays,pr.ov,from,today);
+    PDAY=null;progSaveOv(pr,o,'Hôm nay tập bù: '+cur.s.name+(busy?' · các buổi sau lùi 1 ngày':''),old);window.scrollTo({top:0,behavior:'smooth'});return}
   const mvb=e.target.closest('[data-pmove],[data-pswapn],[data-preset]');
   if(mvb){const pr=st.get('prog',null);if(!pr)return;const wd=progBuild(pr,day).wdays,old=pr.ov?{...pr.ov}:null;
     if(mvb.dataset.preset){const mon=mvb.dataset.preset,o={...(pr.ov||{})};for(let i=0;i<7;i++)delete o[addDayK(mon,i)];progSaveOv(pr,o,'Đã trả lịch tuần này về mặc định',old);return}

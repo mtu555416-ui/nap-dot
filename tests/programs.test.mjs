@@ -193,3 +193,19 @@ test('split 6 buổi: đúng lịch T2–T7, mỗi nhóm cơ chính 10–16 hi�
     assert.ok(n >= 10 && n <= 16, `${m}: ${n} hiệp`);
   }
 });
+
+test('tập bù: buổi hôm qua vào hôm nay, hôm qua thành nghỉ, không mất buổi nào', () => {
+  const wd = [1, 3, 5]; // T2, T4, T6
+  // T2 7/12 bỏ lỡ → bù vào T3 8/12 (ngày nghỉ)
+  let o = NDP.makeup(wd, {}, '2026-12-07', '2026-12-08');
+  assert.equal(NDP.idxOn(wd, o, '2026-12-07'), -1);
+  assert.equal(NDP.idxOn(wd, o, '2026-12-08'), 0);
+  assert.equal(NDP.idxOn(wd, o, '2026-12-09'), 1);
+  // T2 bỏ lỡ → bù vào T4 (đang có buổi 1): buổi 1 lùi sang T5 (nghỉ), T6 giữ buổi 2
+  o = NDP.makeup(wd, {}, '2026-12-07', '2026-12-09');
+  assert.deepEqual(['2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11'].map(k => NDP.idxOn(wd, o, k)), [-1, -1, 0, 1, 2]);
+  // lịch 6 buổi: bù dồn tới CN
+  const w6 = [1, 2, 3, 4, 5, 6];
+  o = NDP.makeup(w6, {}, '2026-12-08', '2026-12-09');
+  assert.deepEqual(['2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13'].map(k => NDP.idxOn(w6, o, k)), [-1, 1, 2, 3, 4, 5]);
+});
