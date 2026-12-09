@@ -468,9 +468,25 @@
     o[k] = b; o[n] = a;
     return cleanOv(wdays, o);
   }
+  /* Tập bù: đưa buổi của ngày đã bỏ lỡ (from) vào ngày to (thường là hôm nay).
+     Ngày from thành nghỉ. Nếu ngày to đã có buổi, buổi đó và các buổi sau lùi 1 ngày tới khi gặp ngày nghỉ — không buổi nào bị mất. */
+  function makeup(wdays, ov, from, to) {
+    const o = Object.assign({}, ov || {});
+    let carry = idxOn(wdays, o, from);
+    if (carry < 0 || to <= from) return cleanOv(wdays, o);
+    o[from] = -1;
+    let d = to;
+    for (let step = 0; step < 14; step++) {
+      const cur = idxOn(wdays, o, d);
+      o[d] = carry;
+      if (cur < 0) break;
+      carry = cur; d = addK(d, 1);
+    }
+    return cleanOv(wdays, o);
+  }
   /* Ngày gần nhất (sau k, tối đa 14 ngày) có buổi tập: {k, i} hoặc null */
   function nextOn(wdays, ov, k) { for (let j = 1; j <= 14; j++) { const d = addK(k, j), i = idxOn(wdays, ov, d); if (i >= 0) return { k: d, i }; } return null; }
   const api = { PAIN, applyPain, lighten, readinessLevel, FAM, FAMLIST, buildFam, CUTLEN, CB, CUTPLAN, cutCode, cutRate, weekNo, TQ, HEAVY, DAY, WDAYS, BODY, LVL, PH, WEEK, DAYS_ALL, validDays, phases, dayOptions, build, sessionFor, weekIndex, weeksOut, lab,
-    addK, dowK, idxOn, sessionOn, cleanOv, postpone, swapNext, nextOn };
+    addK, dowK, idxOn, sessionOn, cleanOv, postpone, swapNext, makeup, nextOn };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.NDP = api;
 })(typeof window !== 'undefined' ? window : globalThis);
