@@ -21,7 +21,7 @@
     fst7: { n: 'FST-7', s: 'FST-7', d: 'Bài cuối của nhóm cơ: 7 hiệp × 8–12 lần, nghỉ chỉ 30–45 giây, giữ căng cơ, uống nước và giãn cơ nhẹ giữa các hiệp. Mục tiêu bơm máu tối đa. Chọn máy/cáp, tạ vừa phải — hiệp 6–7 có thể phải giảm tạ.' },
   };
   // Bài không bao giờ áp kỹ thuật cường độ cao
-  const HEAVY = ['sq', 'fsq', 'dl', 'rdl', 'bench', 'ohp', 'bbr', 'ht'];
+  const HEAVY = ['sq', 'fsq', 'dl', 'rdl', 'bench', 'ohp', 'bbr', 'ht', 'sumo', 'tbdl', 'rkp', 'gm', 'dbench', 'smb'];
   // Khối: [kỹ thuật, [mã bài], hiệp, lần, nghỉ (giây)]
   const DAY = {
     FA: { sh: 'Toàn A', n: 'Toàn thân A', w: 'Khởi động 5–8 phút + 2 hiệp nhẹ bài đầu.', b: [
@@ -161,17 +161,17 @@
      Nguyên tắc phục hồi: tránh động tác làm đau tăng; được tập nếu đau ≤ 3/10 khi tập và không tăng sau 24 giờ.
      Danh sách thay thế theo thứ tự ưu tiên; bỏ qua bài đã có trong cùng khối hoặc cũng bị tránh. */
   const PAIN = {
-    shoulder: { n: 'Vai', avoid: { ohp: ['lat', 'fp', 'rdf'], dbsp: ['lat', 'fp', 'rdf'], bench: ['mcp', 'dbb'], incl: ['mcp', 'dbb'], dips: ['pd', 'mcp'], fly: ['mcp', 'pd'], sk: ['pd', 'ham'], ohe: ['pd', 'ham'], pull: ['lpd', 'scr'], cgb: ['pd', 'mcp'], push: ['mcp', 'pd'] },
+    shoulder: { n: 'Vai', avoid: { arn: ['lat', 'fp'], msp: ['lat', 'fp'], uro: ['lat', 'rdf'], idb: ['mcp', 'dbb'], smb: ['mcp', 'dbb'], dbench: ['mcp', 'dbb'], bdip: ['pd', 'mcp'], dpush: ['mcp', 'pd'], wpu: ['lpd', 'scr'], chin: ['lpd', 'scr'], stp: ['pd', 'ham'], pov: ['scr', 'lpd'], ifly: ['mcp', 'pd'], cco: ['mcp', 'pd'], ohp: ['lat', 'fp', 'rdf'], dbsp: ['lat', 'fp', 'rdf'], bench: ['mcp', 'dbb'], incl: ['mcp', 'dbb'], dips: ['pd', 'mcp'], fly: ['mcp', 'pd'], sk: ['pd', 'ham'], ohe: ['pd', 'ham'], pull: ['lpd', 'scr'], cgb: ['pd', 'mcp'], push: ['mcp', 'pd'] },
       tip: 'Đẩy và kéo trong tầm không đau, khuỷu tay khép ~45°, tránh đưa tay qua đầu. Thêm kéo cáp lên mặt nhẹ để khởi động vai.' },
-    elbow: { n: 'Khuỷu tay', avoid: { sk: ['pd', 'mcp'], ohe: ['pd', 'mcp'], bbc: ['ham', 'dbc'], prc: ['ham', 'dbc'], dips: ['pd', 'mcp'], cgb: ['mcp', 'pd'], pull: ['lpd', 'scr'] },
+    elbow: { n: 'Khuỷu tay', avoid: { stp: ['pd', 'mcp'], cgez: ['mcp', 'pd'], bdip: ['pd', 'mcp'], spc: ['ham', 'dbc'], cpc: ['ham', 'dbc'], wpu: ['lpd', 'scr'], chin: ['lpd', 'scr'], sk: ['pd', 'mcp'], ohe: ['pd', 'mcp'], bbc: ['ham', 'dbc'], prc: ['ham', 'dbc'], dips: ['pd', 'mcp'], cgb: ['mcp', 'pd'], pull: ['lpd', 'scr'] },
       tip: 'Tránh khóa khớp khuỷu mạnh, dùng tay cầm trung tính (cuốn búa), giảm tạ bài tay 30–50%.' },
-    wrist: { n: 'Cổ tay', avoid: { bench: ['mcp', 'dbb'], push: ['mcp', 'dbb'], bbc: ['ham', 'dbc'], fsq: ['gob', 'lp'], cgb: ['mcp', 'pd'], ohp: ['dbsp', 'lat'], sk: ['pd', 'ohe'], prc: ['ham', 'dbc'] },
+    wrist: { n: 'Cổ tay', avoid: { ezc: ['ham', 'dbc'], rbc: ['ham', 'dbc'], dpush: ['mcp', 'pd'], cgez: ['mcp', 'pd'], smb: ['mcp', 'dbb'], bench: ['mcp', 'dbb'], push: ['mcp', 'dbb'], bbc: ['ham', 'dbc'], fsq: ['gob', 'lp'], cgb: ['mcp', 'pd'], ohp: ['dbsp', 'lat'], sk: ['pd', 'ohe'], prc: ['ham', 'dbc'] },
       tip: 'Giữ cổ tay thẳng, ưu tiên tạ đơn tay cầm trung tính và máy; có thể dùng băng cổ tay.' },
-    lowback: { n: 'Lưng dưới', avoid: { dl: ['ht', 'lcurl'], rdl: ['lcurl', 'ht'], bbr: ['scr', 'dbr'], tbr: ['scr', 'dbr'], sq: ['hack', 'lp'], fsq: ['hack', 'lp'], gob: ['lp', 'hack'], ohp: ['dbsp', 'lat'], bext: ['ht', 'lcurl'], lun: ['lp', 'lext'], abw: ['plank', 'cc'] },
+    lowback: { n: 'Lưng dưới', avoid: { sumo: ['ht', 'lcurl'], tbdl: ['ht', 'lcurl'], rkp: ['scr', 'lpd'], gm: ['lcurl', 'ht'], sldl: ['lcurl', 'ht'], rgr: ['scr', 'dbr'], smsq: ['hack', 'lp'], dsq: ['lp', 'hack'], plie: ['lp', 'hack'], shr: ['fp', 'rdf'], dlun: ['lp', 'lext'], stu: ['lp', 'lext'], dl: ['ht', 'lcurl'], rdl: ['lcurl', 'ht'], bbr: ['scr', 'dbr'], tbr: ['scr', 'dbr'], sq: ['hack', 'lp'], fsq: ['hack', 'lp'], gob: ['lp', 'hack'], ohp: ['dbsp', 'lat'], bext: ['ht', 'lcurl'], lun: ['lp', 'lext'], abw: ['plank', 'cc'] },
       tip: 'Ưu tiên máy và bài có tựa lưng, không cúi gập người mang tạ nặng. Đi bộ nhẹ và plank giúp hồi phục.' },
-    knee: { n: 'Gối', avoid: { sq: ['ht', 'rdl', 'bext'], fsq: ['ht', 'rdl', 'bext'], hack: ['rdl', 'ht', 'bext'], gob: ['ht', 'bext', 'rdl'], lun: ['ht', 'lcurl', 'bext'], bss: ['lcurl', 'ht', 'bext'], lext: ['lcurl', 'ht', 'bext'], lp: ['bext', 'ht', 'lcurl'] },
+    knee: { n: 'Gối', avoid: { smsq: ['ht', 'rdl', 'bext'], dsq: ['ht', 'rdl', 'bext'], plie: ['ht', 'rdl', 'bext'], nhs: ['rdl', 'ht', 'bext'], dlun: ['ht', 'lcurl', 'bext'], stu: ['ht', 'lcurl', 'bext'], sq: ['ht', 'rdl', 'bext'], fsq: ['ht', 'rdl', 'bext'], hack: ['rdl', 'ht', 'bext'], gob: ['ht', 'bext', 'rdl'], lun: ['ht', 'lcurl', 'bext'], bss: ['lcurl', 'ht', 'bext'], lext: ['lcurl', 'ht', 'bext'], lp: ['bext', 'ht', 'lcurl'] },
       tip: 'Giới hạn biên độ gập gối trong tầm không đau, tăng bài hông (đẩy hông, móc đùi). Đạp xe nhẹ thay chạy.' },
-    hip: { n: 'Hông', avoid: { sq: ['lp', 'lext'], fsq: ['lp', 'lext'], dl: ['lcurl', 'bext'], rdl: ['lcurl', 'bext'], lun: ['lext', 'lp'], bss: ['lext', 'lp'], ht: ['lcurl', 'lext'] },
+    hip: { n: 'Hông', avoid: { sumo: ['lcurl', 'bext'], plie: ['lp', 'lext'], gm: ['lcurl', 'bext'], sldl: ['lcurl', 'bext'], dlun: ['lext', 'lp'], stu: ['lext', 'lp'], tbdl: ['lcurl', 'bext'], sq: ['lp', 'lext'], fsq: ['lp', 'lext'], dl: ['lcurl', 'bext'], rdl: ['lcurl', 'bext'], lun: ['lext', 'lp'], bss: ['lext', 'lp'], ht: ['lcurl', 'lext'] },
       tip: 'Tránh biên độ sâu và tư thế xoạc rộng gây đau, ưu tiên máy, tăng dần biên độ khi hết đau.' },
   };
   function applyPain(sessions, areas) {
