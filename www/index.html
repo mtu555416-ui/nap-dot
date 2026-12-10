@@ -560,6 +560,33 @@ details.src{margin:18px 0 8px}details.src>summary{color:var(--mut);font-weight:5
 @media (prefers-reduced-motion:reduce){.fo-strip,.fo-pcs{scroll-behavior:auto}}
 .gx-mk{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 12px;margin:0 0 12px;border-radius:16px;background:color-mix(in srgb,#f59e0b 14%,var(--panel));box-shadow:0 0 0 1px color-mix(in srgb,#f59e0b 35%,transparent) inset}
 .gx-mk span{display:flex;flex-direction:column;min-width:0}.gx-mk small{font-size:12px;color:var(--mut);font-weight:600}.gx-mk b{font-size:14.5px;line-height:1.3}.gx-mk .btn{flex:none;white-space:nowrap}
+
+/* ===== Tự xây giáo án ===== */
+.cpb{position:fixed;inset:0;z-index:30;background:var(--bg);overflow-y:auto;transform:translateY(100%);transition:transform .26s ease;padding-bottom:calc(24px + env(safe-area-inset-bottom))}.cpb.on{transform:none}
+.cpb-h{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}.cpb-h b{font-size:17px}
+.cpb-b{max-width:640px;margin:0 auto;padding:14px 16px}
+.cpb-n{width:100%;font:inherit;font-size:24px;font-weight:800;border:0;border-bottom:2px solid var(--line);background:transparent;color:var(--ink);padding:6px 0;outline:none}.cpb-n:focus{border-color:var(--g)}
+.cpb-s{color:var(--mut);font-size:13.5px;margin:8px 0}
+.cpb-mg{display:flex;flex-wrap:wrap;gap:6px}.cpb-mg span{font-size:12.5px;padding:4px 9px;border-radius:999px;background:color-mix(in srgb,#16a34a 14%,var(--panel))}.cpb-mg span.lo{background:color-mix(in srgb,#f59e0b 18%,var(--panel))}.cpb-mg span.hi{background:color-mix(in srgb,#ef4444 16%,var(--panel))}
+.cpb-tip{font-size:12px;color:var(--mut);margin:6px 0 4px}
+.cps{background:var(--panel);border-radius:20px;box-shadow:0 0 0 1px var(--line);padding:14px;margin:14px 0}
+.cps-h{display:flex;gap:8px;align-items:center}.cps-n{flex:1;min-width:0;font:inherit;font-size:18px;font-weight:800;border:0;background:transparent;color:var(--ink);padding:4px 0;border-bottom:1.5px dashed var(--line);outline:none}.cps-n:focus{border-bottom-color:var(--g)}
+.cp-ic{border:0;background:transparent;color:#dc2626;font:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:6px}
+.cp-days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:12px 0}.cp-days button{font:inherit;font-size:13px;font-weight:700;padding:8px 0;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}.cp-days button.on{background:var(--g);border-color:var(--g);color:#fff}.cp-days button:disabled{opacity:.3;cursor:default}
+.cpx{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.cpx li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px;border-radius:14px;background:var(--bg)}
+.cpx img{width:56px;height:56px;border-radius:12px;object-fit:cover;background:#fff}
+.cpx-m b{display:block;font-size:14px;line-height:1.25;margin-bottom:6px}
+.cpx-f{display:grid;grid-template-columns:52px 70px minmax(0,1fr);gap:6px}.cpx-f label{display:flex;flex-direction:column;gap:2px;min-width:0}.cpx-f span{font-size:10.5px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.cpx-f input,.cpx-f select{font:inherit;font-size:14px;width:100%;min-width:0;padding:6px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.cpx-a{display:flex;flex-direction:column;gap:2px}.cpx-a button{width:30px;height:26px;border:0;border-radius:8px;background:transparent;color:var(--mut);font-size:15px;cursor:pointer}.cpx-a button:disabled{opacity:.25}.cpx-a button:last-child{color:#dc2626}
+.cpb-e{color:var(--mut);font-size:13.5px;margin:4px 0 10px}
+.cp-add,.cp-sadd{width:100%;margin-top:10px}.cp-dall{display:block;margin:18px auto 0;color:#dc2626}
+.cpp .cpp-q{width:100%;font:inherit;font-size:15px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:10px 0 8px}
+.cpp-g{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.cpp-g button{flex:none;font:inherit;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}.cpp-g button.on{background:var(--g);border-color:var(--g);color:#fff}
+.cpp-l{max-height:52vh;overflow-y:auto}.cpp .swr{position:relative}.cpp .swr.on{border-color:var(--g);background:color-mix(in srgb,var(--g) 8%,transparent)}.cpp-c{position:absolute;right:8px;top:8px;font-style:normal;font-size:11.5px;font-weight:800;color:var(--g)}
+.cpp-ok{width:100%;margin-top:8px}
+.fo-new{justify-content:flex-start}.fo-plus{display:grid!important;place-items:center;font-size:38px;font-weight:300;color:var(--g);background:color-mix(in srgb,var(--g) 10%,var(--panel))!important}
+@media (prefers-reduced-motion:reduce){.cpb{transition:none}}
 </style>
 </head>
 <body>
@@ -1045,7 +1072,8 @@ const dowVN=['CN','T2','T3','T4','T5','T6','T7'];
 /* Training Max = 90% 1RM ước tính tốt nhất trong sổ tập (làm tròn 2,5 kg); người dùng có thể ghi đè trong pr.tm */
 const TMK=['bench','sq','dl','ohp','bbr'];
 function tmAuto(){const o={};for(const k of TMK){const h=hist(k,'9999');if(h.best>0)o[k]=Math.round(h.best*0.9/2.5)*2.5}return o}
-function progBuild(o,dk){const wo=NDP.weeksOut(o.contest,dk);return NDP.build({...o,tm:o.fam?{...tmAuto(),...(o.tm||{})}:undefined,week:o.start?NDP.weekIndex(o.start,dk):0,cutWeek:o.start?NDP.weekNo(o.start,dk):0,w:prof&&prof.w||0,weeksOut:wo})}
+function regCustom(){NDP.setCustom(st.get('cplan',null))}
+function progBuild(o,dk){regCustom();const wo=NDP.weeksOut(o.contest,dk);return NDP.build({...o,tm:o.fam?{...tmAuto(),...(o.tm||{})}:undefined,week:o.start?NDP.weekIndex(o.start,dk):0,cutWeek:o.start?NDP.weekNo(o.start,dk):0,w:prof&&prof.w||0,weeksOut:wo})}
 /* Phục hồi hôm nay → buổi nhẹ (trừ khi người dùng chọn tập bản đầy đủ) */
 function progReady(k,x){if(!x||k!==dkey(new Date()))return {x,rd:null};const D=days[k]||{},g=D.g||{},rd=NDP.readinessLevel(D.ci,g.pre&&g.pre.s);
   if(rd.level==='normal'||g.full)return {x,rd};return {x:{...x,s:NDP.lighten(x.s)},rd}}
@@ -1100,11 +1128,86 @@ function cutCard(C,live){if(!C)return '';
   <div class="sec">Theo dõi hằng tuần</div>${L(C.checks)}<div class="sec">Khi nào điều chỉnh</div>${L(C.adjust)}<div class="sec">An toàn</div><ul>${C.safety.map(x=>`<li class="pwarn">${esc(x)}</li>`).join('')}</ul></details></section>`}
 /* Chọn chương trình bằng thẻ ảnh (kiểu app tập luyện): giáo án mới nhất đứng đầu */
 const LVLS={new:'Mới tập',int:'Trung cấp',adv:'Nâng cao',comp:'Thi đấu'};
-function progCards(cur){const ids=['split6',...NDP.FAMLIST.map(([k])=>k).filter(k=>k!=='split6')],
+function progCards(cur){regCustom();const C=NDP.FAM.custom,ids=[...(C?['custom']:[]),'split6',...NDP.FAMLIST.map(([k])=>k).filter(k=>k!=='split6'&&k!=='custom')],
   im=k=>{const S=NDP.FAM[k].ses(0,{});const f=S[NDP.FAM[k].order(0)[0]];return f.b[0].ex[0]},
   card=(k,n,sub,img,tag)=>`<button type="button" class="fo-pc${cur===k?' on':''}" data-pfam="${k}" aria-pressed="${cur===k}"><span class="fo-im" style="background-image:url(ex/${img}_1.jpg)"></span>${tag?`<em>${tag}</em>`:''}<b>${esc(n)}</b><small>${esc(sub)}</small></button>`;
-  return `<div class="fo-row"><span class="fo-rt">Chọn chương trình</span></div><div class="fo-pcs" role="group" aria-label="Chương trình tập">${ids.map(k=>{const F=NDP.FAM[k];return card(k,F.n,F.days+' buổi/tuần · '+F.lvl.map(l=>LVLS[l]).join(' / '),im(k),k==='split6'?'Mới':'')}).join('')}${card('','Nạp Đốt tự xếp','Theo thể trạng & giai đoạn','sq','')}</div>`}
+  return `<div class="fo-row"><span class="fo-rt">Chọn chương trình</span></div><div class="fo-pcs" role="group" aria-label="Chương trình tập">${ids.map(k=>{const F=NDP.FAM[k];return card(k,F.n,F.days+' buổi/tuần · '+(F.custom?'Tự xây':F.lvl.map(l=>LVLS[l]).join(' / ')),im(k),k==='custom'?'Của bạn':k==='split6'?'Mới':'')}).join('')}${card('','Nạp Đốt tự xếp','Theo thể trạng & giai đoạn','sq','')}</div>`
+  .replace('<div class="fo-pcs" role="group" aria-label="Chương trình tập">',`<div class="fo-pcs" role="group" aria-label="Chương trình tập"><button type="button" class="fo-pc fo-new" data-cpb="${C?'edit':'new'}"><span class="fo-im fo-plus" aria-hidden="true">${C?'✎':'＋'}</span><b>${C?'Sửa giáo án của tôi':'Tự xây giáo án'}</b><small>${C?'Đổi bài, hiệp, ngày tập':'Chọn bài, số hiệp, số lần, ngày tập'}</small></button>`)}
 document.addEventListener('click',e=>{const c=e.target.closest('[data-pfam]');if(!c)return;PV=PV||progDefaults();const f=c.dataset.pfam;PV.fam=f||undefined;PV.wd=PV.fam?NDP.FAM[PV.fam].wd.slice():undefined;if(PV.fam&&PV.fam==='split6'){if(PV.lvl==='new')PV.lvl='int';PV.ph='cut'}renderGym()});
+/* ---------- Tự xây giáo án ----------
+   Bản nháp CPD = {n, ss:[{n, wd, ex:[{k,s,r,rt}]}]}; lưu ở st 'cplan', dùng như một giáo án (fam 'custom'). */
+let CPD=null,CPFROM='new';
+const CPRT=[30,45,60,75,90,120,150,180,240],cpRt=v=>v<60?v+' giây':v%60?Math.floor(v/60)+'p'+v%60:v/60+' phút';
+const CPORD=[1,2,3,4,5,6,0];
+function cpOpen(from){regCustom();const cur=st.get('cplan',null);CPFROM=from;
+  CPD=cur?JSON.parse(JSON.stringify(cur)):{n:'Giáo án của tôi',ss:[{n:'Buổi 1',wd:1,ex:[]}]};
+  let el=$('#cpb');if(!el){el=document.createElement('div');el.id='cpb';el.className='cpb';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Tự xây giáo án');document.body.appendChild(el)}
+  cpRender();requestAnimationFrame(()=>el.classList.add('on'));document.body.style.overflow='hidden'}
+function cpClose(){const el=$('#cpb');if(el){el.classList.remove('on');setTimeout(()=>el.remove(),260)}document.body.style.overflow='';CPD=null}
+function cpRender(){const el=$('#cpb');if(!el||!CPD)return;const top=el.scrollTop,ss=CPD.ss;
+  const nEx=ss.reduce((t,x)=>t+x.ex.length,0),nS=ss.reduce((t,x)=>t+x.ex.reduce((u,e)=>u+(+e.s||0),0),0);
+  const mg=Array(9).fill(0);ss.forEach(x=>x.ex.forEach(e=>{const L=LB[e.k];if(L)mg[L[3][0]]+=+e.s||0}));
+  el.innerHTML=`<header class="cpb-h"><button class="icon" data-cpx aria-label="Đóng">×</button><b>${CPFROM==='edit'?'Sửa giáo án':'Tự xây giáo án'}</b><button class="btn sm" data-cpsave>Lưu</button></header>
+  <div class="cpb-b">
+  <input class="cpb-n" id="cpN" value="${esc(CPD.n)}" placeholder="Tên giáo án" maxlength="40" aria-label="Tên giáo án">
+  <p class="cpb-s">${ss.length} buổi/tuần · ${nEx} bài · ${nS} hiệp</p>
+  ${nS?`<div class="cpb-mg">${mg.map((v,i)=>v?`<span class="${v<10?'lo':v>20?'hi':''}">${MG[i]} <b>${v}</b></span>`:'').join('')}</div><p class="cpb-tip">Số hiệp mỗi tuần theo nhóm cơ chính. Thường nên 10–20 hiệp.</p>`:''}
+  ${ss.map((x,i)=>{const used=ss.filter((_,j)=>j!==i).map(y=>y.wd);return `<section class="cps">
+    <div class="cps-h"><input class="cps-n" data-cpsn="${i}" value="${esc(x.n)}" maxlength="30" aria-label="Tên buổi ${i+1}">${ss.length>1?`<button class="cp-ic" data-cpsdel="${i}" aria-label="Xoá buổi ${esc(x.n)}">Xoá</button>`:''}</div>
+    <div class="cp-days" role="group" aria-label="Ngày tập">${CPORD.map(d=>`<button data-cpwd="${i}:${d}" class="${x.wd===d?'on':''}" aria-pressed="${x.wd===d}"${used.includes(d)?' disabled':''}>${dowVN[d]}</button>`).join('')}</div>
+    ${x.ex.length?`<ol class="cpx">${x.ex.map((e,j)=>{const L=LB[e.k];return `<li><img src="${EXI[e.k]?EXI[e.k].i[0]:''}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><div class="cpx-m"><b>${esc(L?L[1]:e.k)}</b>
+      <div class="cpx-f"><label><span>Hiệp</span><input type="number" inputmode="numeric" min="1" max="10" data-cpf="${i}:${j}:s" value="${+e.s||3}"></label><label><span>Lần</span><input inputmode="text" maxlength="12" data-cpf="${i}:${j}:r" value="${esc(e.r||'8–12')}"></label><label><span>Nghỉ</span><select data-cpf="${i}:${j}:rt">${CPRT.map(v=>`<option value="${v}"${+e.rt===v?' selected':''}>${cpRt(v)}</option>`).join('')}</select></label></div></div>
+      <div class="cpx-a"><button data-cpmv="${i}:${j}:-1" aria-label="Lên"${j?'':' disabled'}>↑</button><button data-cpmv="${i}:${j}:1" aria-label="Xuống"${j<x.ex.length-1?'':' disabled'}>↓</button><button data-cpdel="${i}:${j}" aria-label="Bỏ bài">×</button></div></li>`}).join('')}</ol>`:'<p class="cpb-e">Chưa có bài nào.</p>'}
+    <button class="btn alt cp-add" data-cpadd="${i}">＋ Thêm bài tập</button></section>`}).join('')}
+  ${ss.length<6?'<button class="btn alt cp-sadd" data-cpsadd>＋ Thêm buổi tập</button>':''}
+  ${CPFROM==='edit'?'<button class="gx-link cp-dall" data-cpdall>Xoá giáo án này</button>':''}
+  </div>`;
+  el.scrollTop=top}
+function cpPick(i){let q='',g=-1;const added=new Set();
+  const box=modal(`<b>Thêm bài vào ${esc(CPD.ss[i].n)}</b><input class="cpp-q" id="cpQ" type="search" placeholder="Tìm bài (vd: squat, đẩy ngực, cáp…)" aria-label="Tìm bài"><div class="cpp-g" role="group" aria-label="Nhóm cơ"><button data-cpg="-1" class="on">Tất cả</button>${MG.map((m,j)=>`<button data-cpg="${j}">${m}</button>`).join('')}</div><div class="swl cpp-l"></div><button class="btn cpp-ok" data-cpok>Xong</button>`,'aiw cpp');
+  const fold=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
+  const list=()=>{const f=fold(q),L=LIB.filter(x=>(g<0||x[3][0]===g)&&(!f||fold(x[1]+' '+x[2]).includes(f)));
+    box.querySelector('.cpp-l').innerHTML=L.length?L.map(x=>`<button class="swr${added.has(x[0])?' on':''}" data-cpk="${x[0]}"><img src="${EXI[x[0]]?EXI[x[0]].i[0]:''}" alt="" loading="lazy"><span><b>${esc(x[1])}</b><small>${esc(x[2])} · ${x[3].map(j=>MG[j]).join(', ')}</small></span>${added.has(x[0])?'<em class="cpp-c">✓ Đã thêm</em>':''}</button>`).join(''):'<p class="hint">Không tìm thấy bài phù hợp.</p>'};
+  list();
+  box.querySelector('#cpQ').addEventListener('input',ev=>{q=ev.target.value;list()});
+  box.addEventListener('click',ev=>{const c=ev.target.closest('[data-cpg]');if(c){g=+c.dataset.cpg;box.querySelectorAll('[data-cpg]').forEach(b=>b.classList.toggle('on',b===c));list();return}
+    const k=ev.target.closest('[data-cpk]');if(k){const key=k.dataset.cpk,ex=CPD.ss[i].ex;
+      if(added.has(key)){added.delete(key);const at=ex.map(e=>e.k).lastIndexOf(key);if(at>=0)ex.splice(at,1)}
+      else{if(ex.length>=15){toast('Tối đa 15 bài mỗi buổi');return}added.add(key);const main=LB[key]&&LB[key][4];ex.push({k:key,s:main?4:3,r:main?'6–10':'10–12',rt:main?150:75})}
+      list();cpRender();return}
+    if(ev.target.closest('[data-cpok]'))box.remove()});
+  setTimeout(()=>box.querySelector('#cpQ').focus(),50)}
+function cpSave(){regCustom();const ss=CPD.ss,empty=ss.findIndex(x=>!x.ex.length);
+  if(empty>=0){toast('“'+(ss[empty].n||'Buổi '+(empty+1))+'” chưa có bài — thêm bài hoặc xoá buổi');return}
+  CPD.n=(CPD.n||'').trim()||'Giáo án của tôi';ss.forEach((x,i)=>x.n=(x.n||'').trim()||'Buổi '+(i+1));
+  st.set('cplan',CPD);regCustom();const F=NDP.FAM.custom,pr=st.get('prog',null);
+  if(pr&&pr.fam==='custom'){pr.wd=F.wd.slice();pr.days=F.days;pr.ov={};pr.sw={};st.set('prog',pr);toast('Đã cập nhật '+F.n)}
+  else if(pr&&!PV){st.set('prog',{...pr,fam:'custom',wd:F.wd.slice(),days:F.days,ov:{},sw:{},start:dkey(new Date())});toast('Đã chuyển sang '+F.n)}
+  else{PV=PV||progDefaults();PV.fam='custom';PV.wd=F.wd.slice();PV.days=F.days;toast('Đã lưu — bấm “Bắt đầu giáo án này”')}
+  cpClose();renderGym()}
+document.addEventListener('click',e=>{
+  const o=e.target.closest('[data-cpb]');if(o){cpOpen(o.dataset.cpb);return}
+  const el=e.target.closest('#cpb');if(!el||!CPD)return;const d=t=>(e.target.closest(t)||{}).dataset;let v;
+  if(e.target.closest('[data-cpx]')){cpClose();return}
+  if(e.target.closest('[data-cpsave]')){cpSave();return}
+  if((v=d('[data-cpadd]'))){cpPick(+v.cpadd);return}
+  if((v=d('[data-cpwd]'))){const [i,w]=v.cpwd.split(':').map(Number);CPD.ss[i].wd=w;cpRender();return}
+  if((v=d('[data-cpmv]'))){const [i,j,dir]=v.cpmv.split(':').map(Number),a=CPD.ss[i].ex,t=j+dir;if(t<0||t>=a.length)return;[a[j],a[t]]=[a[t],a[j]];cpRender();return}
+  if((v=d('[data-cpdel]'))){const [i,j]=v.cpdel.split(':').map(Number);CPD.ss[i].ex.splice(j,1);cpRender();return}
+  if((v=d('[data-cpsdel]'))){const i=+v.cpsdel,b=e.target.closest('[data-cpsdel]');if(CPD.ss[i].ex.length&&!b.classList.contains('cf')){b.classList.add('cf');b.textContent='Bấm lần nữa để xoá';return}CPD.ss.splice(i,1);cpRender();return}
+  if(e.target.closest('[data-cpsadd]')){const used=CPD.ss.map(x=>x.wd),wd=CPORD.find(x=>!used.includes(x));CPD.ss.push({n:'Buổi '+(CPD.ss.length+1),wd,ex:[]});cpRender();el.scrollTo({top:el.scrollHeight,behavior:'smooth'});return}
+  if(e.target.closest('[data-cpdall]')){const b=e.target.closest('[data-cpdall]'),pr=st.get('prog',null);
+    if(pr&&pr.fam==='custom'){toast('Đang dùng giáo án này — đổi sang giáo án khác trước khi xoá');return}
+    if(!b.classList.contains('cf')){b.classList.add('cf');b.textContent='Bấm lần nữa để xoá hẳn';return}
+    st.set('cplan',null);regCustom();if(PV&&PV.fam==='custom'){PV.fam=undefined;PV.wd=undefined}cpClose();renderGym();toast('Đã xoá giáo án tự xây');return}
+});
+document.addEventListener('input',e=>{if(!CPD||!e.target.closest('#cpb'))return;const t=e.target;
+  if(t.id==='cpN'){CPD.n=t.value;return}
+  if(t.dataset.cpsn!=null){CPD.ss[+t.dataset.cpsn].n=t.value;return}
+  if(t.dataset.cpf){const [i,j,f]=t.dataset.cpf.split(':'),ex=CPD.ss[+i].ex[+j];if(f==='r')ex.r=t.value;else{ex[f]=+t.value;if(f==='s')cpStat()}}});
+document.addEventListener('change',e=>{if(CPD&&e.target.closest('#cpb')&&e.target.dataset.cpf&&e.target.dataset.cpf.endsWith(':s')){const ex=CPD.ss[+e.target.dataset.cpf.split(':')[0]].ex[+e.target.dataset.cpf.split(':')[1]];ex.s=Math.max(1,Math.min(10,Math.round(+e.target.value)||3));cpRender()}});
+function cpStat(){}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&CPD&&!document.querySelector('.lbx'))cpClose()});
 function progHTML(){if(!window.NDP)return '';const pr=st.get('prog',null),e=prof?energy():null;
   const safe=e&&e.special?`<div class="safe">Bạn đang ở chế độ an toàn (sàng lọc sức khoẻ). Hãy hỏi bác sĩ/chuyên gia trước khi dùng giáo án nâng cao, cắt nét hay chuẩn bị thi đấu.</div>`:'';
   const tq=`<details class="gx-dis"><summary><span>Kỹ thuật nâng cao</span><small>siêu hiệp · mini-set · FST-7</small></summary>${Object.entries(NDP.TQ).filter(([k])=>k!=='std').map(([k,t])=>`<p><span class="tqt tq-${k}">${esc(t.s)}</span> ${esc(t.d)}</p>`).join('')}<p class="hint">Kỹ thuật cường độ cao chỉ dùng ở bài máy, cáp, tạ đơn — không dùng cho squat, deadlift, đẩy ngực/vai và chèo tạ đòn. Tối đa 1–2 bài mỗi buổi.</p></details>`;
@@ -1130,7 +1233,7 @@ function progHTML(){if(!window.NDP)return '';const pr=st.get('prog',null),e=prof
     const pdMiss=!todayBusy&&pd<today?missedOn(pd):null;
     const weekMoved=pr.ov&&[0,1,2,3,4,5,6].some(i=>addDayK(mon,i) in pr.ov);
     return `<section class="gx-hero">
-    <div class="gx-top"><span class="gx-eyebrow">${esc(P.title)}</span><button class="gx-link" id="pgChange">Đổi giáo án</button></div>
+    <div class="gx-top"><span class="gx-eyebrow">${esc(P.title)}</span>${pr.fam==='custom'&&NDP.FAM.custom?'<button class="gx-link" data-cpb="edit">Sửa</button>':''}<button class="gx-link" id="pgChange">Đổi giáo án</button></div>
     <div class="gx-strip fo-strip" role="group" aria-label="Lịch tập tuần">${strip}</div>
     <div class="gx-sess">${mk&&isLog&&pd===today?`<div class="gx-mk"><span><small>${rel(mk.k)} bạn chưa tập</small><b>${esc(mk.s.name)}</b></span><button class="btn sm" data-pmakeup="${mk.k}">Tập bù hôm nay</button></div>`:''}<div class="fo-cov${x?'':' rest'}"${x?` style="background-image:url(ex/${esc(x.s.blocks[0].ex[0])}_1.jpg)"`:''}><span class="gx-when">${rel(pd)}${isLog?'':' · xem trước'}${x&&x.moved?' · đã dời':''}${P.deload?' · tuần giảm tải':''}${wo!=null&&wo>0?' · còn '+wo+' tuần tới ngày thi':''}</span>
     ${x?`<h2>${esc(x.s.name)}${x.s.light?' <small class="gx-lt">nhẹ</small>':''}</h2><div class="fo-chips"><span>⏱ ${Math.round(nSets*2.5+8)} phút</span><span>${nEx} bài</span><span>${nSets} hiệp</span><span>RIR ${P.rir}</span></div>`:`<h2>Nghỉ & phục hồi</h2><p class="gx-meta">${movedTo?'Buổi tập ngày này đã dời sang '+movedTo+'. ':''}Đi bộ ${esc(P.cardio.steps)} bước, giãn cơ nhẹ${P.ph==='prep'||P.ph==='peak'?', tập dáng 15–30 phút':''}</p>`}</div>
@@ -1516,6 +1619,7 @@ function hist(k,before){let best=0,last=null;for(const dk of Object.keys(days).s
 function weekKeys(){const d=new Date(day+'T00:00'),dow=(d.getDay()+6)%7;d.setDate(d.getDate()-dow);return Array.from({length:7},(_,i)=>{const x=new Date(d);x.setDate(d.getDate()+i);return dkey(x)})}
 
 function renderGym(){
+  regCustom();
   const D=D0(),g=G0(),w=prof?prof.w:60,today=dkey(new Date());
   {const t=day===today?'Hôm nay':new Date(day+'T00:00').toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'numeric'});$('#gTitle').textContent=t.charAt(0).toUpperCase()+t.slice(1)}
   $('#gNext').disabled=day>=today;

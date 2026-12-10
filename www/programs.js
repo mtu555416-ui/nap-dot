@@ -307,6 +307,26 @@
       order: () => ['CT', 'BB', 'LA', 'SA', 'CB', 'LB'] },
   };
   const FAMLIST = Object.keys(FAM).map(k => [k, FAM[k].n]);
+  /* Giáo án tự xây. def = {n, ss:[{n, wd (0=CN…6=T7), ex:[{k, s (hiệp), r (lần), rt (giây nghỉ)}]}]}
+     Đăng ký thành FAM.custom để dùng chung mọi tính năng (đổi bài, thay bài khi đau, dời/bù buổi, ghi hiệp). */
+  const DOWN = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+  function customFam(def) {
+    if (!def || !Array.isArray(def.ss)) return null;
+    const seen = new Set(), ss = def.ss.filter(x => x && Array.isArray(x.ex) && x.ex.some(e => e && e.k) && x.wd >= 0 && x.wd <= 6 && !seen.has(+x.wd) && seen.add(+x.wd))
+      .slice(0, 6).sort((a, b) => (a.wd + 6) % 7 - (b.wd + 6) % 7);
+    if (!ss.length) return null;
+    const cl = (v, a, b, d) => { v = Math.round(+v); return v >= a && v <= b ? v : d; };
+    const S = {}; ss.forEach((x, i) => {
+      const n = String(x.n || '').trim() || 'Buổi ' + (i + 1);
+      S['U' + i] = { n, sh: n.length > 16 ? n.slice(0, 15) + '…' : n, w: 'Khởi động 5–8 phút + 1–2 hiệp nhẹ của bài đầu tiên.',
+        b: x.ex.filter(e => e && e.k).slice(0, 15).map(e => B('std', [e.k], cl(e.s, 1, 10, 3), String(e.r || '8–12').slice(0, 20), cl(e.rt, 15, 600, 90), 2)) };
+    });
+    return { n: String(def.n || '').trim() || 'Giáo án của tôi', by: 'Tự xây', lvl: ['new', 'int', 'adv', 'comp'], days: ss.length, wd: ss.map(x => +x.wd), custom: true,
+      d: ss.map((x, i) => DOWN[x.wd] + ' ' + S['U' + i].n).join(' · '),
+      prog: ['Đủ số lần trên ở mọi hiệp thì lần sau tăng tạ nhỏ nhất.', 'Dừng mỗi hiệp khi còn khoảng 1–2 lần nữa mới kiệt sức.', 'Mỗi nhóm cơ nên có khoảng 10–20 hiệp mỗi tuần.'],
+      ses: () => S, order: () => ss.map((x, i) => 'U' + i) };
+  }
+  function setCustom(def) { const F = customFam(def); if (F) FAM.custom = F; else delete FAM.custom; return !!F; }
   function buildFam(o) {
     const F = FAM[o.fam], body = o.body || 'avg', lvl = o.lvl || F.lvl[0], ph = o.ph || 'bulk';
     const wk = F.wave ? Math.max(0, Math.min(3, o.week | 0)) : 0, deload = !!(F.wave && wk === 3);
@@ -487,6 +507,6 @@
   /* Ngày gần nhất (sau k, tối đa 14 ngày) có buổi tập: {k, i} hoặc null */
   function nextOn(wdays, ov, k) { for (let j = 1; j <= 14; j++) { const d = addK(k, j), i = idxOn(wdays, ov, d); if (i >= 0) return { k: d, i }; } return null; }
   const api = { PAIN, applyPain, lighten, readinessLevel, FAM, FAMLIST, buildFam, CUTLEN, CB, CUTPLAN, cutCode, cutRate, weekNo, TQ, HEAVY, DAY, WDAYS, BODY, LVL, PH, WEEK, DAYS_ALL, validDays, phases, dayOptions, build, sessionFor, weekIndex, weeksOut, lab,
-    addK, dowK, idxOn, sessionOn, cleanOv, postpone, swapNext, makeup, nextOn };
+    addK, dowK, idxOn, sessionOn, cleanOv, postpone, swapNext, makeup, nextOn, customFam, setCustom };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.NDP = api;
 })(typeof window !== 'undefined' ? window : globalThis);
