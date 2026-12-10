@@ -209,3 +209,23 @@ test('tập bù: buổi hôm qua vào hôm nay, hôm qua thành nghỉ, không m
   o = NDP.makeup(w6, {}, '2026-12-08', '2026-12-09');
   assert.deepEqual(['2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13'].map(k => NDP.idxOn(w6, o, k)), [-1, 1, 2, 3, 4, 5]);
 });
+
+test('giáo án tự xây: đăng ký, sắp theo thứ, bỏ ngày trùng/buổi rỗng, dùng được với build', () => {
+  assert.equal(NDP.setCustom(null), false);
+  const ok = NDP.setCustom({ n: 'Của tôi', ss: [
+    { n: 'Chân', wd: 3, ex: [{ k: 'sq', s: 5, r: '5', rt: 180 }, { k: 'lp', s: 3, r: '10–12', rt: 90 }] },
+    { n: 'Ngực', wd: 1, ex: [{ k: 'bench', s: 4, r: '8', rt: 120 }] },
+    { n: 'Trùng thứ', wd: 1, ex: [{ k: 'pull', s: 3 }] },
+    { n: 'Rỗng', wd: 5, ex: [] } ] });
+  assert.equal(ok, true);
+  const g = NDP.build({ fam: 'custom', lvl: 'new', body: 'avg', ph: 'bulk' });
+  assert.deepEqual(g.wdays, [1, 3]);
+  assert.deepEqual(g.sessions.map(s => s.name), ['Ngực', 'Chân']);
+  assert.equal(g.sessions[1].blocks[0].sets, 5);
+  assert.equal(g.sessions[1].blocks[0].rest, 180);
+  assert.ok(!g.notes.some(n => n.includes('thường dành cho trình độ')));
+  // đổi bài theo mã buổi vẫn chạy
+  const h = NDP.build({ fam: 'custom', lvl: 'new', sw: { 'U1|sq': 'hack' } });
+  assert.equal(h.sessions[1].blocks[0].ex[0], 'hack');
+  NDP.setCustom(null); assert.equal(NDP.FAM.custom, undefined);
+});
